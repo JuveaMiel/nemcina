@@ -360,31 +360,59 @@ function makeSample(){
     try{ return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); }catch(e){ throw {code:"invalid_json"}; }
   }};
 }
+/* Anna's voice: OpenAI speech when a key is saved (natural voice), otherwise the phone's built-in voice. */
+const voiceEl = new Audio(); const voiceCache = new Map();
 function makeTts(){
-  if (!hasSynth) return null;
   const hs = []; let token = 0, timer = null;
   const emit = s => hs.forEach(h => h({state:s}));
   const voiceFor = lang => { try{ return speechSynthesis.getVoices().find(v => v.lang.replace("_","-").toLowerCase().startsWith(lang)) || null; }catch(e){ return null; } };
-  try{ speechSynthesis.getVoices(); }catch(e){}
+  if (hasSynth){ try{ speechSynthesis.getVoices(); }catch(e){} }
+  function hush(){ clearTimeout(timer); try{ voiceEl.pause(); }catch(e){} if (hasSynth){ try{ speechSynthesis.cancel(); }catch(e){} } }
+  async function natural(lines, my){
+    const key = store.get("oaKey", ""), voice = store.get("voice", "coral");
+    const text = lines.map(l => l.text.trim().replace(/([^.!?…])$/, "$1.")).join(" ");
+    const id = voice + "|" + (slow ? "s" : "n") + "|" + text;
+    let url = voiceCache.get(id);
+    if (!url){
+      const res = await fetch("https://api.openai.com/v1/audio/speech", {method:"POST",
+        headers:{"content-type":"application/json", "authorization":"Bearer " + key},
+        body:JSON.stringify({model:"gpt-4o-mini-tts", voice, input:text, response_format:"mp3",
+          instructions:"You are Anna, a warm, friendly German teacher talking to a beginner. Speak German with a natural native German accent, clearly" + (slow ? " and noticeably slowly, with short pauses between phrases." : " and at a calm, unhurried pace.") + " Any Czech words are spoken in Czech."})});
+      if (!res.ok) throw new Error("tts " + res.status);
+      url = URL.createObjectURL(await res.blob()); voiceCache.set(id, url);
+    }
+    if (my !== token) return false;
+    await new Promise((resolve, reject) => {
+      voiceEl.onended = resolve; voiceEl.onerror = reject; voiceEl.src = url;
+      voiceEl.play().catch(reject);
+    });
+    return true;
+  }
+  function builtin(lines, opts, my, done){
+    if (!hasSynth) return done();
+    let left = lines.length, chars = 0;
+    for (const l of lines){
+      const u = new SpeechSynthesisUtterance(l.text); const lang = l.language === "cs" ? "cs" : "de";
+      u.lang = lang === "cs" ? "cs-CZ" : "de-DE"; const v = voiceFor(lang); if (v) u.voice = v;
+      u.rate = l.rate || opts.rate || 0.95; chars += l.text.length;
+      u.onend = u.onerror = () => { if (--left <= 0) done(); };
+      speechSynthesis.speak(u);
+    }
+    timer = setTimeout(done, chars * 120 + 5000);
+  }
   return {
     onState(h){ hs.push(h); },
-    stop(){ token++; wantListen = false; clearTimeout(timer); try{ speechSynthesis.cancel(); }catch(e){} emit("idle"); },
+    stop(){ token++; wantListen = false; hush(); emit("idle"); },
     speak(what, opts = {}){
       const lines = Array.isArray(what) ? what : [{text:what, language:opts.language, rate:opts.rate}];
-      const my = ++token; clearTimeout(timer);
-      try{ speechSynthesis.cancel(); }catch(e){}
+      const my = ++token; hush();
       return new Promise(resolve => {
-        let left = lines.length, chars = 0;
         const done = () => { if (my !== token) return resolve(); token++; clearTimeout(timer); emit("idle"); resolve(); onSpeechEnd(); };
-        for (const l of lines){
-          const u = new SpeechSynthesisUtterance(l.text); const lang = l.language === "cs" ? "cs" : "de";
-          u.lang = lang === "cs" ? "cs-CZ" : "de-DE"; const v = voiceFor(lang); if (v) u.voice = v;
-          u.rate = l.rate || opts.rate || 0.95; chars += l.text.length;
-          u.onend = u.onerror = () => { if (--left <= 0) done(); };
-          speechSynthesis.speak(u);
-        }
         emit("speaking");
-        timer = setTimeout(done, chars * 120 + 5000);
+        if (store.get("oaKey", "")){
+          natural(lines, my).then(played => { if (played) done(); else resolve(); })
+            .catch(() => { if (my === token) builtin(lines, opts, my, done); else resolve(); });
+        } else builtin(lines, opts, my, done);
       });
     }
   };
@@ -431,6 +459,7 @@ function onSpeechEnd(){
 document.addEventListener("pointerdown", function unlock(){
   document.removeEventListener("pointerdown", unlock);
   if (hasSynth){ try{ speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); }catch(e){} }
+  try{ voiceEl.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA="; voiceEl.play().catch(()=>{}); }catch(e){}
 });
 (function initCaps(){
   tts = makeTts(); dict = makeDict(); sample = getKey() ? makeSample() : null;
@@ -441,7 +470,7 @@ document.addEventListener("pointerdown", function unlock(){
   }
   if (tts) tts.onState(({state}) => { speaking = state === "speaking"; updateStage(); });
   capsReady = true;
-  document.body.classList.toggle("no-voice", !tts);
+  document.body.classList.toggle("no-voice", false);
 })();
 
 /* ---------- routing ---------- */
@@ -711,9 +740,14 @@ function renderSettings(m){
     el("option", {value:"claude-haiku-5-5", text:"Rychlá (Haiku 5.5), vhodná pro plynulý rozhovor"}),
     el("option", {value:"claude-opus-5-5", text:"Důkladnější (Opus 5.5), pomalejší a dražší"}));
   model.value = store.get("model", "claude-haiku-5-5");
+  const oa = el("input", {type:"password", id:"oa-key", autocomplete:"off", placeholder:"sk-…", style:"flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;min-height:42px"});
+  oa.value = store.get("oaKey", "");
+  const voice = el("select", {id:"oa-voice"});
+  for (const [v, n] of [["coral","Coral (vřelý ženský)"],["nova","Nova (jasný ženský)"],["shimmer","Shimmer (jemný ženský)"],["sage","Sage (klidný)"],["alloy","Alloy (neutrální)"]]) voice.append(el("option", {value:v, text:n}));
+  voice.value = store.get("voice", "coral");
   const out = el("div", {class:"cs", id:"key-status", role:"status"});
   const save = el("button", {class:"btn primary", type:"button", text:"Uložit a vyzkoušet", onclick: async ()=>{
-    store.set("key", key.value.trim()); store.set("model", model.value);
+    store.set("key", key.value.trim()); store.set("model", model.value); store.set("oaKey", oa.value.trim()); store.set("voice", voice.value);
     sample = getKey() ? makeSample() : null;
     if (!sample){ out.textContent = "Klíč je prázdný. Rozhovor bez něj nepůjde."; return; }
     out.textContent = "Zkouším spojení…"; save.disabled = true;
@@ -726,10 +760,13 @@ function renderSettings(m){
     el("p", {class:"lead", text:"Anna běží na Claude API. Klíč se uloží jen v tomto telefonu a posílá se pouze na api.anthropic.com."}),
     el("div", {class:"setup", style:"grid-template-columns:1fr"},
       el("label", {for:"api-key"}, "API klíč Anthropic", key),
-      el("label", {for:"api-model"}, "Kvalita odpovědí", model)),
-    el("div", {class:"row"}, save), out,
+      el("label", {for:"api-model"}, "Kvalita odpovědí", model),
+      el("label", {for:"oa-key"}, "API klíč OpenAI pro přirozený hlas (nepovinné)", oa),
+      el("label", {for:"oa-voice"}, "Annin hlas", voice)),
+    el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Anna. Wie geht es Ihnen heute?"); }})), out,
+    el("p", {class:"lead"}, "Bez klíče OpenAI mluví Anna vestavěným hlasem telefonu. S klíčem z ", el("a", {href:"https://platform.openai.com/api-keys", text:"platform.openai.com"}), " mluví přirozeným hlasem; platí se podle délky řeči. Když se hlas nepodaří načíst, použije se hlas telefonu."),
     el("p", {class:"lead"}, "Klíč vytvoříte na ", el("a", {href:"https://platform.claude.com/settings/keys", text:"platform.claude.com"}), ". Doporučuji vytvořit samostatný klíč jen pro tuto aplikaci a nastavit u něj měsíční limit útraty."),
-    el("p", {class:"lead", text:"Hlas a poslech zajišťuje telefon sám. Pokud Anna nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
+    el("p", {class:"lead", text:"Poslech zajišťuje telefon sám. Pokud vestavěný hlas nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
   );
 }
 render();
