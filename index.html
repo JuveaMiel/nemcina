@@ -13,7 +13,7 @@
 <style>
 /* Layout: one narrow column, three views (lekce / rozhovor / chyby) under a fixed tab bar.
    German is always set in the display face and ink colour, Czech in the body face and muted. */
-/* One dark, immersive theme: night-blue canvas, amber for Anna and actions, coral while listening. */
+/* One dark, immersive theme: night-blue canvas, amber for Josefina and actions, coral while listening. */
 :root{
   color-scheme:dark;
   --paper:#0a0e1a; --card:#161d2f; --ink:#f3f5fa; --muted:#98a3bb; --line:#27314a;
@@ -255,7 +255,7 @@ const LESSONS = [
   p:[["Wie spät ist es?","Kolik je hodin?","ví špét ist es"],["Es ist drei Uhr.","Jsou tři hodiny.","es ist draj úr"],["heute","dnes","hojte"],["morgen","zítra","morgn"],["gestern","včera","gestrn"],["Am Montag.","V pondělí.","am mónták"],["Um acht Uhr.","V osm hodin.","um acht úr"],["Haben Sie morgen Zeit?","Máte zítra čas?","hábn zí morgn cajt"],["Ich habe einen Termin.","Mám domluvenou schůzku.","ich hábe ajnen termín"],["Am Wochenende.","O víkendu.","am vochnende"],["Bis morgen!","Zítra na shledanou!","bis morgn"]]}
 ];
 const SCEN = {
- seznameni:{name:"Seznámení", role:"You have just met the learner at a party and are getting to know each other.", de:"Hallo! Ich heiße Anna. Wie heißen Sie?", cs:"Ahoj! Jmenuji se Anna. Jak se jmenujete?", hd:"Ich heiße …", hc:"Jmenuji se …"},
+ seznameni:{name:"Seznámení", role:"You have just met the learner at a party and are getting to know each other.", de:"Hallo! Ich heiße Josefina. Wie heißen Sie?", cs:"Ahoj! Jmenuji se Josefina. Jak se jmenujete?", hd:"Ich heiße …", hc:"Jmenuji se …"},
  kavarna:{name:"V kavárně", role:"You are a waitress in a café; the learner is the guest ordering, eating and paying.", de:"Guten Tag! Was möchten Sie trinken?", cs:"Dobrý den! Co si dáte k pití?", hd:"Einen Kaffee, bitte.", hc:"Jednu kávu, prosím."},
  obchod:{name:"V obchodě", role:"You are a shop assistant in a clothes shop; the learner is a customer asking about items, sizes and prices.", de:"Guten Tag! Kann ich Ihnen helfen?", cs:"Dobrý den! Mohu vám pomoci?", hd:"Ich suche eine Jacke.", hc:"Hledám bundu."},
  cesta:{name:"Ptám se na cestu", role:"You are a local in a German town; the learner is a tourist asking for directions and transport.", de:"Guten Tag! Suchen Sie etwas?", cs:"Dobrý den! Hledáte něco?", hd:"Ja. Wo ist der Bahnhof?", hc:"Ano. Kde je nádraží?"},
@@ -327,7 +327,7 @@ function say(text){
   if (tts){ tts.speak(text, {language:"de", rate}).catch(()=>{}); return; }
   if (hasSynth){ try{ const u = new SpeechSynthesisUtterance(text); u.lang="de-DE"; u.rate = slow?0.7:0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
 }
-/* Anna says the corrected sentence first, then her reply. */
+/* Josefina says the corrected sentence first, then her reply. */
 function sayReply(fixed, reply){
   if (tts && fixed){
     const rate = slow ? 0.75 : 0.95;
@@ -341,9 +341,9 @@ function armSilence(){
   silence = setTimeout(() => { const i = $("#say-in"); if (dict && dict.active() && i && i.value.trim()) send(); }, 1800);
 }
 function stageText(){
-  if (chat.busy) return "Anna přemýšlí…";
+  if (chat.busy) return "Josefina přemýšlí…";
   if (listening) return "Poslouchám. Mluvte německy, po odmlce odpověď sama odešlu.";
-  if (speaking) return "Anna mluví…";
+  if (speaking) return "Josefina mluví…";
   if (!sample) return "Nejdřív vložte API klíč v Nastavení.";
   if (dict) return "Ťukněte na mikrofon a odpovězte nahlas.";
   return "Tento prohlížeč neumí poslouchat. Otevřete stránku v Chrome (Android) nebo v Safari (iPhone), nebo odpověď napište.";
@@ -357,7 +357,7 @@ function updateStage(){
 function sayBtn(text){
   return el("button", {class:"icon say", type:"button", "aria-label":"Přehrát německy", title:"Přehrát německy", onclick:()=>say(text)}, svg(ICON_SAY));
 }
-/* ---- phone build: the browser's own speech recognition and voices, Claude API for Anna ---- */
+/* ---- phone build: the browser's own speech recognition and voices, Claude API for Josefina ---- */
 const getKey = () => store.get("key", "");
 function makeSample(){
   return { json: async (input, opts = {}) => {
@@ -375,7 +375,7 @@ function makeSample(){
     try{ return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); }catch(e){ throw {code:"invalid_json"}; }
   }};
 }
-/* Anna's voice: OpenAI speech when a key is saved (natural voice), otherwise the phone's built-in voice. */
+/* Josefina's voice: OpenAI speech when a key is saved (natural voice), otherwise the phone's built-in voice. */
 const voiceEl = new Audio(); const voiceCache = new Map();
 function makeTts(){
   const hs = []; let token = 0, timer = null;
@@ -392,7 +392,7 @@ function makeTts(){
       const res = await fetch("https://api.openai.com/v1/audio/speech", {method:"POST",
         headers:{"content-type":"application/json", "authorization":"Bearer " + key},
         body:JSON.stringify({model:"gpt-4o-mini-tts", voice, input:text, response_format:"mp3",
-          instructions:"You are Anna, a warm, friendly German teacher talking to a beginner. Speak German with a natural native German accent, clearly" + (slow ? " and noticeably slowly, with short pauses between phrases." : " and at a calm, unhurried pace.") + " Any Czech words are spoken in Czech."})});
+          instructions:"You are Josefina, a warm, friendly German teacher talking to a beginner. Speak German with a natural native German accent, clearly" + (slow ? " and noticeably slowly, with short pauses between phrases." : " and at a calm, unhurried pace.") + " Any Czech words are spoken in Czech."})});
       if (!res.ok) throw new Error("tts " + res.status);
       url = URL.createObjectURL(await res.blob()); voiceCache.set(id, url);
     }
@@ -465,7 +465,7 @@ function makeDict(){
     }); }
   };
 }
-/* hands-free: once Anna stops speaking, listen for the answer without another tap */
+/* hands-free: once Josefina stops speaking, listen for the answer without another tap */
 let handsFree = store.get("hands", true), wantListen = false;
 function onSpeechEnd(){
   if (!wantListen) return; wantListen = false;
@@ -509,7 +509,7 @@ function renderLessons(m){
   const done = LESSONS.filter(l => (scores[l.id]||0) >= 80).length;
   m.append(
     el("h2", {text:"Lekce pro začátečníky"}),
-    el("p", {class:"lead", text:"Projděte si fráze, poslechněte si je a zkuste krátký test. Potom si téma vyzkoušejte v rozhovoru s Annou, která vás opraví."}),
+    el("p", {class:"lead", text:"Projděte si fráze, poslechněte si je a zkuste krátký test. Potom si téma vyzkoušejte v rozhovoru s Josefinou, která vás opraví."}),
     el("div", {class:"row"}, el("div", {class:"progress", style:"flex:1", role:"progressbar", "aria-valuemin":"0", "aria-valuemax":LESSONS.length, "aria-valuenow":done, "aria-label":"Hotové lekce"}, el("i", {style:"width:"+(done/LESSONS.length*100)+"%"})), el("span", {class:"cs", text:done+" z "+LESSONS.length+" hotovo"}))
   );
   const ul = el("ol", {class:"lessons"});
@@ -536,7 +536,7 @@ function renderLesson(m){
   }
   m.append(ul, el("div", {class:"row"},
     el("button", {class:"btn primary", type:"button", onclick:()=>startQuiz(l), text:"Vyzkoušet se"}),
-    el("button", {class:"btn accent", type:"button", onclick:()=>{ chat.scen = l.scen; resetChat(); location.hash = "rozhovor"; }, text:"Mluvit o tom s Annou"})
+    el("button", {class:"btn accent", type:"button", onclick:()=>{ chat.scen = l.scen; resetChat(); location.hash = "rozhovor"; }, text:"Mluvit o tom s Josefinou"})
   ));
 }
 function startQuiz(l){
@@ -555,7 +555,7 @@ function renderQuiz(m){
         el("div", {class:"row"},
           el("button", {class:"btn", type:"button", onclick:()=>startQuiz(l), text:"Zkusit znovu"}),
           el("button", {class:"btn", type:"button", onclick:()=>{ quiz=null; render(); }, text:"Zpět na fráze"}),
-          el("button", {class:"btn accent", type:"button", onclick:()=>{ quiz=null; chat.scen=l.scen; resetChat(); location.hash="rozhovor"; }, text:"Mluvit o tom s Annou"}))));
+          el("button", {class:"btn accent", type:"button", onclick:()=>{ quiz=null; chat.scen=l.scen; resetChat(); location.hash="rozhovor"; }, text:"Mluvit o tom s Josefinou"}))));
     return;
   }
   const item = q.items[q.i];
@@ -595,7 +595,7 @@ resetChat();
 function rules(){
   const s = SCEN[chat.scen];
   return [
-   "You are Anna, a warm, patient German conversation partner and teacher for a Czech woman who is learning German from scratch.",
+   "You are Josefina, a warm, patient German conversation partner and teacher for a Czech woman who is learning German from scratch.",
    "Scene: " + s.role,
    LEVELS[chat.level].rule,
    "Always address her formally with Sie. Stay in the scene and keep the conversation moving with one short follow-up question.",
@@ -610,7 +610,7 @@ const ERR = {
   bad_key:"API klíč není platný. Zkontrolujte ho v Nastavení.",
   bad_request:"Požadavek byl odmítnut. Zkontrolujte, že je na účtu Anthropic kredit.",
   rate_limited:"Příliš mnoho zpráv najednou nebo vyčerpaný limit. Zkuste to za chvíli znovu.",
-  refused:"Na tuhle zprávu Anna odpovědět nemůže. Zkuste to říct jinak.",
+  refused:"Na tuhle zprávu Josefina odpovědět nemůže. Zkuste to říct jinak.",
   invalid_json:"Odpověď se nepodařilo přečíst. Pošlete prosím zprávu ještě jednou."
 };
 function grow(t){ t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight+2, 140) + "px"; }
@@ -662,7 +662,7 @@ let showType = false;
 const ICON_KEYS = ["M3 7h18v10H3z","M7 11h.01M11 11h.01M15 11h.01M8 14h8"];
 const ICON_HINT = ["M9 18h6","M10 21h4","M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"];
 function annaFace(){
-  return el("div", {class:"face"}, el("img", {src:"anna.jpg", alt:"Anna, vaše lektorka němčiny", width:"900", height:"675"}));
+  return el("div", {class:"face"}, el("img", {src:"anna.jpg", alt:"Josefina, vaše lektorka němčiny", width:"900", height:"675"}));
 }
 function startListening(){
   if (!dict || chat.busy || !sample) return;
@@ -682,13 +682,13 @@ function renderChat(m){
   selL.value = chat.level; selL.addEventListener("change", ()=>{ chat.level = selL.value; store.set("level", chat.level); });
   m.append(
     el("div", {class:"call"}, annaFace(),
-      el("div", {class:"call-name"}, el("b", {text:"Anna"}), " · " + SCEN[chat.scen].name),
+      el("div", {class:"call-name"}, el("b", {text:"Josefina"}), " · " + SCEN[chat.scen].name),
       el("div", {class:"call-status", id:"stage-text", "aria-live":"polite", text:stageText()})),
     el("details", {class:"opts-box"}, el("summary", {text:"Situace a možnosti"}),
       el("div", {class:"setup"}, el("label", {for:"sel-scen"}, "Situace", selS), el("label", {for:"sel-level"}, "Úroveň", selL)),
       el("div", {class:"toggles"},
-        toggle("Číst Anniny odpovědi nahlas", autoSpeak, v=>{ autoSpeak=v; store.set("auto",v); }),
-        toggle("Poslouchat hned po Annině odpovědi", handsFree, v=>{ handsFree=v; store.set("hands",v); }),
+        toggle("Číst Josefininy odpovědi nahlas", autoSpeak, v=>{ autoSpeak=v; store.set("auto",v); }),
+        toggle("Poslouchat hned po Josefinině odpovědi", handsFree, v=>{ handsFree=v; store.set("hands",v); }),
         toggle("Pomalá výslovnost", slow, v=>{ slow=v; store.set("slow",v); }),
         toggle("Ukazovat český překlad", showCs, v=>{ showCs=v; store.set("showcs",v); document.body.classList.toggle("no-cs", !v); }),
         el("button", {class:"linkbtn", type:"button", style:"align-self:flex-start", onclick:()=>{ resetChat(); render(); if (autoSpeak) say(SCEN[chat.scen].de); }, text:"Začít rozhovor znovu"})))
@@ -711,12 +711,12 @@ function renderChat(m){
       box.append(w);
     }
   });
-  if (chat.busy) box.append(el("div", {class:"msg anna"}, el("div", {class:"bubble thinking", text:"Anna přemýšlí…"})));
+  if (chat.busy) box.append(el("div", {class:"msg anna"}, el("div", {class:"bubble thinking", text:"Josefina přemýšlí…"})));
   m.append(box);
 
   const comp = el("div", {class:"composer"});
   if (chat.note) comp.append(el("div", {class:"note", role:"alert", text:chat.note}));
-  if (!sample) comp.append(el("div", {class:"note"}, "Anna potřebuje API klíč. Vložte ho v části ", el("a", {href:"#nastaveni", text:"Nastavení"}), ". Lekce a testy fungují i bez něj."));
+  if (!sample) comp.append(el("div", {class:"note"}, "Josefina potřebuje API klíč. Vložte ho v části ", el("a", {href:"#nastaveni", text:"Nastavení"}), ". Lekce a testy fungují i bez něj."));
   comp.append(el("div", {class:"partial", id:"partial"}));
   const ta = el("textarea", {id:"say-in", rows:"1", lang:"de", placeholder:"Napište odpověď německy…", "aria-label":"Vaše odpověď", autocomplete:"off", autocapitalize:"sentences", spellcheck:"false"});
   ta.value = chat.draft;
@@ -735,7 +735,7 @@ function renderChat(m){
 
 /* ---------- mistakes ---------- */
 function renderMistakes(m){
-  m.append(el("h2", {text:"Moje chyby"}), el("p", {class:"lead", text:"Sem se ukládají věty, které Anna v rozhovoru opravila. Přečtěte si je nahlas a zkuste je příště říct správně."}));
+  m.append(el("h2", {text:"Moje chyby"}), el("p", {class:"lead", text:"Sem se ukládají věty, které Josefina v rozhovoru opravila. Přečtěte si je nahlas a zkuste je příště říct správně."}));
   if (!mistakes.length){ m.append(el("div", {class:"empty", text:"Zatím tu nic není. Opravy se objeví po prvním rozhovoru."})); return; }
   const ul = el("ul", {class:"mist"});
   mistakes.forEach((x,i) => {
@@ -789,14 +789,14 @@ function renderSettings(m){
   }});
   m.append(
     el("h2", {text:"Nastavení"}),
-    el("p", {class:"lead", text:"Anna běží na Claude API. Klíč se uloží jen v tomto telefonu a posílá se pouze na api.anthropic.com."}),
+    el("p", {class:"lead", text:"Josefina běží na Claude API. Klíč se uloží jen v tomto telefonu a posílá se pouze na api.anthropic.com."}),
     el("div", {class:"setup", style:"grid-template-columns:1fr"},
       el("label", {for:"api-key"}, "API klíč Anthropic", key),
       el("label", {for:"api-model"}, "Kvalita odpovědí", model),
       el("label", {for:"oa-key"}, "API klíč OpenAI pro přirozený hlas (nepovinné)", oa),
-      el("label", {for:"oa-voice"}, "Annin hlas", voice)),
-    el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Anna. Wie geht es Ihnen heute?"); }}), qrBtn), out, qrBox,
-    el("p", {class:"lead"}, "Bez klíče OpenAI mluví Anna vestavěným hlasem telefonu. S klíčem z ", el("a", {href:"https://platform.openai.com/api-keys", text:"platform.openai.com"}), " mluví přirozeným hlasem; platí se podle délky řeči. Když se hlas nepodaří načíst, použije se hlas telefonu."),
+      el("label", {for:"oa-voice"}, "Josefinin hlas", voice)),
+    el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Josefina. Wie geht es Ihnen heute?"); }}), qrBtn), out, qrBox,
+    el("p", {class:"lead"}, "Bez klíče OpenAI mluví Josefina vestavěným hlasem telefonu. S klíčem z ", el("a", {href:"https://platform.openai.com/api-keys", text:"platform.openai.com"}), " mluví přirozeným hlasem; platí se podle délky řeči. Když se hlas nepodaří načíst, použije se hlas telefonu."),
     el("p", {class:"lead"}, "Klíč vytvoříte na ", el("a", {href:"https://platform.claude.com/settings/keys", text:"platform.claude.com"}), ". Doporučuji vytvořit samostatný klíč jen pro tuto aplikaci a nastavit u něj měsíční limit útraty."),
     el("p", {class:"lead", text:"Poslech zajišťuje telefon sám. Pokud vestavěný hlas nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
   );
