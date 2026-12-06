@@ -432,37 +432,118 @@ function makeTts(){
     }
   };
 }
+/* Listening. With an OpenAI key: record the answer and have it transcribed with the conversation as context
+   (far better with a beginner's accent). Without a key: the phone's built-in recognition. */
 function makeDict(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SR) return null;
-  let rec = null, act = false, got = false; const hP = [], hF = [], hS = [];
+  const canRecord = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+  if (!SR && !canRecord) return null;
+  let act = false, got = false, rec = null; const hP = [], hF = [], hS = [];
   const state = (s, reason) => hS.forEach(h => h({state:s, reason}));
+  const partial = t => hP.forEach(h => h({text:t}));
+  let stream = null, mr = null, chunks = [], ctx = null, tick = null, finishing = null, spoke = false;
+
+  function cleanup(){
+    clearInterval(tick); tick = null;
+    if (stream){ stream.getTracks().forEach(t => t.stop()); stream = null; }
+    if (ctx){ try{ ctx.close(); }catch(e){} ctx = null; }
+  }
+  async function transcribe(blob){
+    const last = [...chat.msgs].reverse().find(g => g.who === "anna");
+    const fd = new FormData();
+    fd.append("file", blob, "odpoved." + (/mp4|m4a|aac/.test(blob.type) ? "mp4" : /ogg/.test(blob.type) ? "ogg" : "webm"));
+    fd.append("model", "gpt-4o-transcribe");
+    fd.append("language", "de");
+    fd.append("prompt", "Eine Deutschlernende (Anfängerin, Muttersprache Tschechisch) antwortet im Gespräch. Thema: " + SCEN[chat.scen].name + "." + (last ? " Die Lehrerin hat gerade gesagt: „" + last.de + "“" : "") + " Schreibe genau das, was sie sagt, auch mit Fehlern.");
+    const res = await fetch("https://api.openai.com/v1/audio/transcriptions", {method:"POST", headers:{"authorization":"Bearer " + store.get("oaKey", "")}, body:fd});
+    if (!res.ok) throw new Error("stt " + res.status);
+    return String((await res.json()).text || "").trim();
+  }
+  /* ends the recording; resolves once the words (if any) have been delivered */
+  function finishRecording(discard){
+    clearInterval(tick); tick = null;
+    if (finishing) return finishing;
+    finishing = new Promise(resolve => {
+      const done = () => { act = false; finishing = null; partial(""); state("idle", "stopped"); resolve(); };
+      const m = mr; mr = null;
+      if (!m || m.state === "inactive"){ cleanup(); return done(); }
+      m.onstop = async () => {
+        cleanup();
+        const blob = new Blob(chunks, {type: m.mimeType || "audio/webm"}); chunks = [];
+        if (discard || !spoke || blob.size < 1500) return done();
+        partial("Přepisuji, co jste řekla…");
+        try{
+          const text = await transcribe(blob);
+          if (text){ got = true; hF.forEach(h => h({text:" " + text})); }
+        }catch(e){ chat.note = "Řeč se nepodařilo přepsat. Zkuste to znovu, nebo odpověď napište."; }
+        done();
+      };
+      try{ m.stop(); }catch(e){ cleanup(); done(); }
+    });
+    return finishing;
+  }
+  async function startRecording(){
+    stream = await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true, noiseSuppression:true, autoGainControl:true}});
+    chunks = []; spoke = false; got = false;
+    mr = new MediaRecorder(stream);
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.start(250);
+    act = true; state("listening"); partial("Poslouchám…");
+    const AC = window.AudioContext || window.webkitAudioContext;
+    let quiet = 0, loud = 0, waited = 0;
+    if (AC){
+      ctx = new AC(); const an = ctx.createAnalyser(); an.fftSize = 1024;
+      ctx.createMediaStreamSource(stream).connect(an);
+      const buf = new Uint8Array(an.fftSize);
+      tick = setInterval(() => {
+        an.getByteTimeDomainData(buf);
+        let sum = 0; for (let i = 0; i < buf.length; i++){ const v = (buf[i] - 128) / 128; sum += v * v; }
+        const rms = Math.sqrt(sum / buf.length);
+        waited += 100;
+        if (rms > 0.025){ loud += 100; quiet = 0; if (loud >= 200 && !spoke){ spoke = true; partial("Slyším vás…"); } }
+        else { quiet += 100; if (!spoke) loud = 0; }
+        if ((spoke && quiet >= 1600) || waited >= 45000) finishRecording(false).then(() => { if (got) send(); else render(); });
+        else if (!spoke && waited >= 9000) finishRecording(true).then(render);
+      }, 100);
+    } else spoke = true;
+  }
+  function startBuiltin(){ return new Promise((resolve, reject) => {
+    rec = new SR(); rec.lang = "de-DE"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    got = false; let started = false;
+    rec.onstart = () => { started = true; act = true; state("listening"); resolve(); };
+    rec.onresult = e => {
+      let interim = "";
+      for (let i = e.resultIndex; i < e.results.length; i++){
+        const r = e.results[i];
+        if (r.isFinal){ const t = r[0].transcript.trim(); if (t){ got = true; hF.forEach(h => h({text:" " + t})); } }
+        else interim += r[0].transcript;
+      }
+      partial(interim);
+    };
+    rec.onerror = e => { if (!started) reject({code: e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "language-not-supported" ? "unavailable" : "upstream_error"}); };
+    rec.onend = () => { act = false; rec = null; state("idle", "stopped"); if (!started) reject({code:"stopped"}); else if (got) send(); };
+    try{ rec.start(); }catch(e){ reject({code:"upstream_error"}); }
+  }); }
   return {
     onPartial(h){ hP.push(h); }, onFinal(h){ hF.push(h); }, onState(h){ hS.push(h); },
     active(){ return act; },
-    start(){ return new Promise((resolve, reject) => {
-      if (act) return resolve();
-      rec = new SR(); rec.lang = "de-DE"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
-      got = false; let started = false;
-      rec.onstart = () => { started = true; act = true; state("listening"); resolve(); };
-      rec.onresult = e => {
-        let interim = "";
-        for (let i = e.resultIndex; i < e.results.length; i++){
-          const r = e.results[i];
-          if (r.isFinal){ const t = r[0].transcript.trim(); if (t){ got = true; hF.forEach(h => h({text:" " + t})); } }
-          else interim += r[0].transcript;
-        }
-        hP.forEach(h => h({text:interim}));
-      };
-      rec.onerror = e => { if (!started) reject({code: e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "language-not-supported" ? "unavailable" : "upstream_error"}); };
-      rec.onend = () => { act = false; state("idle", "stopped"); if (!started) reject({code:"stopped"}); else if (got) send(); };
-      try{ rec.start(); }catch(e){ reject({code:"upstream_error"}); }
-    }); },
-    stop(){ return new Promise(res => {
-      if (!act || !rec) return res();
-      rec.onend = () => { act = false; state("idle", "stopped"); res(); };
-      try{ rec.stop(); }catch(e){ act = false; state("idle", "stopped"); res(); }
-    }); }
+    start(){
+      if (act) return Promise.resolve();
+      if (canRecord && store.get("oaKey", "")){
+        return startRecording().catch(e => { cleanup(); act = false; mr = null; state("idle", "stopped");
+          throw {code: e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "not_granted" : "upstream_error"}; });
+      }
+      if (!SR) return Promise.reject({code:"unavailable"});
+      return startBuiltin();
+    },
+    stop(){
+      if (mr || finishing){ spoke = true; return finishRecording(false); }
+      return new Promise(res => {
+        if (!act || !rec) return res();
+        rec.onend = () => { act = false; rec = null; state("idle", "stopped"); res(); };
+        try{ rec.stop(); }catch(e){ act = false; state("idle", "stopped"); res(); }
+      });
+    }
   };
 }
 /* hands-free: once Josefina stops speaking, listen for the answer without another tap */
@@ -599,7 +680,8 @@ function rules(){
    "Scene: " + s.role,
    LEVELS[chat.level].rule,
    "Always address her formally with Sie. Stay in the scene and keep the conversation moving with one short follow-up question.",
-   "Every message from her is her spoken or typed turn in the conversation. For each one do two things:",
+   "Every message from her is her spoken or typed turn in the conversation. Spoken turns come through speech recognition, which can mishear a beginner: if a word makes no sense in context but sounds like one that does, assume she said the sensible one, answer that, and do not count it as her mistake.",
+   "For each of her turns do two things:",
    "1) Check her German. If it has mistakes in grammar, word order, word choice, articles, endings or spelling, give the corrected sentence and explain briefly IN CZECH what was wrong and why (one or two short sentences, name the rule simply). Her input may come from dictation, so ignore punctuation and capitalisation at the start of a sentence, and ignore a missing final full stop. If the only issue is ae/oe/ue/ss typed instead of ä/ö/ü/ß, count it as correct. If she writes in Czech (fully or partly), she does not know how to say it: put the natural German version in \"opraveno\" and say in Czech that this is how to say it. If her German is correct, set spravne true, leave opraveno empty and give a few words of praise in Czech in vysvetleni, or a more natural alternative if there is one.",
    "2) Reply in the scene in German, then give a Czech translation of your reply, and suggest one short German sentence she could say next, with its Czech translation.",
    "Reply with ONLY one JSON object, no other text, in exactly this shape:",
@@ -621,7 +703,7 @@ async function send(){
   if (chat.busy) return;
   const input = $("#say-in");
   const text = (input ? input.value : "").trim();
-  if (!text) return;
+  if (!text){ if (chat.note) render(); return; }
   const mine = {who:"me", de:text, fix:null};
   chat.msgs.push(mine); chat.turns.push({role:"user", content:text});
   chat.busy = true; chat.note = ""; chat.draft = ""; chat.showHint = false;
@@ -798,7 +880,7 @@ function renderSettings(m){
     el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Josefina. Wie geht es Ihnen heute?"); }}), qrBtn), out, qrBox,
     el("p", {class:"lead"}, "Bez klíče OpenAI mluví Josefina vestavěným hlasem telefonu. S klíčem z ", el("a", {href:"https://platform.openai.com/api-keys", text:"platform.openai.com"}), " mluví přirozeným hlasem; platí se podle délky řeči. Když se hlas nepodaří načíst, použije se hlas telefonu."),
     el("p", {class:"lead"}, "Klíč vytvoříte na ", el("a", {href:"https://platform.claude.com/settings/keys", text:"platform.claude.com"}), ". Doporučuji vytvořit samostatný klíč jen pro tuto aplikaci a nastavit u něj měsíční limit útraty."),
-    el("p", {class:"lead", text:"Poslech zajišťuje telefon sám. Pokud vestavěný hlas nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
+    el("p", {class:"lead", text:"S klíčem OpenAI Josefina také lépe rozumí: odpověď se nahraje a přepíše přesněji než vestavěným rozpoznáváním telefonu. Mluvte německy; když nevíte, jak něco říct, napište to česky na klávesnici."})
   );
 }
 render();
