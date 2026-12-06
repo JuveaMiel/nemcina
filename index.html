@@ -275,6 +275,21 @@ const store = {
 };
 let scores = store.get("scores", {});
 let mistakes = store.get("mistakes", []);
+/* keys handed over from the computer by QR code: read once from the address, save here, then wipe the address */
+let keysImported = false;
+(function importKeys(){
+  const m = location.hash.match(/^#klice=([A-Za-z0-9_-]+)$/);
+  if (!m) return;
+  try{
+    const d = JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));
+    if (d && typeof d.a === "string" && d.a) store.set("key", d.a);
+    if (d && typeof d.o === "string" && d.o) store.set("oaKey", d.o);
+    if (d && typeof d.v === "string" && d.v) store.set("voice", d.v);
+    if (d && typeof d.m === "string" && d.m) store.set("model", d.m);
+    keysImported = true;
+  }catch(e){}
+  try{ history.replaceState(null, "", location.pathname + "#nastaveni"); }catch(e){ location.hash = "nastaveni"; }
+})();
 
 /* ---------- helpers ---------- */
 const $ = (s, r=document) => r.querySelector(s);
@@ -746,6 +761,23 @@ function renderSettings(m){
   for (const [v, n] of [["coral","Coral (vřelý ženský)"],["nova","Nova (jasný ženský)"],["shimmer","Shimmer (jemný ženský)"],["sage","Sage (klidný)"],["alloy","Alloy (neutrální)"]]) voice.append(el("option", {value:v, text:n}));
   voice.value = store.get("voice", "coral");
   const out = el("div", {class:"cs", id:"key-status", role:"status"});
+  if (keysImported){ out.textContent = "Klíče z počítače jsou uložené v tomto telefonu. Můžete začít mluvit."; keysImported = false; }
+  const qrBox = el("div", {id:"qr-box", hidden:true, style:"background:#fff;color:#111;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center"});
+  const qrBtn = el("button", {class:"btn accent", type:"button", text:"Přenést klíče do telefonu (QR kód)", onclick: async ()=>{
+    store.set("key", key.value.trim()); store.set("model", model.value); store.set("oaKey", oa.value.trim()); store.set("voice", voice.value);
+    sample = getKey() ? makeSample() : null;
+    if (!getKey()){ out.textContent = "Nejdřív vložte klíč Anthropic."; return; }
+    out.textContent = "Připravuji QR kód…";
+    try{
+      if (!window.qrcode) await new Promise((ok, no) => { const sc = document.createElement("script"); sc.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"; sc.onload = ok; sc.onerror = no; document.head.append(sc); });
+      const payload = btoa(unescape(encodeURIComponent(JSON.stringify({a:getKey(), o:store.get("oaKey",""), v:voice.value, m:model.value})))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+      const q = window.qrcode(0, "L"); q.addData(location.origin + location.pathname + "#klice=" + payload); q.make();
+      const pic = el("div", {style:"width:min(100%,340px)"}); pic.innerHTML = q.createSvgTag({cellSize:4, margin:2, scalable:true});
+      qrBox.replaceChildren(pic, el("div", {text:"Namiřte na kód fotoaparát telefonu a otevřete odkaz. Klíče se uloží do telefonu samy."}), el("div", {style:"font-weight:700", text:"Kód nikomu neukazujte ani neposílejte, obsahuje vaše klíče."}),
+        el("button", {class:"btn", type:"button", style:"background:#eee;color:#111", text:"Skrýt kód", onclick:()=>{ qrBox.hidden = true; qrBox.replaceChildren(); }}));
+      qrBox.hidden = false; out.textContent = "";
+    }catch(e){ out.textContent = "QR kód se nepodařilo vytvořit. Zkontrolujte připojení k internetu."; }
+  }});
   const save = el("button", {class:"btn primary", type:"button", text:"Uložit a vyzkoušet", onclick: async ()=>{
     store.set("key", key.value.trim()); store.set("model", model.value); store.set("oaKey", oa.value.trim()); store.set("voice", voice.value);
     sample = getKey() ? makeSample() : null;
@@ -763,7 +795,7 @@ function renderSettings(m){
       el("label", {for:"api-model"}, "Kvalita odpovědí", model),
       el("label", {for:"oa-key"}, "API klíč OpenAI pro přirozený hlas (nepovinné)", oa),
       el("label", {for:"oa-voice"}, "Annin hlas", voice)),
-    el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Anna. Wie geht es Ihnen heute?"); }})), out,
+    el("div", {class:"row"}, save, el("button", {class:"btn accent", type:"button", text:"Přehrát ukázku hlasu", onclick:()=>{ store.set("oaKey", oa.value.trim()); store.set("voice", voice.value); say("Hallo! Ich bin Anna. Wie geht es Ihnen heute?"); }}), qrBtn), out, qrBox,
     el("p", {class:"lead"}, "Bez klíče OpenAI mluví Anna vestavěným hlasem telefonu. S klíčem z ", el("a", {href:"https://platform.openai.com/api-keys", text:"platform.openai.com"}), " mluví přirozeným hlasem; platí se podle délky řeči. Když se hlas nepodaří načíst, použije se hlas telefonu."),
     el("p", {class:"lead"}, "Klíč vytvoříte na ", el("a", {href:"https://platform.claude.com/settings/keys", text:"platform.claude.com"}), ". Doporučuji vytvořit samostatný klíč jen pro tuto aplikaci a nastavit u něj měsíční limit útraty."),
     el("p", {class:"lead", text:"Poslech zajišťuje telefon sám. Pokud vestavěný hlas nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
