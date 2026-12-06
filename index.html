@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Němčina">
+<meta name="theme-color" content="#14213d">
+<title>Němčina od základů</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column, three views (lekce / rozhovor / chyby) under a fixed tab bar.
+   German is always set in the display face and ink colour, Czech in the body face and muted. */
+:root{
+  --paper:#f3f5f8; --card:#ffffff; --ink:#14213d; --muted:#5b6780; --line:#d9dfe8;
+  --accent:#e0a800; --accent-ink:#14213d; --accent-soft:#fdf3cf;
+  --good:#1f7a4d; --good-soft:#e2f3ea; --bad:#b3372e; --bad-soft:#fbe7e4;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --paper:#10151f; --card:#19202e; --ink:#eef1f6; --muted:#9aa5ba; --line:#2c3547;
+    --accent:#f2bd1d; --accent-ink:#14213d; --accent-soft:#3a3113;
+    --good:#5fc994; --good-soft:#163526; --bad:#f08a80; --bad-soft:#3d1c19;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#10151f; --card:#19202e; --ink:#eef1f6; --muted:#9aa5ba; --line:#2c3547;
+  --accent:#f2bd1d; --accent-ink:#14213d; --accent-soft:#3a3113;
+  --good:#5fc994; --good-soft:#163526; --bad:#f08a80; --bad-soft:#3d1c19;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:12px 16px 0;display:flex;flex-direction:column;gap:10px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand h1{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:26px;margin:0;letter-spacing:-.01em}
+.brand h1 span{background:var(--accent);color:var(--accent-ink);padding:0 6px;border-radius:4px}
+.brand p{margin:0;color:var(--muted);font-size:15px}
+nav{display:flex;gap:4px}
+nav a{flex:1;text-align:center;padding:9px 6px;text-decoration:none;color:var(--muted);font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--display);font-stretch:85%;font-weight:700;font-size:22px;margin:0;text-wrap:balance}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 14px;font-weight:600;min-height:42px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.accent{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.icon{border:1px solid var(--line);background:var(--card);border-radius:50%;width:38px;height:38px;flex:none;display:grid;place-items:center;padding:0}
+.icon:hover{border-color:var(--ink)}
+.icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.no-voice .say{display:none}
+
+/* lessons */
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--accent)}
+.lessons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.lesson{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.lesson:hover{border-color:var(--ink)}
+.lesson .n{font-family:var(--display);font-weight:800;font-size:24px;width:30px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lesson .t{flex:1;min-width:0}
+.lesson .t b{display:block}
+.lesson .t small{color:var(--muted);font-size:15px}
+.pill{font-size:13px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--line);color:var(--muted);white-space:nowrap}
+.pill.done{background:var(--good-soft);color:var(--good)}
+.tip{background:var(--accent-soft);border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0}
+.tip b{font-family:var(--display)}
+.phrases{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.phrases li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.phrases li:last-child{border-bottom:0}
+.phrases .tx{flex:1;min-width:0}
+.de{font-family:var(--display);font-weight:600;font-size:19px;overflow-wrap:anywhere}
+.cs{color:var(--muted);font-size:16px}
+.pron{color:var(--muted);font-size:14px;font-style:italic}
+
+/* quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.quiz .q{font-size:20px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:10px 12px;font-family:var(--display);font-weight:600}
+.opts button.right{background:var(--good-soft);border-color:var(--good);color:var(--good)}
+.opts button.wrong{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+
+/* chat */
+.setup{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.setup label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted);font-weight:600}
+select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px;color:var(--ink);font-weight:400}
+.toggles{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.toggles label{display:flex;gap:6px;align-items:center}
+.chat{display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;display:flex;flex-direction:column;gap:6px}
+.msg.anna{align-self:flex-start}
+.msg.me{align-self:flex-end;align-items:flex-end}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start}
+.msg.me .bubble{background:var(--ink);color:var(--paper);border-color:var(--ink);border-radius:14px 14px 4px 14px}
+.msg.me .bubble .de{font-family:var(--body);font-weight:400;font-size:17px}
+.who{font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+body.no-cs .chat .cs{display:none}
+.fix{border-radius:10px;padding:8px 12px;font-size:16px;border-left:4px solid;max-width:100%}
+.fix.ok{background:var(--good-soft);border-color:var(--good)}
+.fix.err{background:var(--bad-soft);border-color:var(--bad)}
+.fix .lab{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.fix.ok .lab{color:var(--good)} .fix.err .lab{color:var(--bad)}
+.fix .line{display:flex;gap:8px;align-items:center}
+.hintbox{font-size:15px;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:6px 10px}
+.hintbox b{font-family:var(--display);color:var(--ink)}
+.linkbtn{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;font-size:15px}
+.thinking{color:var(--muted);font-style:italic}
+.composer{position:sticky;bottom:0;background:var(--paper);padding:10px 0 12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.composer .in{display:flex;gap:8px;align-items:flex-end}
+textarea{flex:1;min-width:0;resize:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;max-height:140px}
+.keys{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.keys button{border:1px solid var(--line);background:var(--card);border-radius:6px;min-width:36px;height:34px;font-weight:600}
+.keys span{color:var(--muted);font-size:14px}
+.stage{display:flex;gap:12px;align-items:center}
+.avatar{width:52px;height:52px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:800;font-size:26px}
+.stage-text{flex:1;min-width:0;font-size:15px;color:var(--muted)}
+.talk{display:flex;gap:8px;align-items:center;flex:none;border:0;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-family:var(--display);font-weight:700;font-size:19px;padding:0 22px;min-height:56px}
+.talk svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.talk.on{background:var(--bad);color:#fff}
+.talk:disabled{opacity:.5;cursor:default}
+@keyframes ring{from{box-shadow:0 0 0 0 var(--accent)}to{box-shadow:0 0 0 12px transparent}}
+@keyframes ringbad{from{box-shadow:0 0 0 0 var(--bad)}to{box-shadow:0 0 0 12px transparent}}
+@media (prefers-reduced-motion: no-preference){
+  body.speaking .avatar{animation:ring 1.1s ease-out infinite}
+  .talk.on{animation:ringbad 1.1s ease-out infinite}
+}
+.note{background:var(--bad-soft);border-left:4px solid var(--bad);padding:8px 12px;border-radius:0 8px 8px 0;font-size:15px}
+.partial{color:var(--muted);font-style:italic;font-size:15px;min-height:1.2em}
+
+/* mistakes */
+.mist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mist li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.mist .was{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.mist .now{display:flex;gap:8px;align-items:center}
+.mist .now .de{color:var(--good)}
+.empty{color:var(--muted);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:18px}
+/* call-style conversation screen */
+.call{position:relative;border-radius:20px;overflow:hidden;background:var(--accent-soft);border:3px solid var(--line);height:200px}
+body.speaking .call{border-color:var(--accent)}
+body.listening .call{border-color:var(--bad)}
+.face,.face svg{display:block;width:100%;height:100%}
+.call-name{position:absolute;top:10px;left:10px;background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px}
+.call-name b{font-family:var(--display)}
+.call-status{position:absolute;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 88%,transparent);padding:7px 12px;font-size:14px;text-align:center;color:var(--ink)}
+.face .mouth{opacity:0;transform-box:fill-box;transform-origin:center}
+body.speaking .face .mouth{opacity:1}
+body.speaking .face .smile{opacity:0}
+.face .eye{transform-box:fill-box;transform-origin:center}
+@keyframes talk{from{transform:scaleY(.6)}to{transform:scaleY(3.2)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion: no-preference){
+  body.speaking .face .mouth{animation:talk .22s ease-in-out infinite alternate}
+  .face .eye{animation:blink 4.5s infinite}
+}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:0 18px}
+.icon.big{width:48px;height:48px}
+.icon.big svg{width:22px;height:22px}
+.bar .talk{width:76px;height:76px;min-height:0;padding:0;justify-content:center;border-radius:50%}
+.bar .talk svg{width:32px;height:32px}
+.opts-box .setup{padding-top:8px}
+.opts-box summary{cursor:pointer;color:var(--muted);font-weight:600;font-size:15px}
+.opts-box .toggles{padding-top:8px;flex-direction:column;gap:8px}
+@media (max-width:480px){.setup{grid-template-columns:1fr 1fr}.msg{max-width:96%}.keys{display:none}#main>.lead{display:none}main{gap:12px;padding-top:14px}}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1><span>Deutsch</span> od základů</h1>
+      <p>Němčina pro české mluvčí</p>
+    </div>
+    <nav aria-label="Části aplikace">
+      <a href="#rozhovor" id="nav-rozhovor">Rozhovor</a>
+      <a href="#lekce" id="nav-lekce">Lekce</a>
+      <a href="#chyby" id="nav-chyby">Chyby</a>
+      <a href="#nastaveni" id="nav-nastaveni">Nastavení</a>
+    </nav>
+  </div>
+</header>
+<main id="main"></main>
+
+<script>
+"use strict";
+/* ---------- data ---------- */
+const LESSONS = [
+ {id:"pozdravy", title:"Pozdravy a představení", sub:"Hallo, Guten Tag, Ich heiße…", scen:"seznameni",
+  tip:"„Sie“ s velkým S je vykání, „du“ tykání. S cizími dospělými vždy začněte se „Sie“.",
+  p:[["Hallo!","Ahoj!","halo"],["Guten Morgen!","Dobré ráno!","gútn morgn"],["Guten Tag!","Dobrý den!","gútn ták"],["Guten Abend!","Dobrý večer!","gútn ábnt"],["Wie heißen Sie?","Jak se jmenujete?","ví hajsn zí"],["Ich heiße Jana.","Jmenuji se Jana.","ich hajse jana"],["Woher kommen Sie?","Odkud jste?","vohér komn zí"],["Ich komme aus Tschechien.","Jsem z Česka.","ich kome aus čechijen"],["Freut mich!","Těší mě!","frojt mich"],["Wie geht es Ihnen?","Jak se máte?","ví gét es ínen"],["Auf Wiedersehen!","Na shledanou!","auf vídrzén"],["Tschüss!","Ahoj! (při loučení)","čys"]]},
+ {id:"dorozumeni", title:"Zdvořilost a dorozumění", sub:"Bitte, Danke, Ich verstehe nicht", scen:"volny",
+  tip:"„sp“ a „st“ na začátku slova se čtou „šp“ a „št“ (sprechen = šprechn). „ei“ se čte „aj“, „eu“ se čte „oj“, „ie“ je dlouhé „í“.",
+  p:[["Ja.","Ano.","já"],["Nein.","Ne.","najn"],["Bitte.","Prosím.","bite"],["Danke schön.","Děkuji pěkně.","danke šén"],["Entschuldigung.","Promiňte.","entšuldigung"],["Ich verstehe nicht.","Nerozumím.","ich fršté-e nycht"],["Können Sie das wiederholen?","Můžete to zopakovat?","kenen zí das vídrhóln"],["Sprechen Sie bitte langsam.","Mluvte prosím pomalu.","šprechn zí bite langzám"],["Ich spreche nur ein bisschen Deutsch.","Mluvím jen trochu německy.","ich špreche núr ajn bis-chen dojč"],["Wie sagt man das auf Deutsch?","Jak se to řekne německy?","ví zákt man das auf dojč"],["Kein Problem.","Žádný problém.","kajn problém"]]},
+ {id:"cisla", title:"Čísla", sub:"eins, zwei, drei … hundert", scen:"obchod",
+  tip:"Od 21 se říká nejdřív jednotka: 21 = einundzwanzig („jednadvacet“), 35 = fünfunddreißig.",
+  p:[["eins","1","ajns"],["zwei","2","cvaj"],["drei","3","draj"],["vier","4","fír"],["fünf","5","fynf"],["sechs","6","zeks"],["sieben","7","zíbn"],["acht","8","acht"],["neun","9","nojn"],["zehn","10","cén"],["elf","11","elf"],["zwölf","12","cvelf"],["zwanzig","20","cvancich"],["dreißig","30","drajsich"],["hundert","100","hundrt"]]},
+ {id:"rodina", title:"Já a moje rodina", sub:"Ich bin, ich habe, mein Mann", scen:"rodina",
+  tip:"sein (být): ich bin, du bist, er/sie ist. haben (mít): ich habe, du hast, er/sie hat. „mein“ pro mužský a střední rod, „meine“ pro ženský.",
+  p:[["Ich bin verheiratet.","Jsem vdaná.","ich bin frhajrátet"],["Das ist mein Mann.","To je můj manžel.","das ist majn man"],["Ich habe zwei Kinder.","Mám dvě děti.","ich hábe cvaj kindr"],["Das ist meine Tochter.","To je moje dcera.","das ist majne tochtr"],["Das ist mein Sohn.","To je můj syn.","das ist majn zón"],["Ich wohne in Prag.","Bydlím v Praze.","ich vóne in prák"],["Ich bin vierzig Jahre alt.","Je mi čtyřicet let.","ich bin fírcich járe alt"],["Was sind Sie von Beruf?","Jaké je vaše povolání?","vas zint zí fon berúf"],["Ich arbeite im Büro.","Pracuji v kanceláři.","ich arbajte im byró"],["Haben Sie Geschwister?","Máte sourozence?","hábn zí gešvistr"]]},
+ {id:"kavarna", title:"V kavárně a restauraci", sub:"Ich möchte…, Die Rechnung, bitte", scen:"kavarna",
+  tip:"„Ich möchte…“ (chtěla bych) je zdvořilá věta, se kterou si objednáte cokoli.",
+  p:[["Einen Kaffee, bitte.","Jednu kávu, prosím.","ajnen kafé bite"],["Ich möchte ein Wasser.","Chtěla bych vodu.","ich mechte ajn vasr"],["Die Speisekarte, bitte.","Jídelní lístek, prosím.","dí špajzekarte bite"],["Was empfehlen Sie?","Co doporučujete?","vas empféln zí"],["Ich nehme die Suppe.","Dám si polévku.","ich néme dí zupe"],["Mit Milch, ohne Zucker.","S mlékem, bez cukru.","mit milch óne cukr"],["Das schmeckt sehr gut.","Moc mi to chutná.","das šmekt zér gút"],["Die Rechnung, bitte.","Účet, prosím.","dí rechnung bite"],["Kann ich mit Karte zahlen?","Mohu platit kartou?","kan ich mit karte cáln"],["Stimmt so.","To je dobré. (drobné si nechte)","štymt zó"]]},
+ {id:"nakupy", title:"Nakupování", sub:"Was kostet das? Ich nehme es", scen:"obchod",
+  tip:"„zu“ před přídavným jménem znamená „příliš“: zu teuer (příliš drahé), zu klein (příliš malé), zu groß (příliš velké).",
+  p:[["Was kostet das?","Kolik to stojí?","vas kostet das"],["Ich suche eine Jacke.","Hledám bundu.","ich zúche ajne jake"],["Haben Sie das in Größe M?","Máte to ve velikosti M?","hábn zí das in grése em"],["Kann ich das anprobieren?","Mohu si to vyzkoušet?","kan ich das anprobírn"],["Das ist zu teuer.","To je příliš drahé.","das ist cú tojr"],["Das gefällt mir.","To se mi líbí.","das gefelt mír"],["Ich nehme es.","Vezmu si to.","ich néme es"],["Wo ist die Kasse?","Kde je pokladna?","vó ist dí kase"],["Eine Tüte, bitte.","Tašku, prosím.","ajne týte bite"],["Ich schaue nur.","Jen se dívám.","ich šaue núr"]]},
+ {id:"cesta", title:"Cesta a orientace", sub:"Wo ist…? links, rechts, geradeaus", scen:"cesta",
+  tip:"Každé podstatné jméno má člen: der (mužský), die (ženský), das (střední). Učte se slovo vždy i se členem: der Bahnhof, die Kasse, das Zentrum.",
+  p:[["Wo ist der Bahnhof?","Kde je nádraží?","vó ist dér bánhóf"],["Wie komme ich zum Zentrum?","Jak se dostanu do centra?","ví kome ich cum centrum"],["Geradeaus.","Rovně.","geráde-aus"],["Links.","Vlevo.","links"],["Rechts.","Vpravo.","rechts"],["Ist es weit?","Je to daleko?","ist es vajt"],["Eine Fahrkarte nach Wien, bitte.","Jednu jízdenku do Vídně, prosím.","ajne fárkarte nách vín bite"],["Wann fährt der Zug?","Kdy jede vlak?","van fért dér cúk"],["Wo ist die Toilette?","Kde je toaleta?","vó ist dí toalete"],["Ich habe mich verlaufen.","Zabloudila jsem.","ich hábe mich frlaufn"]]},
+ {id:"cas", title:"Čas a domluva", sub:"heute, morgen, um acht Uhr", scen:"schuzka",
+  tip:"Sloveso stojí v německé větě vždy na druhém místě: „Morgen habe ich Zeit.“ Dny: Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag.",
+  p:[["Wie spät ist es?","Kolik je hodin?","ví špét ist es"],["Es ist drei Uhr.","Jsou tři hodiny.","es ist draj úr"],["heute","dnes","hojte"],["morgen","zítra","morgn"],["gestern","včera","gestrn"],["Am Montag.","V pondělí.","am mónták"],["Um acht Uhr.","V osm hodin.","um acht úr"],["Haben Sie morgen Zeit?","Máte zítra čas?","hábn zí morgn cajt"],["Ich habe einen Termin.","Mám domluvenou schůzku.","ich hábe ajnen termín"],["Am Wochenende.","O víkendu.","am vochnende"],["Bis morgen!","Zítra na shledanou!","bis morgn"]]}
+];
+const SCEN = {
+ seznameni:{name:"Seznámení", role:"You have just met the learner at a party and are getting to know each other.", de:"Hallo! Ich heiße Anna. Wie heißen Sie?", cs:"Ahoj! Jmenuji se Anna. Jak se jmenujete?", hd:"Ich heiße …", hc:"Jmenuji se …"},
+ kavarna:{name:"V kavárně", role:"You are a waitress in a café; the learner is the guest ordering, eating and paying.", de:"Guten Tag! Was möchten Sie trinken?", cs:"Dobrý den! Co si dáte k pití?", hd:"Einen Kaffee, bitte.", hc:"Jednu kávu, prosím."},
+ obchod:{name:"V obchodě", role:"You are a shop assistant in a clothes shop; the learner is a customer asking about items, sizes and prices.", de:"Guten Tag! Kann ich Ihnen helfen?", cs:"Dobrý den! Mohu vám pomoci?", hd:"Ich suche eine Jacke.", hc:"Hledám bundu."},
+ cesta:{name:"Ptám se na cestu", role:"You are a local in a German town; the learner is a tourist asking for directions and transport.", de:"Guten Tag! Suchen Sie etwas?", cs:"Dobrý den! Hledáte něco?", hd:"Ja. Wo ist der Bahnhof?", hc:"Ano. Kde je nádraží?"},
+ rodina:{name:"O rodině a o sobě", role:"You are a friendly neighbour chatting with the learner about family, home and work.", de:"Erzählen Sie mir von Ihrer Familie. Sind Sie verheiratet?", cs:"Povězte mi o své rodině. Jste vdaná?", hd:"Ja, ich bin verheiratet.", hc:"Ano, jsem vdaná."},
+ schuzka:{name:"Domluva schůzky", role:"You are a friend arranging when and where to meet the learner for coffee.", de:"Hallo! Haben Sie morgen Zeit für einen Kaffee?", cs:"Ahoj! Máte zítra čas na kávu?", hd:"Ja, um drei Uhr.", hc:"Ano, ve tři hodiny."},
+ volny:{name:"Volný rozhovor", role:"You are a friendly acquaintance making everyday small talk about the day, hobbies, weather and plans.", de:"Hallo! Wie geht es Ihnen heute?", cs:"Ahoj! Jak se dnes máte?", hd:"Danke, gut. Und Ihnen?", hc:"Děkuji, dobře. A vy?"}
+};
+const LEVELS = {
+ a0:{name:"Úplný začátek", rule:"The learner is an absolute beginner. Use only the present tense, the most common A1 words and sentences of at most 7 words. Ask one simple question at a time."},
+ a1:{name:"Už něco umím", rule:"The learner is at level A1 to A2. Use simple sentences of at most 12 words, present tense and occasionally Perfekt. Ask one question at a time."}
+};
+
+/* ---------- storage ---------- */
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("nem."+k); return v==null? d : JSON.parse(v);}catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("nem."+k, JSON.stringify(v)); }catch(e){} }
+};
+let scores = store.get("scores", {});
+let mistakes = store.get("mistakes", []);
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if (attrs) for (const k in attrs){
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "text") n.textContent = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids) if (c != null) n.append(c);
+  return n;
+}
+function svg(paths){
+  const s = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","0 0 24 24"); s.setAttribute("aria-hidden","true");
+  for (const d of paths){ const p = document.createElementNS("http://www.w3.org/2000/svg","path"); p.setAttribute("d", d); s.append(p); }
+  return s;
+}
+const ICON_SAY = ["M4 9v6h4l5 4V5L8 9H4z","M16.5 8.5a5 5 0 0 1 0 7","M19 6a8.5 8.5 0 0 1 0 12"];
+const ICON_MIC = ["M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z","M6 11a6 6 0 0 0 12 0","M12 17v4"];
+function shuffle(a){ a = a.slice(); for (let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* ---------- capabilities ---------- */
+let sample = null, tts = null, dict = null, capsReady = false;
+let slow = store.get("slow", false), autoSpeak = store.get("auto", true), showCs = store.get("showcs", true);
+const hasSynth = "speechSynthesis" in window;
+function say(text){
+  text = String(text||"").replace(/\s*\/\s*/g, ". ").replace(/…/g,"").slice(0,1500);
+  if (!text.trim()) return;
+  const rate = slow ? 0.75 : 0.95;
+  if (tts){ tts.speak(text, {language:"de", rate}).catch(()=>{}); return; }
+  if (hasSynth){ try{ const u = new SpeechSynthesisUtterance(text); u.lang="de-DE"; u.rate = slow?0.7:0.9; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+}
+/* Anna says the corrected sentence first, then her reply. */
+function sayReply(fixed, reply){
+  if (tts && fixed){
+    const rate = slow ? 0.75 : 0.95;
+    tts.speak([{text:"Správně je:", language:"cs"}, {text:fixed, language:"de", rate}, {text:reply, language:"de", rate}]).catch(()=>{});
+  } else say(fixed ? fixed.replace(/[.!?]*$/, ". ") + reply : reply);
+}
+/* voice turn: one tap starts listening, a pause in speech sends the answer */
+let listening = false, speaking = false, silence = null;
+function armSilence(){
+  clearTimeout(silence);
+  silence = setTimeout(() => { const i = $("#say-in"); if (dict && dict.active() && i && i.value.trim()) send(); }, 1800);
+}
+function stageText(){
+  if (chat.busy) return "Anna přemýšlí…";
+  if (listening) return "Poslouchám. Mluvte německy, po odmlce odpověď sama odešlu.";
+  if (speaking) return "Anna mluví…";
+  if (!sample) return "Nejdřív vložte API klíč v Nastavení.";
+  if (dict) return "Ťukněte na mikrofon a odpovězte nahlas.";
+  return "Tento prohlížeč neumí poslouchat. Otevřete stránku v Chrome (Android) nebo v Safari (iPhone), nebo odpověď napište.";
+}
+function updateStage(){
+  document.body.classList.toggle("speaking", speaking);
+  document.body.classList.toggle("listening", listening);
+  const s = $("#stage-text"); if (s) s.textContent = stageText();
+  const b = $("#mic"); if (b){ b.classList.toggle("on", listening); b.setAttribute("aria-pressed", listening); b.setAttribute("aria-label", listening ? "Hotovo, odeslat" : "Mluvit"); }
+}
+function sayBtn(text){
+  return el("button", {class:"icon say", type:"button", "aria-label":"Přehrát německy", title:"Přehrát německy", onclick:()=>say(text)}, svg(ICON_SAY));
+}
+/* ---- phone build: the browser's own speech recognition and voices, Claude API for Anna ---- */
+const getKey = () => store.get("key", "");
+function makeSample(){
+  return { json: async (input, opts = {}) => {
+    const model = store.get("model", "claude-haiku-5-5");
+    const headers = {"content-type":"application/json", "x-api-key":getKey(), "anthropic-version":"2026-10-21", "anthropic-dangerous-direct-browser-access":"true"};
+    const body = {model, max_tokens:4000, output_config:{effort:"low"}, messages:input};
+    if (model === "claude-opus-5-5"){ headers["anthropic-beta"] = "server-side-fallback-2026-07-01"; body.fallbacks = "default"; }
+    let res;
+    try{ res = await fetch("https://api.anthropic.com/v1/messages", {method:"POST", headers, body:JSON.stringify(body), signal:opts.signal}); }
+    catch(e){ throw {code: e && e.name === "AbortError" ? "cancelled" : "upstream_error"}; }
+    if (!res.ok) throw {code: res.status === 401 || res.status === 403 ? "bad_key" : res.status === 429 ? "rate_limited" : res.status === 400 ? "bad_request" : "upstream_error"};
+    const data = await res.json();
+    if (data.stop_reason === "refusal") throw {code:"refused"};
+    const text = (data.content || []).filter(x => x.type === "text").map(x => x.text).join("");
+    try{ return JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)); }catch(e){ throw {code:"invalid_json"}; }
+  }};
+}
+function makeTts(){
+  if (!hasSynth) return null;
+  const hs = []; let token = 0, timer = null;
+  const emit = s => hs.forEach(h => h({state:s}));
+  const voiceFor = lang => { try{ return speechSynthesis.getVoices().find(v => v.lang.replace("_","-").toLowerCase().startsWith(lang)) || null; }catch(e){ return null; } };
+  try{ speechSynthesis.getVoices(); }catch(e){}
+  return {
+    onState(h){ hs.push(h); },
+    stop(){ token++; wantListen = false; clearTimeout(timer); try{ speechSynthesis.cancel(); }catch(e){} emit("idle"); },
+    speak(what, opts = {}){
+      const lines = Array.isArray(what) ? what : [{text:what, language:opts.language, rate:opts.rate}];
+      const my = ++token; clearTimeout(timer);
+      try{ speechSynthesis.cancel(); }catch(e){}
+      return new Promise(resolve => {
+        let left = lines.length, chars = 0;
+        const done = () => { if (my !== token) return resolve(); token++; clearTimeout(timer); emit("idle"); resolve(); onSpeechEnd(); };
+        for (const l of lines){
+          const u = new SpeechSynthesisUtterance(l.text); const lang = l.language === "cs" ? "cs" : "de";
+          u.lang = lang === "cs" ? "cs-CZ" : "de-DE"; const v = voiceFor(lang); if (v) u.voice = v;
+          u.rate = l.rate || opts.rate || 0.95; chars += l.text.length;
+          u.onend = u.onerror = () => { if (--left <= 0) done(); };
+          speechSynthesis.speak(u);
+        }
+        emit("speaking");
+        timer = setTimeout(done, chars * 120 + 5000);
+      });
+    }
+  };
+}
+function makeDict(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  let rec = null, act = false, got = false; const hP = [], hF = [], hS = [];
+  const state = (s, reason) => hS.forEach(h => h({state:s, reason}));
+  return {
+    onPartial(h){ hP.push(h); }, onFinal(h){ hF.push(h); }, onState(h){ hS.push(h); },
+    active(){ return act; },
+    start(){ return new Promise((resolve, reject) => {
+      if (act) return resolve();
+      rec = new SR(); rec.lang = "de-DE"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+      got = false; let started = false;
+      rec.onstart = () => { started = true; act = true; state("listening"); resolve(); };
+      rec.onresult = e => {
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++){
+          const r = e.results[i];
+          if (r.isFinal){ const t = r[0].transcript.trim(); if (t){ got = true; hF.forEach(h => h({text:" " + t})); } }
+          else interim += r[0].transcript;
+        }
+        hP.forEach(h => h({text:interim}));
+      };
+      rec.onerror = e => { if (!started) reject({code: e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error === "language-not-supported" ? "unavailable" : "upstream_error"}); };
+      rec.onend = () => { act = false; state("idle", "stopped"); if (!started) reject({code:"stopped"}); else if (got) send(); };
+      try{ rec.start(); }catch(e){ reject({code:"upstream_error"}); }
+    }); },
+    stop(){ return new Promise(res => {
+      if (!act || !rec) return res();
+      rec.onend = () => { act = false; state("idle", "stopped"); res(); };
+      try{ rec.stop(); }catch(e){ act = false; state("idle", "stopped"); res(); }
+    }); }
+  };
+}
+/* hands-free: once Anna stops speaking, listen for the answer without another tap */
+let handsFree = store.get("hands", true), wantListen = false;
+function onSpeechEnd(){
+  if (!wantListen) return; wantListen = false;
+  if (handsFree && view() === "rozhovor" && sample && dict && !dict.active() && !chat.busy) dict.start().catch(()=>{});
+}
+document.addEventListener("pointerdown", function unlock(){
+  document.removeEventListener("pointerdown", unlock);
+  if (hasSynth){ try{ speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); }catch(e){} }
+});
+(function initCaps(){
+  tts = makeTts(); dict = makeDict(); sample = getKey() ? makeSample() : null;
+  if (dict){
+    dict.onPartial(({text}) => { const p = $("#partial"); if (p) p.textContent = text; if (text) clearTimeout(silence); });
+    dict.onFinal(({text}) => { const i = $("#say-in"); if (i){ i.value = i.value ? i.value + text : text.replace(/^\s+/,""); chat.draft = i.value; grow(i); } armSilence(); });
+    dict.onState(({state}) => { listening = state !== "idle"; if (!listening){ clearTimeout(silence); const p=$("#partial"); if(p) p.textContent=""; } updateStage(); });
+  }
+  if (tts) tts.onState(({state}) => { speaking = state === "speaking"; updateStage(); });
+  capsReady = true;
+  document.body.classList.toggle("no-voice", !tts);
+})();
+
+/* ---------- routing ---------- */
+let openLesson = null, quiz = null;
+function view(){ const h = location.hash.replace("#",""); return ["lekce","rozhovor","chyby","nastaveni"].includes(h) ? h : "rozhovor"; }
+window.addEventListener("hashchange", () => { openLesson = null; quiz = null; render(); window.scrollTo(0,0); });
+function render(){
+  const v = view();
+  for (const n of ["lekce","rozhovor","chyby","nastaveni"]){ const a = $("#nav-"+n); if (n===v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); }
+  $("#nav-chyby").textContent = mistakes.length ? "Chyby ("+mistakes.length+")" : "Chyby";
+  document.body.classList.toggle("no-cs", !showCs);
+  const m = $("#main"); m.replaceChildren();
+  if (v === "lekce") (quiz ? renderQuiz : openLesson ? renderLesson : renderLessons)(m);
+  else if (v === "rozhovor") renderChat(m);
+  else if (v === "chyby") renderMistakes(m);
+  else renderSettings(m);
+}
+
+/* ---------- lessons ---------- */
+function renderLessons(m){
+  const done = LESSONS.filter(l => (scores[l.id]||0) >= 80).length;
+  m.append(
+    el("h2", {text:"Lekce pro začátečníky"}),
+    el("p", {class:"lead", text:"Projděte si fráze, poslechněte si je a zkuste krátký test. Potom si téma vyzkoušejte v rozhovoru s Annou, která vás opraví."}),
+    el("div", {class:"row"}, el("div", {class:"progress", style:"flex:1", role:"progressbar", "aria-valuemin":"0", "aria-valuemax":LESSONS.length, "aria-valuenow":done, "aria-label":"Hotové lekce"}, el("i", {style:"width:"+(done/LESSONS.length*100)+"%"})), el("span", {class:"cs", text:done+" z "+LESSONS.length+" hotovo"}))
+  );
+  const ul = el("ol", {class:"lessons"});
+  LESSONS.forEach((l,i) => {
+    const sc = scores[l.id];
+    ul.append(el("li", null, el("button", {class:"lesson", type:"button", onclick:()=>{ openLesson = l; render(); window.scrollTo(0,0); }},
+      el("span", {class:"n", text:String(i+1)}),
+      el("span", {class:"t"}, el("b", {text:l.title}), el("small", {text:l.sub})),
+      el("span", {class:"pill"+(sc>=80?" done":""), text: sc==null ? l.p.length+" frází" : sc>=80 ? "Hotovo "+sc+" %" : "Test "+sc+" %"})
+    )));
+  });
+  m.append(ul);
+}
+function renderLesson(m){
+  const l = openLesson;
+  m.append(
+    el("div", {class:"row"}, el("button", {class:"btn", type:"button", onclick:()=>{ openLesson=null; render(); }, text:"← Všechny lekce"})),
+    el("h2", {text:l.title}),
+    el("div", {class:"tip"}, el("b", {text:"Tip: "}), l.tip)
+  );
+  const ul = el("ul", {class:"phrases"});
+  for (const [de,cs,pr] of l.p){
+    ul.append(el("li", null, sayBtn(de), el("div", {class:"tx"}, el("div", {class:"de", lang:"de", text:de}), el("div", {class:"cs", text:cs}), el("div", {class:"pron", text:"čti: "+pr}))));
+  }
+  m.append(ul, el("div", {class:"row"},
+    el("button", {class:"btn primary", type:"button", onclick:()=>startQuiz(l), text:"Vyzkoušet se"}),
+    el("button", {class:"btn accent", type:"button", onclick:()=>{ chat.scen = l.scen; resetChat(); location.hash = "rozhovor"; }, text:"Mluvit o tom s Annou"})
+  ));
+}
+function startQuiz(l){
+  const items = shuffle(l.p).slice(0, Math.min(6, l.p.length));
+  quiz = {l, items, i:0, right:0, picked:null, opts:null};
+  render(); window.scrollTo(0,0);
+}
+function renderQuiz(m){
+  const q = quiz, l = q.l;
+  if (q.i >= q.items.length){
+    const pct = Math.round(q.right / q.items.length * 100);
+    if (pct > (scores[l.id]||0)){ scores[l.id] = pct; store.set("scores", scores); }
+    m.append(el("h2", {text: pct>=80 ? "Výborně!" : "Ještě jednou a půjde to"}),
+      el("div", {class:"quiz"}, el("div", {class:"q", text:q.right+" z "+q.items.length+" správně ("+pct+" %)"}),
+        el("p", {class:"lead", text: pct>=80 ? "Lekce je splněná. Teď si téma vyzkoušejte v rozhovoru." : "Lekce se počítá jako hotová od 80 %. Projděte si fráze znovu a zkuste to ještě jednou."}),
+        el("div", {class:"row"},
+          el("button", {class:"btn", type:"button", onclick:()=>startQuiz(l), text:"Zkusit znovu"}),
+          el("button", {class:"btn", type:"button", onclick:()=>{ quiz=null; render(); }, text:"Zpět na fráze"}),
+          el("button", {class:"btn accent", type:"button", onclick:()=>{ quiz=null; chat.scen=l.scen; resetChat(); location.hash="rozhovor"; }, text:"Mluvit o tom s Annou"}))));
+    return;
+  }
+  const item = q.items[q.i];
+  if (!q.opts) q.opts = shuffle([item, ...shuffle(l.p.filter(x => x!==item && x[0]!==item[0])).slice(0,3)]);
+  const box = el("div", {class:"quiz"},
+    el("div", {class:"cs", text:"Otázka "+(q.i+1)+" z "+q.items.length+" · Jak se řekne německy:"}),
+    el("div", {class:"q", text:item[1]}));
+  const opts = el("div", {class:"opts"});
+  for (const o of q.opts){
+    const b = el("button", {type:"button", lang:"de", text:o[0], disabled: q.picked!=null, onclick:()=>{ q.picked = o; if (o===item) q.right++; say(item[0]); render(); }});
+    if (q.picked){ if (o===item) b.classList.add("right"); else if (o===q.picked) b.classList.add("wrong"); }
+    opts.append(b);
+  }
+  box.append(opts);
+  if (q.picked){
+    box.append(el("div", {class: "fix "+(q.picked===item?"ok":"err")}, el("div", {class:"lab", text: q.picked===item ? "Správně" : "Správná odpověď"}),
+      el("div", {class:"line"}, sayBtn(item[0]), el("span", null, el("span", {class:"de", lang:"de", text:item[0]}), el("span", {class:"pron", text:"  čti: "+item[2]})))),
+      el("div", {class:"row"}, el("button", {class:"btn primary", type:"button", id:"next", onclick:()=>{ q.i++; q.picked=null; q.opts=null; render(); }, text: q.i+1<q.items.length ? "Další" : "Vyhodnotit"})));
+  }
+  m.append(el("div", {class:"row"}, el("button", {class:"btn", type:"button", onclick:()=>{ quiz=null; render(); }, text:"← "+l.title})), box);
+  const nx = $("#next"); if (nx) nx.focus();
+}
+
+/* ---------- conversation ---------- */
+const chat = {scen: store.get("scen","seznameni"), level: store.get("level","a0"), msgs:[], turns:[], busy:false, note:"", ctl:null, draft:""};
+if (!SCEN[chat.scen]) chat.scen = "seznameni";
+if (!LEVELS[chat.level]) chat.level = "a0";
+function resetChat(){
+  if (chat.ctl) chat.ctl.abort();
+  const s = SCEN[chat.scen];
+  chat.msgs = [{who:"anna", de:s.de, cs:s.cs, hd:s.hd, hc:s.hc}];
+  chat.turns = [{role:"assistant", content: JSON.stringify({spravne:true, opraveno:"", vysvetleni:"", odpoved_de:s.de, odpoved_cs:s.cs, napoveda_de:s.hd, napoveda_cs:s.hc})}];
+  chat.busy = false; chat.note = ""; chat.draft = "";
+  store.set("scen", chat.scen); store.set("level", chat.level);
+}
+resetChat();
+function rules(){
+  const s = SCEN[chat.scen];
+  return [
+   "You are Anna, a warm, patient German conversation partner and teacher for a Czech woman who is learning German from scratch.",
+   "Scene: " + s.role,
+   LEVELS[chat.level].rule,
+   "Always address her formally with Sie. Stay in the scene and keep the conversation moving with one short follow-up question.",
+   "Every message from her is her spoken or typed turn in the conversation. For each one do two things:",
+   "1) Check her German. If it has mistakes in grammar, word order, word choice, articles, endings or spelling, give the corrected sentence and explain briefly IN CZECH what was wrong and why (one or two short sentences, name the rule simply). Her input may come from dictation, so ignore punctuation and capitalisation at the start of a sentence, and ignore a missing final full stop. If the only issue is ae/oe/ue/ss typed instead of ä/ö/ü/ß, count it as correct. If she writes in Czech (fully or partly), she does not know how to say it: put the natural German version in \"opraveno\" and say in Czech that this is how to say it. If her German is correct, set spravne true, leave opraveno empty and give a few words of praise in Czech in vysvetleni, or a more natural alternative if there is one.",
+   "2) Reply in the scene in German, then give a Czech translation of your reply, and suggest one short German sentence she could say next, with its Czech translation.",
+   "Reply with ONLY one JSON object, no other text, in exactly this shape:",
+   '{"spravne": true|false, "opraveno": "corrected German sentence or empty string", "vysvetleni": "short Czech explanation or praise", "odpoved_de": "your German reply", "odpoved_cs": "Czech translation of your reply", "napoveda_de": "a German sentence she could say next", "napoveda_cs": "its Czech translation"}'
+  ].join("\n");
+}
+const ERR = {
+  bad_key:"API klíč není platný. Zkontrolujte ho v Nastavení.",
+  bad_request:"Požadavek byl odmítnut. Zkontrolujte, že je na účtu Anthropic kredit.",
+  rate_limited:"Příliš mnoho zpráv najednou nebo vyčerpaný limit. Zkuste to za chvíli znovu.",
+  refused:"Na tuhle zprávu Anna odpovědět nemůže. Zkuste to říct jinak.",
+  invalid_json:"Odpověď se nepodařilo přečíst. Pošlete prosím zprávu ještě jednou."
+};
+function grow(t){ t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight+2, 140) + "px"; }
+async function send(){
+  if (chat.busy || !sample) return;
+  clearTimeout(silence);
+  if (dict && dict.active()){ try{ await dict.stop(); }catch(e){} }
+  if (chat.busy) return;
+  const input = $("#say-in");
+  const text = (input ? input.value : "").trim();
+  if (!text) return;
+  const mine = {who:"me", de:text, fix:null};
+  chat.msgs.push(mine); chat.turns.push({role:"user", content:text});
+  chat.busy = true; chat.note = ""; chat.draft = ""; chat.showHint = false;
+  render(); scrollEnd();
+  chat.ctl = new AbortController();
+  const myCtl = chat.ctl;
+  try{
+    const r = await sample.json([{role:"user", content:rules()}, ...chat.turns.slice(-24)], {cache:false, modelTier:"quick", signal:myCtl.signal});
+    if (!r || typeof r !== "object" || typeof r.odpoved_de !== "string" || !r.odpoved_de.trim()) throw {code:"invalid_json"};
+    const str = v => typeof v === "string" ? v.trim() : "";
+    const fixed = str(r.opraveno);
+    const ok = r.spravne === true || !fixed;
+    mine.fix = {ok, fixed, why:str(r.vysvetleni)};
+    chat.turns.push({role:"assistant", content:JSON.stringify(r)});
+    chat.msgs.push({who:"anna", de:str(r.odpoved_de), cs:str(r.odpoved_cs), hd:str(r.napoveda_de), hc:str(r.napoveda_cs)});
+    if (!ok && fixed){
+      mistakes.unshift({was:text, now:fixed, why:mine.fix.why, at:Date.now()});
+      mistakes = mistakes.slice(0,150); store.set("mistakes", mistakes);
+    }
+    chat.busy = false; render(); scrollEnd();
+    wantListen = true;
+    if (autoSpeak && tts) sayReply(ok ? "" : fixed, str(r.odpoved_de)); else onSpeechEnd();
+  }catch(e){
+    if (myCtl !== chat.ctl) return;
+    chat.msgs.pop(); chat.turns.pop(); chat.busy = false; chat.draft = text;
+    const code = e && e.code;
+    chat.note = code === "cancelled" ? "" : (ERR[code] || "Spojení se nepovedlo. Zkuste zprávu poslat znovu.");
+    render();
+  }
+}
+function scrollEnd(){ requestAnimationFrame(()=> window.scrollTo(0, document.documentElement.scrollHeight)); }
+function toggle(label, val, on){
+  const c = el("input", {type:"checkbox", id:"tg-"+label.replace(/\W+/g,"")});
+  c.checked = val; c.addEventListener("change", ()=>on(c.checked));
+  return el("label", null, c, label);
+}
+let showType = false;
+const ICON_KEYS = ["M3 7h18v10H3z","M7 11h.01M11 11h.01M15 11h.01M8 14h8"];
+const ICON_HINT = ["M9 18h6","M10 21h4","M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"];
+function annaFace(){
+  const w = el("div", {class:"face", "aria-hidden":"true"});
+  w.innerHTML = '<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet"><circle cx="100" cy="176" r="70" fill="var(--ink)"/><path d="M78 118 Q100 136 122 118 L122 104 L78 104Z" fill="#e9b98f"/><path d="M70 122 Q100 150 130 122 L136 134 Q100 164 64 134Z" fill="var(--accent)"/><ellipse cx="100" cy="68" rx="47" ry="50" fill="#4a2f22"/><ellipse cx="100" cy="76" rx="34" ry="38" fill="#f3cba8"/><path d="M64 74 Q72 34 108 36 Q138 40 136 76 Q124 54 100 56 Q80 56 64 74Z" fill="#4a2f22"/><ellipse class="eye" cx="87" cy="76" rx="3.6" ry="4.2" fill="#14213d"/><ellipse class="eye" cx="113" cy="76" rx="3.6" ry="4.2" fill="#14213d"/><circle cx="79" cy="90" r="6" fill="#f0a58f" opacity=".5"/><circle cx="121" cy="90" r="6" fill="#f0a58f" opacity=".5"/><path class="smile" d="M90 95 Q100 103 110 95" fill="none" stroke="#a8433a" stroke-width="2.6" stroke-linecap="round"/><ellipse class="mouth" cx="100" cy="97" rx="7" ry="2.2" fill="#a8433a"/></svg>';
+  return w;
+}
+function startListening(){
+  if (!dict || chat.busy || !sample) return;
+  if (dict.active()){ send(); return; }
+  if (tts){ try{ tts.stop(); }catch(e){} }
+  dict.start().catch(e=>{
+    const c = e && e.code;
+    if (c === "stopped" || c === "dismissed") return;
+    chat.note = c === "not_granted" ? "Mikrofon není povolený. Povolte ho v prohlížeči, nebo odpověď napište." : c === "unavailable" ? "Poslech němčiny tady není dostupný. Odpověď prosím napište." : "Mikrofon se nepovedlo spustit. Zkuste to znovu, nebo odpověď napište.";
+    showType = true; render();
+  });
+}
+function renderChat(m){
+  const selS = el("select", {id:"sel-scen"}); for (const k in SCEN) selS.append(el("option", {value:k, text:SCEN[k].name}));
+  selS.value = chat.scen; selS.addEventListener("change", ()=>{ chat.scen = selS.value; resetChat(); render(); if (autoSpeak) say(SCEN[chat.scen].de); });
+  const selL = el("select", {id:"sel-level"}); for (const k in LEVELS) selL.append(el("option", {value:k, text:LEVELS[k].name}));
+  selL.value = chat.level; selL.addEventListener("change", ()=>{ chat.level = selL.value; store.set("level", chat.level); });
+  m.append(
+    el("div", {class:"call"}, annaFace(),
+      el("div", {class:"call-name"}, el("b", {text:"Anna"}), " · " + SCEN[chat.scen].name),
+      el("div", {class:"call-status", id:"stage-text", "aria-live":"polite", text:stageText()})),
+    el("details", {class:"opts-box"}, el("summary", {text:"Situace a možnosti"}),
+      el("div", {class:"setup"}, el("label", {for:"sel-scen"}, "Situace", selS), el("label", {for:"sel-level"}, "Úroveň", selL)),
+      el("div", {class:"toggles"},
+        toggle("Číst Anniny odpovědi nahlas", autoSpeak, v=>{ autoSpeak=v; store.set("auto",v); }),
+        toggle("Poslouchat hned po Annině odpovědi", handsFree, v=>{ handsFree=v; store.set("hands",v); }),
+        toggle("Pomalá výslovnost", slow, v=>{ slow=v; store.set("slow",v); }),
+        toggle("Ukazovat český překlad", showCs, v=>{ showCs=v; store.set("showcs",v); document.body.classList.toggle("no-cs", !v); }),
+        el("button", {class:"linkbtn", type:"button", style:"align-self:flex-start", onclick:()=>{ resetChat(); render(); if (autoSpeak) say(SCEN[chat.scen].de); }, text:"Začít rozhovor znovu"})))
+  );
+  const box = el("div", {class:"chat", "aria-live":"polite"});
+  chat.msgs.forEach((g, idx) => {
+    if (g.who === "anna"){
+      const last = idx === chat.msgs.length-1;
+      const w = el("div", {class:"msg anna"},
+        el("div", {class:"bubble"}, sayBtn(g.de), el("div", null, el("div", {class:"de", lang:"de", text:g.de}), g.cs ? el("div", {class:"cs", text:g.cs}) : null)));
+      if (last && g.hd && chat.showHint && !chat.busy) w.append(el("div", {class:"hintbox"}, "Můžete říct: ", el("b", {lang:"de", text:g.hd}), g.hc ? " (" + g.hc + ")" : ""));
+      box.append(w);
+    } else {
+      const w = el("div", {class:"msg me"}, el("div", {class:"bubble"}, el("div", {class:"de", text:g.de})));
+      if (g.fix){
+        if (g.fix.ok) w.append(el("div", {class:"fix ok"}, el("div", {class:"lab", text:"Správně"}), g.fix.why ? el("div", {text:g.fix.why}) : null));
+        else w.append(el("div", {class:"fix err"}, el("div", {class:"lab", text:"Lépe takto"}),
+          el("div", {class:"line"}, sayBtn(g.fix.fixed), el("div", {class:"de", lang:"de", text:g.fix.fixed})), g.fix.why ? el("div", {text:g.fix.why}) : null));
+      }
+      box.append(w);
+    }
+  });
+  if (chat.busy) box.append(el("div", {class:"msg anna"}, el("div", {class:"bubble thinking", text:"Anna přemýšlí…"})));
+  m.append(box);
+
+  const comp = el("div", {class:"composer"});
+  if (chat.note) comp.append(el("div", {class:"note", role:"alert", text:chat.note}));
+  if (!sample) comp.append(el("div", {class:"note"}, "Anna potřebuje API klíč. Vložte ho v části ", el("a", {href:"#nastaveni", text:"Nastavení"}), ". Lekce a testy fungují i bez něj."));
+  comp.append(el("div", {class:"partial", id:"partial"}));
+  const ta = el("textarea", {id:"say-in", rows:"1", lang:"de", placeholder:"Napište odpověď německy…", "aria-label":"Vaše odpověď", autocomplete:"off", autocapitalize:"sentences", spellcheck:"false"});
+  ta.value = chat.draft;
+  ta.addEventListener("input", ()=>{ chat.draft = ta.value; grow(ta); });
+  ta.addEventListener("keydown", e=>{ if (e.key==="Enter" && !e.shiftKey){ e.preventDefault(); send(); } });
+  const typed = el("div", {class:"in", hidden: !(showType || !dict)}, ta, el("button", {class:"btn primary", type:"button", disabled: chat.busy || !sample, onclick:send, text:"Odeslat"}));
+  comp.append(typed);
+  const bar = el("div", {class:"bar"},
+    el("button", {class:"icon big", type:"button", "aria-label":"Psát na klávesnici", title:"Psát na klávesnici", "aria-pressed":String(showType), onclick:()=>{ showType = !showType; render(); if (showType){ const t = $("#say-in"); if (t) t.focus(); } }}, svg(ICON_KEYS)),
+    dict ? el("button", {class:"talk"+(listening?" on":""), id:"mic", type:"button", "aria-label": listening ? "Hotovo, odeslat" : "Mluvit", "aria-pressed":String(listening), disabled: chat.busy || !sample, onclick:startListening}, svg(ICON_MIC)) : el("span"),
+    el("button", {class:"icon big", type:"button", "aria-label":"Nevím, co říct", title:"Nevím, co říct", onclick:()=>{ chat.showHint = true; render(); scrollEnd(); }}, svg(ICON_HINT)));
+  comp.append(bar);
+  m.append(comp);
+  grow(ta);
+}
+
+/* ---------- mistakes ---------- */
+function renderMistakes(m){
+  m.append(el("h2", {text:"Moje chyby"}), el("p", {class:"lead", text:"Sem se ukládají věty, které Anna v rozhovoru opravila. Přečtěte si je nahlas a zkuste je příště říct správně."}));
+  if (!mistakes.length){ m.append(el("div", {class:"empty", text:"Zatím tu nic není. Opravy se objeví po prvním rozhovoru."})); return; }
+  const ul = el("ul", {class:"mist"});
+  mistakes.forEach((x,i) => {
+    ul.append(el("li", null,
+      el("div", {class:"was", text:x.was}),
+      el("div", {class:"now"}, sayBtn(x.now), el("div", {class:"de", lang:"de", text:x.now})),
+      x.why ? el("div", {class:"cs", text:x.why}) : null,
+      el("div", null, el("button", {class:"linkbtn", type:"button", text:"Už to umím, smazat", onclick:()=>{ mistakes.splice(i,1); store.set("mistakes", mistakes); render(); }}))));
+  });
+  m.append(ul);
+}
+/* ---------- settings ---------- */
+function renderSettings(m){
+  const key = el("input", {type:"password", id:"api-key", autocomplete:"off", placeholder:"sk-ant-…", style:"flex:1;min-width:0;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:42px"});
+  key.value = getKey();
+  const model = el("select", {id:"api-model"},
+    el("option", {value:"claude-haiku-5-5", text:"Rychlá (Haiku 5.5), vhodná pro plynulý rozhovor"}),
+    el("option", {value:"claude-opus-5-5", text:"Důkladnější (Opus 5.5), pomalejší a dražší"}));
+  model.value = store.get("model", "claude-haiku-5-5");
+  const out = el("div", {class:"cs", id:"key-status", role:"status"});
+  const save = el("button", {class:"btn primary", type:"button", text:"Uložit a vyzkoušet", onclick: async ()=>{
+    store.set("key", key.value.trim()); store.set("model", model.value);
+    sample = getKey() ? makeSample() : null;
+    if (!sample){ out.textContent = "Klíč je prázdný. Rozhovor bez něj nepůjde."; return; }
+    out.textContent = "Zkouším spojení…"; save.disabled = true;
+    try{ await sample.json([{role:"user", content:'Reply with only this JSON: {"ok": true}'}]); out.textContent = "Hotovo, klíč funguje. Můžete začít mluvit."; }
+    catch(e){ out.textContent = ERR[e && e.code] || "Spojení se nepovedlo. Zkontrolujte připojení k internetu a zkuste to znovu."; }
+    save.disabled = false;
+  }});
+  m.append(
+    el("h2", {text:"Nastavení"}),
+    el("p", {class:"lead", text:"Anna běží na Claude API. Klíč se uloží jen v tomto telefonu a posílá se pouze na api.anthropic.com."}),
+    el("div", {class:"setup", style:"grid-template-columns:1fr"},
+      el("label", {for:"api-key"}, "API klíč Anthropic", key),
+      el("label", {for:"api-model"}, "Kvalita odpovědí", model)),
+    el("div", {class:"row"}, save), out,
+    el("p", {class:"lead"}, "Klíč vytvoříte na ", el("a", {href:"https://platform.claude.com/settings/keys", text:"platform.claude.com"}), ". Doporučuji vytvořit samostatný klíč jen pro tuto aplikaci a nastavit u něj měsíční limit útraty."),
+    el("p", {class:"lead", text:"Hlas a poslech zajišťuje telefon sám. Pokud Anna nemluví německy, nainstalujte v nastavení telefonu německý hlas pro převod textu na řeč."})
+  );
+}
+render();
+</script>
+</body>
+</html>
