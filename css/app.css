@@ -1,0 +1,951 @@
+/* ————————————————————————————————————————————————
+   Rok v Lindenau · směr A „Večerní Lindenau“
+
+   1  tokeny            barvy, písmo, rozměry rozhraní (stejné v každou hodinu)
+   2  atmosféra         barvy kresby městečka podle [data-season][data-part] na <html>
+   3  základ a kostra   reset, .phone, spodní navigace
+   4  součástky         nadpisy, tlačítka, karty, list zdola, krokovník, volby, přepínače, pole
+   5  Městečko          mapa, záhlaví, spodní list
+   6  stránky           Nastavení a další posuvné obrazovky
+   7  sbírky            Deník, Pohlednice, Byt
+   8  uvítání           první návštěva
+   ———————————————————————————————————————————————— */
+
+/* ———————————— 1  tokeny ———————————— */
+:root{
+  --serif:"Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --cream:#f8efdd;
+  --cream-soft:rgba(248,239,221,.8);
+  --cream-dim:rgba(248,239,221,.62);
+  --amber:#f9ba62;
+  --amber-hi:#ffdc97;
+  --night-ink:#1d1538;
+  --night:#0d1030;
+  --night-2:#090b24;
+  --sheet-a:#1a1e4a;
+  --sheet-b:#12153a;
+  --line:rgba(248,239,221,.17);
+  --line-soft:rgba(248,239,221,.1);
+  --glass:rgba(255,255,255,.045);
+  --danger:#ffb4a6;
+  --leaf-vein:#2a1d46;
+  --amber-fill:linear-gradient(180deg,#ffdf9c 0%,#fbbf66 46%,#f3a548 100%);
+  --amber-shadow:inset 0 1.5px 0 rgba(255,255,255,.6), inset 0 -2.5px 0 rgba(150,72,10,.16), 0 12px 30px rgba(246,165,72,.30), 0 2px 5px rgba(0,0,0,.35);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-l:env(safe-area-inset-left, 0px);
+  --safe-r:env(safe-area-inset-right, 0px);
+  color-scheme:dark;
+}
+
+/* ———————————— 2  atmosféra ————————————
+   Kresba je jedna. Každá její barva je proměnná; roční období dává barvy krajiny za denního
+   světla, denní doba oblohu, světlo a odstín, kterým se krajina přebarví. Výchozí hodnoty
+   (a zároveň záloha pro prohlížeče bez color-mix) jsou schválený zimní večer. */
+:root{
+  /* obloha */
+  --sky-0:#0c1130; --sky-1:#1b1b4a; --sky-2:#3c2a61; --sky-3:#744772;
+  --glow:rgba(250,176,112,.74);
+  --stars:1; --moon:1;
+  --snowfall:1; --leaffall:0;        /* padající sníh / listí */
+  --night-light:1;                   /* jak silně svítí okna, lucerny a světýlka do krajiny */
+  /* svah */
+  --hill-0:#6a4e7e;
+  --hill-1a:#5f4e87; --hill-1b:#4e4783;
+  --hill-2a:#514b8a; --hill-2b:#43407e;
+  --hill-3a:#464485; --hill-3b:#393b78;
+  --hill-4a:#3c3e7f; --hill-4b:#30346f;
+  --hill-5a:#353a7a; --hill-5b:#272c64;
+  --rim:#dde0ff; --mist:#e7dfff; --shade:#0b0d2c;
+  /* střechy a to, co leží na zemi (v zimě sníh, jinak tašky a tráva nebo listí) */
+  --roof:#f0eeff; --roof-dim:#b4b7e4; --roof-mini:#b4b7e4;
+  --drift:#f0eeff; --drift-dim:#b4b7e4; --drift-warm:#ffe3b4; --snow-caps:1;
+  /* domky v pozadí, jedle, cesta */
+  --win:#ffd487; --win-o:.58; --win-off:#6d6aa6;
+  --house:#2a2450; --house-far:#473d74;
+  --fir:#1c2850; --fir-far:#3a4477; --fir-near:#161a44; --fir-tip:#b4b7e4;
+  --path-lit:#ffdca6; --path-dim:#cfd2f7; --path-dim-o:.22;
+  --lamp:#fff3cf; --lamp-post:#1f1c48;
+  /* lípa */
+  --wood:#2a2150; --frost:#f3f5ff; --twig:#d9e0ff; --twig-o:.8; --haze:#dfe6ff;
+  --crown:#dfe6ff; --crown-o:0;
+  --fairy:#fff1c9; --fairy-glow:#ffc673;
+  --leaf-a:#f0b445; --leaf-b:#e0802f; --leaf-c:#c25a38;
+  /* sloty míst: rám, sklo */
+  --ink:#231a3f; --frame-dim:#2d3069; --bloom:#ffb95a;
+  --glass-now-0:#fff8dc; --glass-now-1:#ffdf95; --glass-now-2:#f8ac50;
+  --glass-done-0:#fff0c6; --glass-done-1:#ffd283; --glass-done-2:#f3a04b;
+  --glass-dim-0:#737ab2; --glass-dim-1:#5a619d; --glass-dim-2:#474d88;
+  --q:#363d78; --q-cut:#565d9a; --ember:#ffcf8a; --frost-glass:#e7dfff;
+  /* rozsvícené pokoje (stejné v každou hodinu) */
+  --sc-wall-0:#f2a04a; --sc-wall-1:#d97a30; --sc-rail:#ffe9bb; --sc-back:#cf7d36;
+  --sc-dark:#33182e; --sc-edge:#c98850; --sc-counter-0:#8d4b2c; --sc-counter-1:#5f2d22;
+  --sc-cream:#fff6e2; --sc-cream-shade:#e8c6a0;
+  --sc-fabric:#c65a2e; --sc-fold:#7e2f1c; --sc-leaf:#3d6b45;
+  --sc-pretzel:#a85f2e; --sc-bread:#c0672c; --sc-bread-dark:#a04f27;
+  /* popisky na mapě a záhlaví nad oblohou */
+  --label:#e6e8fb; --plate:rgba(13,15,48,.56);
+  --top-ink:#f8efdd; --top-shadow:rgba(12,17,48,.55); --chip-line:rgba(248,239,221,.22); --chip-bg:rgba(14,17,48,.34); --chip-icon:#ffe2a8;
+}
+
+@supports (color:color-mix(in oklab, red 50%, blue)){
+  /* — roční období: krajina za denního světla — */
+  html[data-season="zima"]{
+    --g0:#dfe4f4; --g1a:#f1f4fc; --g1b:#e6ebf8; --g2a:#eaeefa; --g2b:#dde4f5; --g3a:#e4e9f8; --g3b:#d5ddf2;
+    --g4a:#dde4f6; --g4b:#cdd7ef; --g5a:#d7dff4; --g5b:#c3cfeb;
+    --roof-d:#fbfbff; --roofdim-d:#eceffa; --roofmini-d:#f1f3fc; --drift-d:#fbfbff; --driftdim-d:#e6ebf8;
+    --fir-d:#2f5868; --firfar-d:#86a3b8; --firnear-d:#234656; --firtip-d:#ffffff;
+    --wood-d:#4b3f5e; --frost-d:#ffffff; --twig-d:#b9c5e6; --haze-d:#eef2ff; --crown-d:#eef2ff;
+    --rim-d:#ffffff; --shade-d:#3c4a78; --plate-d:rgba(30,40,82,.66);
+    --path-d:#b9aa94; --pathdim-d:#a9b7da; --pathdim-o-d:.8;
+    --snow-caps:1; --snowfall:1; --leaffall:0; --twig-o:.8; --crown-o:0;
+  }
+  html[data-season="jaro"]{
+    --g0:#bcd8ae; --g1a:#b6d9a2; --g1b:#a3ce93; --g2a:#a1cf8d; --g2b:#8cc17f; --g3a:#8dc47d; --g3b:#78b471;
+    --g4a:#7cb871; --g4b:#66a765; --g5a:#6aac64; --g5b:#52975a;
+    --roof-d:#d9694a; --roofdim-d:#cf9a86; --roofmini-d:#d27a5e; --drift-d:#b4dd92; --driftdim-d:#a3d186;
+    --fir-d:#2f7257; --firfar-d:#6aa888; --firnear-d:#245a41; --firtip-d:#9fd3a4;
+    --wood-d:#5c4635; --frost-d:#8a6c54; --twig-d:#6f5744; --haze-d:#fff4f7; --crown-d:#f6cbd7;   /* lípa v květu */
+    --rim-d:#f4ffd4; --shade-d:#1f4a38; --plate-d:rgba(20,56,42,.62);
+    --path-d:#fff6dc; --pathdim-d:#fffbea; --pathdim-o-d:.6;
+    --snow-caps:0; --snowfall:0; --leaffall:0; --twig-o:0; --crown-o:1;
+  }
+  html[data-season="leto"]{
+    --g0:#a9cf9d; --g1a:#a4cf8c; --g1b:#8fc27b; --g2a:#8dc277; --g2b:#78b368; --g3a:#79b566; --g3b:#63a45a;
+    --g4a:#68a85a; --g4b:#52964f; --g5a:#57994f; --g5b:#3f8545;
+    --roof-d:#cf5f3f; --roofdim-d:#c98f78; --roofmini-d:#c97255; --drift-d:#9bcf7c; --driftdim-d:#8cc270;
+    --fir-d:#2a6a4c; --firfar-d:#5f9f7c; --firnear-d:#1f5238; --firtip-d:#8fc891;
+    --wood-d:#5c4635; --frost-d:#8a6c54; --twig-d:#6f5744; --haze-d:#9bd683; --crown-d:#5fae5a;
+    --rim-d:#e9ffc4; --shade-d:#1c4532; --plate-d:rgba(18,52,38,.64);
+    --path-d:#fff2d0; --pathdim-d:#fff8e2; --pathdim-o-d:.6;
+    --snow-caps:0; --snowfall:0; --leaffall:0; --twig-o:0; --crown-o:1;
+  }
+  html[data-season="podzim"]{
+    --g0:#dcc99c; --g1a:#d8c386; --g1b:#cbb06e; --g2a:#ceb36c; --g2b:#bd9d5a; --g3a:#c09f58; --g3b:#ac884a;
+    --g4a:#af8a4a; --g4b:#99733e; --g5a:#9d763e; --g5b:#835e34;
+    --roof-d:#b9553a; --roofdim-d:#bb8c74; --roofmini-d:#b6674c; --drift-d:#e0c47a; --driftdim-d:#cfb06a;
+    --fir-d:#2f6650; --firfar-d:#6f9a7c; --firnear-d:#254f3c; --firtip-d:#a9bf8a;
+    --wood-d:#5a3f2c; --frost-d:#86644a; --twig-d:#6f5744; --haze-d:#ffd874; --crown-d:#eaa93a;
+    --rim-d:#fff0c4; --shade-d:#4a3420; --plate-d:rgba(62,40,20,.64);
+    --path-d:#f8e9c4; --pathdim-d:#f5e6bc; --pathdim-o-d:.62;
+    --snow-caps:0; --snowfall:0; --leaffall:1; --twig-o:0; --crown-o:1;
+  }
+
+  /* — denní doba: obloha, světlo, odstín — */
+  html[data-part="rano"]{
+    --sky-0:#86b6dd; --sky-1:#b4d4ea; --sky-2:#f7dfc8; --sky-3:#fdeccd; --glow:rgba(255,244,206,.95);
+    --stars:0; --moon:0; --night-light:.16; --win-o:.75;
+    --tint-far:#ffdcc0; --tint-near:#fff0dc; --dusk:10%; --dusk-m:6%; --dusk-s:4%;
+  }
+  html[data-part="den"]{
+    --sky-0:#5b9fde; --sky-1:#8cc0ec; --sky-2:#c3e0f5; --sky-3:#e4f2fb; --glow:rgba(255,255,255,.75);
+    --stars:0; --moon:0; --night-light:.06; --win-o:.75;
+    --tint-far:#ffffff; --tint-near:#ffffff; --dusk:0%; --dusk-m:0%; --dusk-s:0%;
+  }
+  html[data-part="vecer"]{
+    --sky-0:#0c1130; --sky-1:#1b1b4a; --sky-2:#3c2a61; --sky-3:#744772; --glow:rgba(250,176,112,.74);
+    --stars:1; --moon:1; --night-light:1; --win-o:.58;
+    --tint-far:#5d4c86; --tint-near:#2c2f6b; --dusk:74%; --dusk-m:48%; --dusk-s:30%;
+  }
+  html[data-part="noc"]{
+    --sky-0:#060920; --sky-1:#0b1030; --sky-2:#141843; --sky-3:#1f2154; --glow:rgba(130,140,230,.22);
+    --stars:1; --moon:1; --night-light:1; --win-o:.5;
+    --tint-far:#2f3066; --tint-near:#161a47; --dusk:86%; --dusk-m:62%; --dusk-s:42%;
+  }
+  /* za světla: světlé domky, světlé sklo, tmavé písmo nad oblohou */
+  html[data-part="rano"], html[data-part="den"]{
+    --win:#8fb4c8; --win-off:#a9c2cc; --house:#f6eedc; --house-far:#efe9d6;
+    --lamp:#fff3d0; --lamp-post:#4a5068; --drift-warm:#fff3c4;
+    --ink:#3c3450; --frame-dim:#8d96ad; --bloom:#fff2c0;
+    --glass-now-0:#fffdf2; --glass-now-1:#fff0c6; --glass-now-2:#ffd992;
+    --glass-done-0:#fffbea; --glass-done-1:#ffecba; --glass-done-2:#fbd08a;
+    --glass-dim-0:#f1f5f8; --glass-dim-1:#dfe7ee; --glass-dim-2:#cdd7e2;
+    --q:#9ca8bc; --q-cut:#cdd7e2; --ember:#ffffff; --frost-glass:#ffffff;
+    --label:#ffffff; --mist:#ffffff;
+    --top-ink:#1f2a44; --top-shadow:rgba(255,255,255,.5); --chip-line:rgba(31,42,68,.22); --chip-bg:rgba(255,255,255,.42); --chip-icon:#e9973a;
+  }
+
+  /* — krajina = denní barva × odstín doby — */
+  html[data-season][data-part]{
+    --tint-mid:color-mix(in oklab, var(--tint-far), var(--tint-near));
+    --hill-0:color-mix(in oklab, var(--g0), var(--tint-far) var(--dusk));
+    --hill-1a:color-mix(in oklab, var(--g1a), var(--tint-far) var(--dusk));
+    --hill-1b:color-mix(in oklab, var(--g1b), var(--tint-far) var(--dusk));
+    --hill-2a:color-mix(in oklab, var(--g2a), var(--tint-far) var(--dusk));
+    --hill-2b:color-mix(in oklab, var(--g2b), var(--tint-mid) var(--dusk));
+    --hill-3a:color-mix(in oklab, var(--g3a), var(--tint-mid) var(--dusk));
+    --hill-3b:color-mix(in oklab, var(--g3b), var(--tint-mid) var(--dusk));
+    --hill-4a:color-mix(in oklab, var(--g4a), var(--tint-mid) var(--dusk));
+    --hill-4b:color-mix(in oklab, var(--g4b), var(--tint-near) var(--dusk));
+    --hill-5a:color-mix(in oklab, var(--g5a), var(--tint-near) var(--dusk));
+    --hill-5b:color-mix(in oklab, var(--g5b), var(--tint-near) var(--dusk));
+    --roof:color-mix(in oklab, var(--roof-d), var(--tint-far) var(--dusk-s));
+    --roof-dim:color-mix(in oklab, var(--roofdim-d), var(--tint-far) var(--dusk));
+    --roof-mini:color-mix(in oklab, var(--roofmini-d), var(--tint-far) var(--dusk));
+    --drift:color-mix(in oklab, var(--drift-d), var(--tint-far) var(--dusk-s));
+    --drift-dim:color-mix(in oklab, var(--driftdim-d), var(--tint-mid) var(--dusk));
+    --fir:color-mix(in oklab, var(--fir-d), var(--tint-near) var(--dusk));
+    --fir-far:color-mix(in oklab, var(--firfar-d), var(--tint-far) var(--dusk));
+    --fir-near:color-mix(in oklab, var(--firnear-d), var(--sheet-b) var(--dusk));
+    --fir-tip:color-mix(in oklab, var(--firtip-d), var(--tint-far) var(--dusk-m));
+    --wood:color-mix(in oklab, var(--wood-d), #2a2150 var(--dusk));
+    --frost:color-mix(in oklab, var(--frost-d), var(--tint-near) var(--dusk-s));
+    --twig:color-mix(in oklab, var(--twig-d), #d9e0ff var(--dusk));
+    --crown:color-mix(in oklab, var(--crown-d), var(--tint-near) var(--dusk-m));
+    --haze:color-mix(in oklab, var(--haze-d), var(--tint-far) var(--dusk-s));
+  }
+  html[data-season]:is([data-part="rano"],[data-part="den"]){
+    --rim:var(--rim-d); --shade:var(--shade-d); --plate:var(--plate-d);
+    --path-lit:var(--path-d); --path-dim:var(--pathdim-d); --path-dim-o:var(--pathdim-o-d);
+  }
+
+  /* — doladění jednotlivých kombinací — */
+  html[data-season="zima"][data-part="rano"]{
+    --sky-0:#7b93c4; --sky-1:#b1bedf; --sky-2:#f2cfc9; --sky-3:#fae0d2; --glow:rgba(255,214,190,.9);
+    --night-light:.42;               /* zimní ráno: v oknech se ještě svítí */
+  }
+  html[data-season="zima"][data-part="den"]{
+    --sky-0:#86a9d6; --sky-1:#b3cbe8; --sky-2:#dbe7f4; --sky-3:#eff4fa; --glow:rgba(255,255,255,.8);
+  }
+  html[data-season="zima"]:is([data-part="rano"],[data-part="den"]){
+    --glass-dim-0:#dfe6f3; --glass-dim-1:#cbd6ea; --glass-dim-2:#b8c5df; --q:#8794b4; --q-cut:#b8c5df;
+    --frame-dim:#7d88a8; --house:#efe6d6; --house-far:#e2dccf;
+  }
+  html[data-season="leto"][data-part="rano"]{
+    --sky-0:#7fb5e6; --sky-1:#b3d6ef; --sky-2:#fbe3c0; --sky-3:#ffefc8;
+  }
+  html[data-season="leto"][data-part="vecer"]{
+    --sky-0:#151a4c; --sky-1:#33296a; --sky-2:#764677; --sky-3:#c2706d; --glow:rgba(255,188,120,.85);
+    --stars:.6;                      /* dlouhý letní soumrak */
+  }
+  html[data-season="jaro"][data-part="vecer"]{
+    --sky-0:#0f1538; --sky-1:#232055; --sky-2:#4a2f6c; --sky-3:#8a5078;
+  }
+  html[data-season="podzim"][data-part="rano"]{
+    --sky-0:#8fa9c9; --sky-1:#bfc9dc; --sky-2:#f3d9c4; --sky-3:#f9e4c6; --glow:rgba(255,232,190,.9);
+  }
+  html[data-season="podzim"][data-part="den"]{
+    --sky-0:#7ea7cf; --sky-1:#abc6df; --sky-2:#e6e2cf; --sky-3:#f6ebd0; --glow:rgba(255,240,200,.8);
+  }
+  html[data-season="podzim"][data-part="vecer"]{
+    --sky-0:#0e1030; --sky-1:#1f1a48; --sky-2:#46295c; --sky-3:#83466a; --glow:rgba(250,160,96,.78);
+  }
+  /* schválený návrh: zimní večer přesně podle předlohy */
+  html[data-season="zima"][data-part="vecer"]{
+    --hill-0:#6a4e7e;
+    --hill-1a:#5f4e87; --hill-1b:#4e4783; --hill-2a:#514b8a; --hill-2b:#43407e; --hill-3a:#464485; --hill-3b:#393b78;
+    --hill-4a:#3c3e7f; --hill-4b:#30346f; --hill-5a:#353a7a; --hill-5b:#272c64;
+    --roof:#f0eeff; --roof-dim:#b4b7e4; --roof-mini:#b4b7e4; --drift:#f0eeff; --drift-dim:#b4b7e4;
+    --fir:#1c2850; --fir-far:#3a4477; --fir-near:#161a44; --fir-tip:#b4b7e4;
+    --wood:#2a2150; --frost:#f3f5ff; --twig:#d9e0ff; --haze:#dfe6ff; --crown:#dfe6ff;
+  }
+}
+
+/* ———————————— 3  základ a kostra ———————————— */
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{min-height:100%}
+body{
+  background:#090b1f;color:var(--cream);
+  font-family:var(--sans);font-size:17px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-tap-highlight-color:transparent;
+  overscroll-behavior-y:none;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+input,select,textarea{font:inherit;color:inherit}
+svg{display:block}
+ul,ol{list-style:none}
+[hidden]{display:none !important}
+:focus-visible{outline:2.5px solid var(--amber-hi);outline-offset:3px;border-radius:8px}
+:focus:not(:focus-visible){outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ico-f{fill:none}
+[lang="de"]{font-style:normal}
+
+.phone{
+  position:relative;display:flex;flex-direction:column;
+  max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;
+  background:linear-gradient(180deg,var(--night) 0%,var(--night) 58%,var(--night-2) 100%);
+}
+#app{position:relative;flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+#app:focus{outline:none}
+
+/* spodní navigace */
+.tabs{
+  position:sticky;bottom:0;z-index:20;flex:none;display:grid;grid-template-columns:repeat(4,1fr);
+  padding:4px calc(6px + var(--safe-r)) max(8px, var(--safe-b)) calc(6px + var(--safe-l));
+  background:var(--sheet-b);
+}
+.tabs::before{content:"";position:absolute;left:20px;right:20px;top:0;height:1px;background:rgba(248,239,221,.09)}
+.tabs a{
+  position:relative;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:16px;line-height:1.2;font-weight:500;color:rgba(248,239,221,.74);white-space:nowrap;
+}
+.tabs svg{width:25px;height:25px}
+.tabs a[aria-current="page"]{color:var(--amber-hi);font-weight:600}
+.tabs a[aria-current="page"]::before{
+  content:"";position:absolute;top:-1px;left:50%;width:26px;height:2.5px;margin-left:-13px;border-radius:2px;
+  background:var(--amber);box-shadow:0 0 10px rgba(249,186,98,.7);
+}
+body[data-immersive] .tabs{display:none}
+
+/* než se načte obsah, a místa, která se teprve staví */
+.boot,.placeholder{
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:calc(40px + var(--safe-t)) 28px 40px;text-align:center;
+}
+.boot svg,.placeholder > svg{width:34px;height:34px;color:var(--amber)}
+.boot p{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:20px;color:var(--cream-soft)}
+.placeholder h1{margin-top:4px}
+.placeholder .lead{max-width:19em}
+.placeholder .btn-primary{margin-top:10px;align-self:stretch}
+noscript p{max-width:480px;margin:0 auto;padding:40px 24px;font-size:18px;text-align:center}
+
+/* ———————————— 4  součástky ———————————— */
+/* nadpisy a text */
+.h-title{
+  font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;
+  font-size:clamp(27px, 7.6vw, 31px);line-height:1.14;letter-spacing:.004em;color:var(--cream);text-wrap:balance;
+}
+.h-sec{
+  font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:500;
+  font-size:22px;line-height:1.2;color:var(--cream);text-wrap:balance;
+}
+.eyebrow{font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-hi)}
+.lead{font-size:17px;line-height:1.45;color:var(--cream-soft);text-wrap:pretty}
+.lead a,.textlink{color:var(--amber-hi);text-decoration:underline;text-decoration-color:rgba(255,220,151,.45);text-underline-offset:3px}
+/* odkaz uprostřed věty: plocha pro prst vysoká 48 px, řádkování se nemění */
+.lead a{display:inline-block;padding:13px 2px;margin:-13px -2px}
+.de{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:480;color:#fffaf0}
+.status{min-height:1.45em;font-size:17px;line-height:1.45;color:var(--amber-hi);text-wrap:pretty}
+.status:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row > *{flex:1 1 auto}
+
+/* velké jantarové tlačítko */
+.btn-primary{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:100%;min-height:60px;padding:10px 20px 11px;border-radius:30px;
+  color:var(--night-ink);text-align:center;
+  background:var(--amber-fill);box-shadow:var(--amber-shadow);
+  transition:transform .15s ease, filter .15s ease;
+}
+.btn-primary .label,.btn-primary > span:only-child{
+  font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px;line-height:1.1;letter-spacing:.003em;
+}
+.btn-primary .meta{font-size:16px;line-height:1.3;font-weight:500;color:rgba(29,21,56,.86)}
+.btn-primary.is-row{flex-direction:row;gap:10px}
+.btn-primary svg{width:24px;height:24px;flex:none}
+.btn-primary:active{transform:translateY(1px) scale(.992);filter:brightness(.97)}
+.btn-primary[disabled]{opacity:.55;cursor:default}
+
+/* obrysová tlačítka: pilulka (Přehrát, Pomalu) a klidné tlačítko (Jen 2 minuty) */
+.pill,.btn-quiet{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;
+  font-size:16px;line-height:1.2;font-weight:500;color:var(--cream);white-space:nowrap;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);
+  transition:background .15s ease, border-color .15s ease;
+}
+.pill{padding:0 18px 0 14px;border-radius:999px}
+.btn-quiet{padding:0 16px;border-radius:17px;border-color:rgba(248,239,221,.14)}
+.pill svg,.btn-quiet svg{width:20px;height:20px;flex:none;opacity:.9}
+.pill:active,.btn-quiet:active{background:rgba(255,255,255,.09)}
+.pill[disabled],.btn-quiet[disabled]{opacity:.5;cursor:default}
+.btn-quiet.amber{color:var(--night-ink);font-weight:600;border-color:transparent;background:var(--amber-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 6px 18px rgba(246,165,72,.22)}
+.btn-quiet.danger{color:var(--danger);border-color:rgba(255,180,166,.3)}
+.btn-quiet.wrap{white-space:normal;text-align:center;padding-top:10px;padding-bottom:10px}
+
+/* karta */
+.card{
+  padding:16px 18px 18px;border:1px solid var(--line-soft);border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.028));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+
+/* krokovník: kde v dnešní chvilce právě jsi */
+.steps{
+  display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px 0 11px;border-radius:18px;
+  background:rgba(10,12,38,.5);border:1px solid var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.steps li{display:flex;align-items:center;gap:6px}
+.steps i{display:block;width:5px;height:5px;border-radius:50%;background:rgba(248,239,221,.38)}
+.steps .was i{background:rgba(249,186,98,.7)}
+.steps .on i{width:8px;height:8px;background:var(--amber);box-shadow:0 0 0 3px rgba(249,186,98,.22)}
+.steps .on span{margin-right:1px;font-size:16px;line-height:1;font-weight:600;color:var(--cream)}
+.steps li:not(.on) span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* karty s volbou */
+.choices{display:grid;gap:9px}
+.choice{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;min-height:66px;
+  padding:8px 14px 10px;text-align:center;
+  border:1px solid rgba(248,239,221,.2);border-radius:20px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+  transition:border-color .15s ease, background .15s ease;
+}
+.choice .ger{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:440;font-size:21.5px;line-height:1.22;color:var(--cream);text-wrap:balance}
+.choice .gloss{font-size:16px;line-height:1.3;color:rgba(248,239,221,.74)}
+.choice:active,.choice.is-picked{border-color:rgba(249,186,98,.75);background:linear-gradient(180deg,rgba(249,186,98,.16),rgba(249,186,98,.07))}
+
+/* přepínač */
+.toggle{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:4px 0;cursor:pointer}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.toggle .track{
+  position:relative;flex:none;width:54px;height:32px;border-radius:16px;
+  background:rgba(248,239,221,.14);border:1px solid var(--line);transition:background .18s ease, border-color .18s ease;
+}
+.toggle .track::after{
+  content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;
+  background:var(--cream);box-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .18s ease, background .18s ease;
+}
+.toggle input:checked + .track{background:rgba(249,186,98,.9);border-color:transparent}
+.toggle input:checked + .track::after{transform:translateX(22px);background:#fffaf0}
+.toggle input:focus-visible + .track{outline:2.5px solid var(--amber-hi);outline-offset:3px}
+/* (.tg-label, not .t-label: that one is the small upper-case label of css/day.css) */
+.toggle .tg-label{order:-1;flex:1 1 auto;font-size:17px;line-height:1.3;font-weight:400;letter-spacing:0;text-transform:none;color:var(--cream)}
+.toggles{display:grid}
+.toggles .toggle + .toggle{border-top:1px solid var(--line-soft)}
+
+/* pole formuláře */
+.field{display:grid;gap:7px}
+.field > label,.field > .f-label{font-size:16px;line-height:1.3;font-weight:600;color:var(--cream)}
+.field .hint{font-size:16px;line-height:1.4;color:var(--cream-dim)}
+.input,.select{
+  width:100%;min-width:0;min-height:52px;padding:0 14px;border-radius:14px;
+  font-size:17px;color:var(--cream);
+  border:1px solid var(--line);background:rgba(6,7,26,.42);
+  -webkit-appearance:none;appearance:none;
+}
+.input::placeholder{color:rgba(248,239,221,.4)}
+.input:focus,.select:focus{outline:none;border-color:rgba(249,186,98,.8);box-shadow:0 0 0 3px rgba(249,186,98,.18)}
+.select{
+  padding-right:42px;text-overflow:ellipsis;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23f8efdd' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:20px 20px;
+}
+.select option{color:#1d1538;background:#fff}
+.with-btn{display:flex;gap:8px}
+.with-btn .input{flex:1 1 auto}
+.with-btn .btn-quiet{flex:none;min-height:52px;min-width:84px;border-radius:14px}
+
+/* list vysunutý zdola */
+.msheet-wrap{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;
+  background:rgba(6,7,26,.58);animation:fade .2s ease both;
+}
+.msheet{
+  position:relative;width:100%;max-width:480px;max-height:88vh;max-height:88dvh;overflow-y:auto;overscroll-behavior:contain;
+  padding:10px calc(20px + var(--safe-r)) max(20px, calc(var(--safe-b) + 12px)) calc(20px + var(--safe-l));
+  border-radius:28px 28px 0 0;
+  background:linear-gradient(180deg,#222760 0%,#171b47 46%,#12153a 100%);
+  box-shadow:0 -1px 0 rgba(221,224,255,.2), 0 -16px 50px rgba(0,0,0,.55);
+  animation:rise .3s cubic-bezier(.2,.8,.25,1) both;
+}
+.msheet .grab{width:42px;height:4px;margin:0 auto 4px;border-radius:2px;background:rgba(248,239,221,.24)}
+.msheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.msheet-head .titles{padding-top:10px;min-width:0}
+.msheet-close{flex:none;width:48px;height:48px;margin-right:-10px;display:grid;place-items:center;border-radius:50%}
+.msheet-close span{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(10,12,38,.5);border:1px solid var(--line)}
+.msheet-close svg{width:16px;height:16px;stroke:var(--cream);stroke-width:1.9;stroke-linecap:round;fill:none}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{transform:translateY(28px);opacity:0}to{transform:none;opacity:1}}
+
+/* potvrzení ve dvou krocích */
+.confirm.is-asking{padding:14px 16px 16px;border:1px solid rgba(255,180,166,.28);border-radius:18px;background:rgba(255,180,166,.06)}
+.confirm-q{margin-bottom:12px;font-size:17px;line-height:1.4;color:var(--cream)}
+.confirm > .btn-quiet{width:100%}
+
+/* ———————————— 5  Městečko ———————————— */
+/* Obrazovka je vysoká přesně jako telefon. Jen na velmi nízkém displeji (prohlížeč s lištami) si mapa
+   podrží rozumnou velikost a stránka se o kousek posune; navigace zůstává dole. */
+body[data-route="mesto"] .phone{background:var(--sheet-b)}
+.home{flex:1 1 auto;display:flex;flex-direction:column;--tu:calc(min(100vw, 480px) / 390)}
+
+/* scéna: městečko na svahu */
+.stage{position:relative;flex:1 1 auto;min-height:calc(min(100vw, 480px) * .85 + 62px);overflow:hidden;isolation:isolate}
+/* Městečko roste s výškou, kterou má k dispozici: na vysokém telefonu kopce stoupnou
+   (nejvýš o 7 % přes okraje), na nízkém se vejde pod záhlaví. 0.8628 = 390 / 452.
+   --sw / --sh = šířka a výška scény v px; nastavuje je home.js (ResizeObserver). */
+.stage.is-sized > *{
+  --tu:calc(max(min(var(--sw) * 1.07, (var(--sh) - 92px) * .8628), min(var(--sw), (var(--sh) - 62px) * .8628)) / 390);
+}
+.sky{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse calc(var(--tu)*230) calc(var(--tu)*120) at calc(50% + var(--tu)*62) calc(100% - var(--tu)*368), var(--glow), transparent 72%),
+    linear-gradient(to top,
+      var(--sky-3) calc(var(--tu)*300), var(--sky-2) calc(var(--tu)*408),
+      var(--sky-1) calc(var(--tu)*500), var(--sky-0) calc(var(--tu)*640));
+}
+.stars{position:absolute;inset:0 0 auto 0;width:100%;height:auto;fill:#fff;opacity:var(--stars)}
+.town{
+  position:absolute;left:50%;bottom:0;
+  width:calc(var(--tu)*390);height:calc(var(--tu)*452);margin-left:calc(var(--tu)*-195);
+}
+.land{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+
+.moon{opacity:var(--moon)}
+.rim{fill:none;stroke:var(--rim);stroke-width:1.1}
+.road{fill:none;stroke:var(--path-dim);stroke-linecap:round;opacity:var(--path-dim-o)}
+.road-lit{fill:none;stroke:var(--path-lit);stroke-linecap:round}
+.mistband{fill:var(--mist)}
+.roofsnow{fill:var(--roof-mini)} .firsnow{fill:var(--fir-tip);opacity:.7}
+.w{fill:var(--win);opacity:var(--win-o)} .w.off{fill:var(--win-off);opacity:.6}
+.far .w{opacity:calc(var(--win-o) * .74)} .far .roofsnow{opacity:.75}
+
+/* lucerny: rozsvícené od bytu ke kavárně, dál k pekárně zatím zhasnuté */
+.lamps .post{fill:none;stroke:var(--lamp-post);stroke-width:1.15;stroke-linecap:round}
+.lamps .head{fill:var(--lamp)}
+.lamps .glow{opacity:var(--night-light)}
+.lamps .unlit .post{opacity:.75}
+.lamps .unlit .head{fill:var(--path-dim);opacity:.62}
+
+/* stará lípa */
+.linden .twigs{fill:none;stroke:var(--twig);stroke-linecap:round;opacity:var(--twig-o)}
+.linden .trunk{fill:var(--wood)}
+.linden .wood{fill:none;stroke:var(--wood);stroke-linecap:round}
+.linden .frost{fill:none;stroke:var(--frost);stroke-linecap:round}
+.linden .trunkfrost{fill:none;stroke:var(--frost);stroke-width:2;stroke-linecap:round;opacity:.9}
+.linden .foot{fill:var(--drift)}
+.linden .crown{fill:var(--crown);opacity:var(--crown-o)}
+.linden .crown.hi{fill:var(--haze)}
+.linden .hazeglow{opacity:var(--snow-caps)}
+.linden .fairy{opacity:var(--night-light)}
+.linden .dots{fill:var(--fairy)}
+
+/* osm míst = osm obrazových slotů */
+.place .ground-shadow{fill:var(--shade);opacity:.36}
+.place .frame{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
+.place .chimney{fill:var(--ink)}
+.place .cap{fill:var(--roof)}
+.place .chimney-snow,.place .sill-snow,.place .mound{fill:var(--drift)}
+.place .chimney-snow,.place .sill-snow{opacity:var(--snow-caps)}
+.place .sill{fill:var(--ink)}
+.place .mound-warm{fill:url(#mound-warm);opacity:var(--night-light)}
+.place .bloom{fill:var(--bloom);opacity:calc(var(--night-light) * .5)}
+.place.is-now .bloom{opacity:calc(var(--night-light) * .9)}
+.place .halo,.pool{opacity:var(--night-light)}
+.place.is-dim .frame{stroke:var(--frame-dim);stroke-width:2;opacity:.9}
+.place.is-dim .chimney,.place.is-dim .sill{fill:var(--frame-dim)}
+.place.is-dim .cap{fill:var(--roof-dim)}
+.place.is-dim .chimney-snow,.place.is-dim .sill-snow,.place.is-dim .mound{fill:var(--drift-dim)}
+.q{fill:var(--q)}
+.q-line{fill:none;stroke:var(--q);stroke-linecap:round;stroke-linejoin:round}
+.q-cut{fill:none;stroke:var(--q-cut);stroke-width:1.3}
+.sc-wall{fill:url(#sc-wall)}
+.sc-rail{fill:none;stroke:var(--sc-rail);stroke-width:.9;opacity:.75}
+.sc-back{fill:var(--sc-back)}
+.sc-glow{fill:url(#sc-glow)}
+.sc-cord{fill:none;stroke:var(--sc-dark);stroke-width:1}
+.sc-dark{fill:var(--sc-dark)}
+.sc-counter{fill:url(#sc-counter)}
+.sc-bulb{fill:#fffbe6}
+.sc-edge{fill:none;stroke:var(--sc-edge);stroke-width:1.2}
+.sc-cream{fill:var(--sc-cream)}
+.sc-creamshade{fill:var(--sc-cream-shade)}
+.sc-creamline{fill:none;stroke:var(--sc-cream);stroke-width:1.9;stroke-linecap:round}
+.sc-steam{fill:none;stroke:var(--sc-cream);stroke-width:1.5;stroke-linecap:round;opacity:.92}
+.sc-fabric{fill:var(--sc-fabric)}
+.sc-fold{fill:none;stroke:var(--sc-fold);stroke-width:1;stroke-linecap:round;opacity:.42}
+.sc-tie{fill:none;stroke:var(--sc-dark);stroke-width:1.7;stroke-linecap:round}
+.sc-leaf{fill:var(--sc-leaf)}
+.sc-tail{fill:none;stroke:var(--sc-dark);stroke-width:2.3;stroke-linecap:round}
+.sc-pretzel-edge{fill:none;stroke:var(--sc-counter-1);stroke-width:6.8;stroke-linecap:round;stroke-linejoin:round}
+.sc-pretzel{fill:none;stroke:var(--sc-pretzel);stroke-width:4.6;stroke-linecap:round;stroke-linejoin:round}
+.sc-shelf{fill:var(--sc-counter-0)}
+.sc-bread{fill:var(--sc-bread)}
+.sc-bread-dark{fill:var(--sc-bread-dark)}
+/* pekárna: dokud tam příběh nedošel, jen tichý preclík; potom rozsvícený krám */
+.place.is-dim .only-lit,.place:not(.is-dim) .only-dim{display:none}
+/* rozsvícený pokoj, do kterého příběh ještě nedošel: jen tichá silueta */
+.place.is-dim .sc-wall,.place.is-dim .sc-glow,.place.is-dim .sc-bulb,.place.is-dim .sc-creamshade,.place.is-dim .sc-fold{display:none}
+.place.is-dim .sc-back,.place.is-dim .sc-dark,.place.is-dim .sc-cream,.place.is-dim .sc-fabric,.place.is-dim .sc-leaf,.place.is-dim .sc-counter{fill:var(--q)}
+.place.is-dim .sc-counter{opacity:.55}
+.place.is-dim .sc-rail,.place.is-dim .sc-cord,.place.is-dim .sc-edge,.place.is-dim .sc-creamline,.place.is-dim .sc-steam,.place.is-dim .sc-tie,.place.is-dim .sc-tail{stroke:var(--q)}
+
+/* sníh a listí: maska drží vločky dál od popisků, záhlaví a rozsvícených oken na každé šířce */
+.snow,.leaves{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;display:none;
+  -webkit-mask:var(--fall-mask) center / 100% 100% no-repeat;mask:var(--fall-mask) center / 100% 100% no-repeat;
+}
+.snow{opacity:var(--snowfall)} .leaves{opacity:var(--leaffall)}
+html:not([data-season]) .snow, html[data-season="zima"] .snow, html[data-season="podzim"] .leaves{display:block}
+.snow svg,.leaves svg{position:absolute;left:0;top:0;width:100%;height:auto}
+.snow svg{fill:#fff}
+.leaves .lf0{fill:var(--leaf-a)} .leaves .lf1{fill:var(--leaf-b)} .leaves .lf2{fill:var(--leaf-c)}
+.snow .drift-a{animation:fall 90s linear infinite}
+.snow .drift-b{animation:fall 55s linear infinite}
+.leaves .drift-a{animation:fall 70s linear infinite}
+@keyframes fall{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+.stars .tw{animation:twinkle 7s ease-in-out infinite}
+.stars .tw:nth-of-type(2n){animation-duration:9s;animation-delay:-3s}
+@keyframes breathe{0%,100%{opacity:calc(var(--night-light) * .76)}50%{opacity:calc(var(--night-light) * .98)}}
+.place.is-now .bloom{animation:breathe 6s ease-in-out infinite}
+@keyframes glimmer{0%,100%{opacity:1}50%{opacity:.6}}
+.linden .dots circle{animation:glimmer 5.6s ease-in-out infinite}
+.linden .dots .tw1{animation-delay:-1.4s}.linden .dots .tw2{animation-delay:-2.8s}.linden .dots .tw3{animation-delay:-4.2s}
+
+/* místa: neviditelná dotyková plocha (domek + popisek, nejméně 48 × 48 px) a popisek v px */
+.spots{position:absolute;inset:0}
+.spot{
+  position:absolute;left:calc(var(--cx) * var(--tu));top:calc(var(--top) * var(--tu));
+  width:max(48px, calc(var(--s) * var(--tu) * 66));min-height:48px;
+  /* popisek sedí pod domkem, ale nikdy nezajede pod závěj spodního listu */
+  height:min(calc(var(--s) * var(--tu) * 72 + var(--lbl-room, 30px)), calc((452 - var(--top)) * var(--tu) - 25px));
+  transform:translateX(-50%);
+  display:flex;align-items:flex-end;justify-content:center;border-radius:14px;
+}
+.lbl{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  font-size:16px;line-height:22px;font-weight:500;letter-spacing:.008em;color:var(--label);
+}
+.lbl::before{ /* měkká tmavá destička: čitelnost i tam, kde popisek kříží světlou cestu */
+  content:"";position:absolute;z-index:-1;inset:1px -11px;border-radius:999px;
+  background:var(--plate);filter:blur(6px);
+}
+.lbl svg{width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.spot.is-done .lbl{font-weight:600}
+.spot.is-now{--lbl-room:33px}
+.spot.is-now .lbl{
+  height:28px;padding:0 14px;border-radius:999px;
+  font-size:17px;line-height:28px;font-weight:700;letter-spacing:.005em;color:var(--night-ink);
+  background:linear-gradient(180deg,#ffdf9c 0%,#fbbf66 55%,#f6ac50 100%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 5px 16px rgba(246,165,72,.34), 0 1px 3px rgba(0,0,0,.38);
+}
+.spot.is-now .lbl::before{display:none}
+.soon{
+  position:absolute;left:50%;top:38%;z-index:3;transform:translate(-50%,-50%);pointer-events:none;
+  height:30px;padding:0 13px;border-radius:999px;white-space:nowrap;
+  font-size:16px;line-height:30px;font-weight:600;color:var(--cream);
+  background:rgba(13,15,48,.86);border:1px solid rgba(248,239,221,.26);box-shadow:0 6px 18px rgba(0,0,0,.35);
+  animation:soon 2.2s ease both;
+}
+@keyframes soon{0%{opacity:0;transform:translate(-50%,-40%)}12%,78%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-58%)}}
+
+.grain{position:absolute;inset:0;width:100%;height:100%;opacity:.16;mix-blend-mode:soft-light;pointer-events:none}
+
+/* záhlaví */
+.top{
+  position:absolute;z-index:5;left:0;right:0;top:0;
+  display:grid;grid-template-columns:1fr auto;align-items:center;
+  padding:max(12px, var(--safe-t)) calc(6px + var(--safe-r)) 0 calc(20px + var(--safe-l));
+}
+.brand{display:flex;align-items:center;gap:7px;min-height:48px;min-width:0}
+.brand svg{width:21px;height:21px;flex:none;color:var(--amber)}
+.brand h1{
+  font-family:var(--serif);font-weight:480;font-size:clamp(27px, 7.6vw, 31px);line-height:1;letter-spacing:.012em;white-space:nowrap;
+  font-variation-settings:"SOFT" 100;color:var(--top-ink);
+  text-shadow:0 1px 14px var(--top-shadow);
+}
+.top-right{display:flex;align-items:center;gap:2px}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px 0 8px;white-space:nowrap;
+  font-size:16px;font-weight:500;letter-spacing:0;color:var(--top-ink);
+  border:1px solid var(--chip-line);border-radius:999px;background:var(--chip-bg);
+}
+.chip svg{width:13px;height:13px;color:var(--chip-icon)}
+.gear{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;color:var(--top-ink)}
+.gear svg{width:25px;height:25px}
+.progress{font-size:16px;line-height:1.3;color:rgba(248,239,221,.86);letter-spacing:.005em}
+.progress strong{font-weight:600;color:var(--cream)}
+.progress.at-top{grid-column:1 / -1;margin-top:-3px;color:var(--top-ink);opacity:.88;text-shadow:0 1px 10px var(--top-shadow)}
+.progress.at-top strong{color:inherit}
+.progress.at-button{display:none;align-items:center;justify-content:center;gap:7px;margin-top:14px}
+.progress.at-button svg{width:15px;height:15px;flex:none;color:var(--amber)}
+
+/* spodní list: nejbližší závěj */
+.sheet{
+  position:relative;z-index:6;flex:none;
+  padding:10px calc(20px + var(--safe-r)) 2px calc(20px + var(--safe-l));
+  background:linear-gradient(180deg,var(--sheet-a) 0%,var(--sheet-b) 100%);
+}
+.drift{position:absolute;left:0;right:0;bottom:calc(100% - 1px);width:100%;height:26px}
+.hello{display:flex;align-items:center;gap:14px}
+.face{
+  position:relative;flex:none;width:66px;height:66px;border-radius:50%;overflow:hidden;
+  box-shadow:0 0 0 2px var(--sheet-a), 0 0 0 3.5px rgba(249,186,98,.85), 0 8px 22px rgba(0,0,0,.45);
+}
+.face img{position:absolute;left:-35%;top:-2%;width:170%;height:auto;display:block}
+.hello p{
+  font-family:var(--serif);font-size:17.5px;line-height:1.4;font-weight:400;
+  font-variation-settings:"SOFT" 100;color:var(--cream);text-wrap:pretty;
+}
+.today{margin-top:14px;min-height:78px;padding:12px 18px 13px;border-radius:26px}
+.today .label{font-size:24px}
+.quiet{display:flex;gap:10px;margin-top:10px}
+.quiet a{flex:1 1 0;min-width:0;padding:0 8px;gap:8px;color:rgba(248,239,221,.94);border-color:rgba(248,239,221,.12);background:rgba(255,255,255,.03)}
+.quiet svg{width:19px;height:19px;opacity:.85}
+.call{
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0 auto;
+  font-size:16px;font-weight:500;color:var(--amber-hi);
+}
+.call span{text-decoration:underline;text-decoration-color:rgba(255,220,151,.4);text-underline-offset:4px}
+.call svg{width:18px;height:18px;flex:none;opacity:.9}
+.rest{margin-top:12px;padding:12px 14px 14px;text-align:center}
+.rest .h-sec{font-size:21px}
+.rest .lead{margin-top:3px;font-size:16px}
+.rest .btn-quiet{width:100%;margin-top:10px;min-height:48px;font-size:17px}
+
+/* list místa: úvod kapitoly a jejích sedm dní */
+.place-intro{margin-top:8px}
+.days{display:grid;margin-top:12px}
+.days li{border-top:1px solid var(--line-soft)}
+.days .day-row{display:flex;align-items:center;gap:13px;min-height:50px;padding:4px 0;width:100%}
+.days .mark{flex:none;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;border:1.5px solid rgba(248,239,221,.3)}
+.days .mark svg{width:13px;height:13px;fill:none;stroke:var(--night-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.days .txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
+.days .n{font-size:16px;line-height:1.25;color:var(--cream-dim)}
+.days .t{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:18.5px;line-height:1.25;color:var(--cream)}
+.days .is-done .mark{border-color:transparent;background:var(--amber)}
+.days .is-next .mark{border-color:var(--amber);box-shadow:0 0 0 4px rgba(249,186,98,.2)}
+.days .is-next .mark::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.days .is-next .n{color:var(--amber-hi);font-weight:600}
+.days .is-later .t{color:var(--cream-dim)}
+.days .is-later .n{color:rgba(248,239,221,.5)}
+.days .go{flex:none;width:20px;height:20px;color:var(--amber-hi)}
+.msheet .btn-primary{margin-top:16px}
+
+/* úzké telefony */
+@media (max-width:374px){
+  .top{padding-left:calc(16px + var(--safe-l));padding-right:calc(2px + var(--safe-r))}
+  .brand{gap:5px}
+  .brand svg{width:18px;height:18px}
+  .brand h1{font-size:25.5px}
+  .sheet{padding-left:calc(16px + var(--safe-l));padding-right:calc(16px + var(--safe-r))}
+  .quiet{gap:8px}
+  .quiet a{gap:6px;padding:0 4px}
+  .tabs a{font-size:16px;letter-spacing:-.01em}
+}
+/* nízké telefony: víc místa pro mapu */
+@media (max-height:800px){
+  .sheet{padding-top:6px}
+  .today{margin-top:10px;min-height:72px;padding-top:10px;padding-bottom:11px}
+  .quiet{margin-top:8px}
+  .call{margin-top:-2px}
+}
+/* vysoké telefony: víc klidu dole, věta o pokroku se stěhuje k tlačítku */
+@media (min-height:880px){
+  .progress.at-top{display:none}
+  .progress.at-button{display:flex}
+  .sheet{padding-top:12px}
+  .today{margin-top:9px}
+}
+@media (min-width:420px) and (min-height:900px){
+  .face{width:72px;height:72px}
+  .hello p{font-size:18.5px}
+  .today{min-height:84px}
+  .today .label{font-size:25.5px}
+  .quiet{margin-top:12px}
+  .quiet a{min-height:52px}
+  .tabs a{min-height:58px}
+}
+
+/* ———————————— 6  stránky ———————————— */
+.page{
+  flex:1 1 auto;display:flex;flex-direction:column;gap:26px;
+  padding:max(10px, var(--safe-t)) calc(20px + var(--safe-r)) 36px calc(20px + var(--safe-l));
+}
+.page-head{display:flex;align-items:center;gap:4px;min-height:56px;margin-left:-12px}
+.page-back{flex:none;width:48px;height:48px;display:grid;place-items:center;border-radius:50%}
+.page-back svg{width:22px;height:22px;stroke-width:2}
+.sec{display:grid;gap:14px}
+.sec > .h-sec{margin-bottom:-2px}
+.sec .card{display:grid;gap:16px}
+.sec .lead{font-size:16.5px}
+
+/* zkouška hlasu a mikrofonu */
+.check:empty{display:none}
+.check-note{font-size:17px;line-height:1.45;color:var(--amber-hi);text-wrap:pretty}
+.check-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:16.5px;line-height:1.42;color:var(--cream);text-wrap:pretty}
+.check-list li svg{flex:none;width:18px;height:18px;margin-top:3px;stroke-width:2.3}
+.check-list li.is-ok{color:var(--amber-hi)}
+.check-dot{flex:none;width:7px;height:7px;margin:9px 5px 0 6px;border-radius:50%;background:var(--cream-dim)}
+
+/* co si Josefina pamatuje */
+.mem-list{display:grid}
+.mem-list li{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 0}
+.mem-list li + li{border-top:1px solid var(--line-soft)}
+.mem-list .m-text{flex:1 1 auto;min-width:0;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:18px;line-height:1.3;color:var(--cream)}
+.mem-list .m-label{display:block;font-family:var(--sans);font-size:16px;line-height:1.3;color:var(--cream-dim)}
+.mem-list .m-value{display:block}
+.mem-list .btn-quiet{flex:none;min-width:86px}
+.empty{font-size:17px;line-height:1.45;color:var(--cream-dim)}
+
+/* úplně dole a potichu: původní verze aplikace jako záchranná síť */
+.old-app{display:grid;justify-items:center;gap:0;margin-top:6px;padding-top:14px;border-top:1px solid var(--line-soft);text-align:center}
+.old-link{
+  display:inline-flex;align-items:center;min-height:48px;padding:0 12px;font-size:16.5px;line-height:1.2;color:var(--cream-soft);
+  text-decoration:underline;text-decoration-color:rgba(248,239,221,.34);text-underline-offset:4px;
+}
+.old-link:active{color:var(--cream)}
+.old-app .hint{max-width:20em;font-size:16px;line-height:1.4;color:var(--cream-dim);text-wrap:balance}
+
+/* QR kód pro přenos klíčů: bílá karta, aby ho fotoaparát přečetl */
+.qr{display:flex;flex-direction:column;gap:10px;align-items:center;padding:16px;border-radius:18px;background:#fff;color:#16132b;text-align:center;font-size:17px;line-height:1.4}
+.qr .pic{width:min(100%, 340px)}
+.qr .pic svg{width:100%;height:auto}
+.qr strong{font-weight:700}
+.qr .btn-quiet{color:#16132b;border-color:rgba(22,19,43,.25);background:#f0eef6;min-width:160px}
+
+/* záhlaví obrazovek ze spodní navigace (bez šipky zpět) */
+.page-head.is-tab{margin-left:0}
+
+/* přepínač částí (Deník) */
+.seg{display:flex;gap:4px;padding:4px;border:1px solid var(--line-soft);border-radius:18px;background:rgba(6,7,26,.35)}
+.seg a{
+  flex:1 1 auto;min-width:0;min-height:48px;display:grid;place-items:center;padding:0 8px;border-radius:14px;
+  font-size:16px;line-height:1.2;font-weight:500;color:var(--cream-soft);white-space:nowrap;text-align:center;
+}
+.seg a[aria-current="page"]{color:var(--night-ink);font-weight:600;background:var(--amber-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(246,165,72,.2)}
+
+/* ———————————— 7  sbírky: Deník, Pohlednice, Byt ———————————— */
+.denik,.pohledy{gap:18px}
+.dn-body{display:flex;flex-direction:column;gap:18px}
+.dn-list{display:grid;gap:10px}
+.sec .dn-list .card{display:block}
+/* kapitoly deníku: místa vedle sebe, číslo kapitoly nad jménem; tři se vejdou i na nejužší telefon, další se zalomí */
+.dn-chapters{display:grid;grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));gap:8px}
+.dn-chip{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:68px;padding:9px 6px 10px;border-radius:20px;
+  font-size:16px;line-height:1.2;font-weight:500;color:var(--cream-soft);text-align:center;
+  border:1px solid var(--line);background:rgba(255,255,255,.035);
+  transition:background .15s ease, border-color .15s ease, color .15s ease;
+}
+.dn-chip-n{
+  flex:none;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;
+  font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:16px;line-height:1;font-weight:600;color:var(--amber-hi);border:1px solid rgba(249,186,98,.4);
+}
+.dn-chip[aria-pressed="true"]{color:var(--night-ink);font-weight:600;border-color:transparent;background:var(--amber-fill);box-shadow:inset 0 1px 0 rgba(255,255,255,.55), 0 4px 14px rgba(246,165,72,.2)}
+.dn-chip[aria-pressed="true"] .dn-chip-n{color:var(--night-ink);border-color:rgba(29,21,56,.4)}
+.dn-chapter{display:flex;flex-direction:column;gap:18px}
+.dn-day{gap:10px;margin-top:6px}
+.dn-day .h-sec{display:flex;flex-direction:column;gap:3px}
+.dn-no{font-family:var(--sans);font-size:16px;line-height:1.3;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-hi)}
+.dn-sent,.dn-fix{padding:14px 16px 16px}
+.dn-de{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:480;font-size:23px;line-height:1.22;color:#fffaf0;text-wrap:balance}
+.dn-cs{margin-top:4px;font-size:17px;line-height:1.38;color:var(--cream-soft);text-wrap:pretty}
+.dn-de + .d-pron{margin-top:3px}
+.dn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dn-row:empty{display:none}
+.dn-mine{margin-top:8px}
+.pill.is-mine{color:var(--amber-hi);border-color:rgba(249,186,98,.38);background:rgba(249,186,98,.07)}
+.dn-label{font-size:16px;line-height:1.3;font-weight:600;color:var(--cream-dim)}
+.dn-was{margin:2px 0 12px;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:19px;line-height:1.26;color:var(--cream-soft)}
+.dn-fix .dn-de{margin-top:2px}
+.dn-fix .dn-cs{margin-top:8px}
+.dn-fix .btn-quiet svg{width:16px;height:16px;stroke-width:2.2}
+.dn-empty{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 20px 24px;text-align:center}
+.dn-empty > svg{width:30px;height:30px;color:var(--amber)}
+.dn-empty .btn-quiet{min-width:210px}
+.quiet-line{padding:6px 0;font-family:var(--serif);font-style:italic;font-variation-settings:"SOFT" 100;font-size:17.5px;line-height:1.4;color:var(--cream-dim);text-align:center}
+
+/* fráze: osm okruhů, fráze jednoho okruhu, krátký test */
+.fr-list{display:grid;gap:10px}
+.fr-lesson{display:flex;align-items:center;gap:13px;width:100%;min-height:76px;padding:12px 14px;text-align:left}
+.fr-lesson:active{background:rgba(255,255,255,.09)}
+.fr-n{
+  flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:18px;font-weight:600;color:var(--amber-hi);border:1px solid rgba(249,186,98,.4);
+}
+.fr-t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fr-t b{font-size:17.5px;line-height:1.25;font-weight:600;color:var(--cream);text-wrap:balance}
+.fr-t small{font-size:16px;line-height:1.3;color:var(--cream-dim)}
+.fr-state{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:16px;line-height:1.2;color:var(--cream-dim);white-space:nowrap}
+.fr-state.is-done{color:var(--amber-hi);font-weight:600}
+.fr-state svg{width:16px;height:16px;stroke-width:2.3}
+.fr-back{align-self:flex-start;padding:0 16px 0 10px}
+.fr-back svg{width:18px;height:18px;stroke-width:2}
+.fr-tip{display:grid;gap:5px}
+.fr-tip p + p{font-size:17px;line-height:1.42;color:var(--cream)}
+.fr-phrases{display:grid;margin-top:-8px}
+.fr-phrases li{display:flex;align-items:center;gap:13px;padding:13px 0}
+.fr-phrases li + li{border-top:1px solid var(--line-soft)}
+.fr-play{flex:none;width:50px;height:50px;display:grid;place-items:center;border-radius:50%;color:var(--amber);border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.fr-play svg{width:20px;height:20px;margin-left:3px}
+.fr-play:active{background:rgba(255,255,255,.1)}
+.fr-tx{min-width:0}
+.fr-q{margin-top:-10px;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:480;font-size:27px;line-height:1.18;color:#fffaf0;text-wrap:balance}
+.dn-body > .dn-row{margin-top:-4px;justify-content:center}
+.dn-body > .d-note{margin-top:-4px}
+.fr-next{scroll-margin-bottom:112px}
+.fr-result{display:grid;gap:10px;padding:22px 18px 20px;text-align:center}
+.fr-count{font-size:18px;line-height:1.3;font-weight:600;color:var(--amber-hi)}
+.fr-result .row{margin-top:6px}
+
+/* pohlednice: klidná mřížka, po klepnutí velká na listu zdola */
+.pc-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:20px 14px}
+.pc-grid li:only-child{grid-column:1 / -1;width:100%;max-width:330px;margin:0 auto}
+.pc-thumb{display:flex;flex-direction:column;gap:2px;width:100%;min-height:48px;text-align:left;border-radius:12px}
+.pc-thumb .pc-face{position:relative;width:100%;aspect-ratio:3 / 2;margin-bottom:8px;border-width:4px;border-radius:11px;transition:transform .15s ease}
+.pc-thumb:active .pc-face{transform:scale(.985)}
+.pc-thumb .pc-art{border-radius:6px}
+.pc-thumb .pc-front .pc-title{display:none}
+.pc-thumb .pc-front .pc-art{height:100%;border-radius:6px}
+.pc-thumb-t{font-family:var(--serif);font-style:italic;font-variation-settings:"SOFT" 100;font-size:17.5px;line-height:1.25;color:var(--cream)}
+.pc-thumb-from{font-size:16px;line-height:1.3;color:var(--cream-dim)}
+.pc-large{padding:18px 0 6px}
+
+/* byt: obraz nahoře, pod ním její věci */
+.page.byt{padding-top:0;gap:0}
+.byt-top{position:relative;flex:none;height:min(64vw, 310px);margin:0 calc(-20px - var(--safe-r)) 0 calc(-20px - var(--safe-l));overflow:hidden;background:var(--night)}
+.byt-top img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.byt-shade{position:absolute;inset:0;background:linear-gradient(180deg, rgba(9,10,34,.4) 0, rgba(9,10,34,0) 26%, rgba(13,16,48,0) 50%, rgba(13,16,48,.72) 82%, var(--night) 100%)}
+.byt-top .h-title{position:absolute;left:calc(20px + var(--safe-l));right:20px;bottom:6px;text-shadow:0 2px 18px rgba(6,7,26,.85)}
+.byt-body{display:flex;flex-direction:column;gap:22px;padding-top:16px}
+.byt-lead{margin-top:-2px;font-size:16px;line-height:1.45;color:var(--cream-dim)}
+.byt-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);gap:12px}
+.byt-grid li{display:flex;min-width:0}
+.byt-grid li:only-child{grid-column:1 / -1;width:100%;max-width:240px;margin:0 auto}
+.byt-item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;width:100%;min-height:48px;padding:8px 10px 14px;text-align:center;transition:transform .15s ease}
+.byt-item:active{transform:scale(.985)}
+.byt-pic{display:block;width:100%;max-width:132px}
+.byt-pic .it-art{display:block;width:100%;max-width:none}
+.byt-pic.is-new{animation:d-in .35s cubic-bezier(.2,.7,.2,1) both}
+.byt-cs{font-size:16px;line-height:1.3;color:var(--cream-soft);text-wrap:balance}
+.byt-de{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:480;font-size:19px;line-height:1.25;color:#fffaf0;overflow-wrap:anywhere;text-wrap:balance}
+.byt-sheet{display:flex;flex-direction:column;gap:14px;padding:14px 0 12px}
+.byt-word{text-align:center}
+.byt-word .dn-de{font-size:27px}
+.byt-var{margin-top:8px;font-size:16px;line-height:1.35;color:var(--cream-soft)}
+.byt-sheet .d-audio{justify-content:center;margin-top:0}
+.byt-hint{margin-top:4px;font-size:16px;line-height:1.4;color:var(--cream-dim);text-align:center}
+.byt-sheet .it-title{display:none}
+
+/* ———————————— 8  uvítání při první návštěvě ———————————— */
+.uvod{
+  flex:1 1 auto;display:flex;flex-direction:column;align-items:center;gap:16px;min-height:100vh;min-height:100dvh;
+  padding:max(8px, var(--safe-t)) calc(22px + var(--safe-r)) max(20px, calc(var(--safe-b) + 14px)) calc(22px + var(--safe-l));
+  text-align:center;
+  background:radial-gradient(120% 60% at 50% 0, rgba(116,71,114,.42) 0, rgba(27,27,74,.2) 46%, transparent 72%);
+}
+.uv-top{align-self:stretch;display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-right:-14px}
+.uv-brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:600;font-size:21px;color:var(--cream)}
+.uv-brand svg{width:20px;height:20px;color:var(--amber)}
+.uv-face{position:relative;flex:none;width:116px;height:116px;margin-top:4px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(249,186,98,.85), 0 12px 34px rgba(0,0,0,.45)}
+.uv-face img{position:absolute;left:-35%;top:-2%;width:170%;height:auto}
+.uv-points{display:grid;gap:14px;max-width:23.5em;text-align:left}
+.uv-points li{display:flex;align-items:flex-start;gap:12px}
+.uv-points svg{flex:none;width:18px;height:18px;margin-top:4px;color:var(--amber)}
+.uv-points p{font-size:17px;line-height:1.45;color:var(--cream-soft);text-wrap:pretty}
+.uv-points strong{font-weight:600;color:var(--cream)}
+.uvod .btn-primary{margin-top:auto}
+@media (max-height:700px){
+  .uvod{gap:12px}
+  .uv-face{width:92px;height:92px}
+  .uv-points{gap:10px}
+}
+
+/* ———————————— klid místo pohybu ———————————— */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+  .snow .drift-a,.snow .drift-b,.leaves .drift-a,.stars .tw,.place.is-now .bloom,.linden .dots circle{animation:none !important}
+  .soon{animation:none !important;opacity:1}
+}

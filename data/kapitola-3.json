@@ -1,0 +1,2806 @@
+{
+  "id": "k3",
+  "n": 3,
+  "placeId": "pekarna",
+  "titleCs": "Pekárna",
+  "titleDe": "Die Bäckerei",
+  "titlePron": "dí bekeraj",
+  "introCs": "Bílé tlapky z mouky vedou přes náměstí ke dveřím pod dřevěným preclíkem. Za nimi voní čerstvé housky a paní Vogelová, která vstává ve tři ráno, nosí všechny ceny v hlavě. Na konci týdne tu nakoupíš úplně sama.",
+  "canDoCs": [
+    "Řekneš si u pultu o housky a chleba a ukážeš na to, co neumíš pojmenovat.",
+    "Zeptáš se na cenu a porozumíš cenám do sta.",
+    "Řekneš si o kousek, o půlku, o nakrájení nebo o kávu s sebou.",
+    "Zjistíš otevírací dobu a vyjmenuješ dny v týdnu.",
+    "Zaplatíš hotově a rozloučíš se přáním hezkého víkendu."
+  ],
+  "placeArtPrompt": "A small old-fashioned bakery on a cobbled market square in a small German town: a carved wooden pretzel sign above the door, a glass counter with bread rolls, pretzels and poppy-seed pastries, shelves of round loaves, an old brass till, flour sacks beside a warm tiled oven, floury paw prints on the floorboards, a hand-painted opening-hours sign on the door, golden early-morning light. Cosy hand-painted watercolour feel. No people.",
+  "cast": [
+    "josefina",
+    "frau_vogel",
+    "lena",
+    "frau_boehm",
+    "hanna",
+    "herr_winkler",
+    "jonas"
+  ],
+  "days": [
+    {
+      "id": "k3d1",
+      "n": 1,
+      "titleCs": "Po bílých stopách",
+      "recapCs": "Včera vedly od kavárny přes celé náměstí bílé otisky tlapek z mouky, až ke dveřím pekárny. Josefina slíbila, že se dnes dozvíš, jak tomu kocourovi říká pekařka.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Ráno jdete s Josefinou po bílých tlapkách přes náměstí. Končí u dveří, nad kterými visí veliký dřevěný preclík. Uvnitř voní teplý chleba a stopy pokračují za pult až k peci. Tam na pytli s moukou spí kocour. Jenže úplně bílý."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Guten Morgen! Das ist Schneeball, mein Kollege.",
+            "cs": "Dobré ráno! To je Schneeball, můj kolega.",
+            "pron": "gútn morgn das ist šnébal majn kolége"
+          },
+          {
+            "t": "n",
+            "cs": "Schneeball znamená sněhová koule. Vtom se kocour protáhne a otřepe a pekárnou se zvedne bílý mrak. Když mouka dosedne, sedí na pytli {mem:kocour}, zrzavý jako vždycky. Paní pekařce spadne brada."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Rot?! Mein Schneeball ist doch weiß!",
+            "cs": "Zrzavý?! Můj Schneeball je přece bílý!",
+            "pron": "rót majn šnébal ist doch vajs"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Chodí sem ve tři ráno, když paní Vogelová začíná péct, a spí u pece na mouce. Tři roky ho neviděla jinak než bílého! A teď nakupujeme. U pultu se říká „Ich hätte gern …“, ráda bych. Brötchen jsou housky a Brot je chleba."
+          },
+          {
+            "t": "say",
+            "sid": "k2d7s1",
+            "promptCs": "Paní Vogelová se vzpamatuje a utře si ruce do zástěry. Pozdrav ji, jak jsi to včera večer trénovala: Guten Morgen! Wie geht es Ihnen?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Danke, gut! Was darf es sein?",
+            "cs": "Děkuju, dobře! Co to bude?",
+            "pron": "danke gút vas darf es zajn"
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s1",
+            "promptCs": "Řekni si o dvě housky k snídani: Ich hätte gern zwei Brötchen."
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s2",
+            "promptCs": "„Noch etwas?“ ptá se paní Vogelová. Ještě něco? Ano, chleba: Und ein Brot, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s3",
+            "promptCs": "A ten dřevěný preclík nade dveřmi? Brezel je preclík: další slovo, které čeština dostala od němčiny. „Haben Sie …?“ znamená „Máte …?“ Zeptej se: Haben Sie Brezeln?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Natürlich! Ganz frisch und noch warm.",
+            "cs": "Samozřejmě! Úplně čerstvé a ještě teplé.",
+            "pron": "natürlich ganc friš unt noch varm"
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s4",
+            "promptCs": "Ve vitríně leží tři druhy sladkého pečiva a ani jedno neumíš pojmenovat. Na jedno z nich máš velkou chuť. Stačí ukázat prstem: Das da, bitte."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Sehr gern! Sonst noch etwas?",
+            "cs": "Moc ráda! Ještě něco dalšího?",
+            "pron": "zér gern zonst noch etvas"
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s5",
+            "promptCs": "Víc toho neunesete. Uzavři nákup: Das ist alles, danke."
+          }
+        ],
+        "hookCs": "Paní Vogelová naskládá všechno do sáčku a vychrlí cenu: „Sieben Euro fünfundsechzig!“ Rozuměla jsi „sieben Euro“, sedm eur. Ale ten dlouhý zbytek? Josefina se usměje a zaplatí. Ve dveřích za vámi paní Vogelová zavolá „Schönen Tag noch!“ a ty bez zaváhání odpovíš: „Danke, gleichfalls!“ Jen jedno ti vrtá hlavou: v celé pekárně nevisí jediná cenovka. Jak se tu člověk dozví, co kolik stojí?"
+      },
+      "sentences": [
+        {
+          "id": "k3d1s1",
+          "de": "Ich hätte gern zwei Brötchen.",
+          "cs": "Chtěla bych dvě housky.",
+          "pron": "ich hete gern cvaj brötchen",
+          "cueCs": "Jsi v pekárně na řadě a k snídani chceš dvě housky. Řekni si o ně.",
+          "chunks": [
+            "Ich",
+            "hätte",
+            "gern",
+            "zwei",
+            "Brötchen."
+          ],
+          "noteCs": "„Ich hätte gern …“ je zdvořilé „ráda bych“, doslova „měla bych ráda“. U pultu ho uslyšíš nejčastěji.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d1s2",
+          "de": "Und ein Brot, bitte.",
+          "cs": "A jeden chleba, prosím.",
+          "pron": "unt ajn brót bite",
+          "cueCs": "Housky už máš v sáčku. Přidej k nim ještě jeden chleba.",
+          "chunks": [
+            "Und",
+            "ein",
+            "Brot,",
+            "bitte."
+          ],
+          "noteCs": "„Brot“ je chleba a „Brötchen“ doslova chlebíček, tedy houska. Koncovka -chen dělá z věcí malé věci.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d1s3",
+          "de": "Haben Sie Brezeln?",
+          "cs": "Máte preclíky?",
+          "pron": "hábn zí brécln",
+          "cueCs": "Na preclíky máš chuť, ale na pultě je nevidíš. Zeptej se prodavačky, jestli je mají.",
+          "chunks": [
+            "Haben",
+            "Sie",
+            "Brezeln?"
+          ],
+          "noteCs": "„Haben Sie …?“ je „Máte …?“ a hodí se v každém obchodě. A „Brezel“ je preclík: to už znáš!",
+          "reg": "Sie",
+          "from": null
+        },
+        {
+          "id": "k3d1s4",
+          "de": "Das da, bitte.",
+          "cs": "Tamto, prosím.",
+          "pron": "das dá bite",
+          "cueCs": "Ve vitríně leží něco dobrého, co neumíš pojmenovat. Ukaž na to a řekni si o to.",
+          "chunks": [
+            "Das",
+            "da,",
+            "bitte."
+          ],
+          "noteCs": "„da“ znamená „tam“ i „tady“. S nataženým prstem nakoupíš i bez slovníku.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d1s5",
+          "de": "Das ist alles, danke.",
+          "cs": "To je všechno, děkuju.",
+          "pron": "das ist ales danke",
+          "cueCs": "Prodavačka se ptá, jestli si budeš přát ještě něco. Už máš všechno.",
+          "chunks": [
+            "Das",
+            "ist",
+            "alles,",
+            "danke."
+          ],
+          "noteCs": "V obchodě se tě skoro vždycky zeptají „Sonst noch etwas?“, ještě něco? Tohle je odpověď, když už nic nechceš.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d1s1",
+          "distractors": [
+            "Ich möchte einen Tee.",
+            "Ich esse gern Kuchen."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d1s3",
+          "extra": [
+            "Wie",
+            "heißen"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d1s4",
+          "distractorsCs": [
+            "Co je to?",
+            "To je všechno."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Sonst noch etwas?",
+          "cs": "Ještě něco dalšího?",
+          "pron": "zonst noch etvas",
+          "who": "frau_vogel",
+          "options": [
+            {
+              "de": "Das ist alles, danke.",
+              "cs": "To je všechno, děkuju.",
+              "pron": "das ist ales danke",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Danke, gut. Und Ihnen?",
+              "cs": "Děkuju, dobře. A vy?",
+              "pron": "danke gút unt ínen",
+              "ok": false,
+              "whyCs": "To je odpověď na „Wie geht es Ihnen?“ Paní Vogelová se ptá, jestli si budeš přát ještě něco."
+            },
+            {
+              "de": "Ja, gern.",
+              "cs": "Ano, ráda.",
+              "pron": "já gern",
+              "ok": false,
+              "whyCs": "Po „Ja, gern.“ by paní Vogelová čekala, co dalšího chceš. Když už nic nepotřebuješ, řekni: „Das ist alles, danke.“"
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d1s2",
+          "extra": [
+            "einen",
+            "Tee,"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d1s5"
+        }
+      ],
+      "talk": {
+        "goalCs": "Zítra objednáváš u pultu ty. Dej s Josefinou dohromady celý nákup: housky, chleba, preclíky i to sladké, co neumíš pojmenovat.",
+        "setupCs": "Než jste došly domů, zmizel ze sáčku jeden preclík. Na schodech po něm zbylo pár zrnek soli a bílý otisk tlapky. Večer sedíte u Josefiny v kuchyni a plánujete zítřejší snídani.",
+        "openDe": "Morgen bestellst du! Ich möchte zwei Brötchen und Brot.",
+        "openCs": "Zítra objednáváš ty! Já chci dvě housky a chleba.",
+        "openPron": "morgn beštelst dú ich möchte cvaj brötchen unt brót",
+        "use": [
+          "k3d1s1",
+          "k3d1s2",
+          "k3d1s3",
+          "k3d1s4",
+          "k3d1s5"
+        ],
+        "winCs": "Josefina ti zatleská a nákup napíše na lísteček. Dole přikreslí kocoura s preclíkem v tlamě a velký vykřičník. A na parapetu po tom zloději zůstal ještě jeden bílý otisk tlapky.",
+        "briefEn": "You are Josefina. This morning you took the learner to Frau Vogel's bakery for the first time. You both found out that the ginger tomcat sleeps on the flour sacks by the oven every night, so Frau Vogel has only ever seen him white and calls him Schneeball. On the way home one pretzel vanished from the bag (a floury paw print on the stairs tells who took it). Now it is evening in your kitchen and you plan tomorrow's breakfast: tomorrow SHE orders at the counter. Tell her what you would like (two rolls and a loaf of bread) and ask how she will say it, so that she says Ich hätte gern zwei Brötchen. and Und ein Brot, bitte. Remind her of the pretzels and tell her to ask Frau Vogel, so that she says Haben Sie Brezeln? (with Sie, not du). Then tease her about the sweet pastry whose name she does not know, so that she says Das da, bitte., and finally ask Sonst noch etwas? like Frau Vogel, so that she closes with Das ist alles, danke. She knows the 70 sentences of chapters 1 and 2 and today's five; numbers only up to twelve, so name no prices. German sentences of at most eight words, Czech help whenever she needs it, praise first, correct at most one thing, finish within six short turns. Do not explain why the bakery has no price tags: that is tomorrow's story.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Morgen bestellst du! Ich möchte zwei Brötchen und Brot.",
+            "cs": "Zítra objednáváš ty! Já chci dvě housky a chleba.",
+            "pron": "morgn beštelst dú ich möchte cvaj brötchen unt brót"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich hätte gern zwei Brötchen. Und ein Brot, bitte.",
+                "cs": "Chtěla bych dvě housky. A jeden chleba, prosím.",
+                "pron": "ich hete gern cvaj brötchen unt ajn brót bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich esse gern Brötchen. Und ein Brot, bitte.",
+                "cs": "Ráda jím housky. A jeden chleba, prosím.",
+                "pron": "ich ese gern brötchen unt ajn brót bite",
+                "ok": false,
+                "whyCs": "Tím bys paní Vogelové jen prozradila, že housky ráda jíš. O dvě si řekneš: „Ich hätte gern zwei Brötchen.“"
+              },
+              {
+                "de": "Ich hätte gern zwei Kaffee. Und ein Brot, bitte.",
+                "cs": "Chtěla bych dvě kávy. A jeden chleba, prosím.",
+                "pron": "ich hete gern cvaj kafe unt ajn brót bite",
+                "ok": false,
+                "whyCs": "Začátek je správně! Jen Josefina nechce kávu, ale housky: „zwei Brötchen“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Super! Und Brezeln? Frag Frau Vogel!",
+            "cs": "Super! A preclíky? Zeptej se paní Vogelové!",
+            "pron": "zúpr unt brécln frák frau fógl"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Haben Sie Brezeln?",
+                "cs": "Máte preclíky?",
+                "pron": "hábn zí brécln",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Hast du Brezeln?",
+                "cs": "Máš preclíky?",
+                "pron": "hast dú brécln",
+                "ok": false,
+                "whyCs": "„Hast du“ je tykání, tak by ses zeptala Hanny. Paní Vogelové vykáš: „Haben Sie Brezeln?“"
+              },
+              {
+                "de": "Wie heißen Sie?",
+                "cs": "Jak se jmenujete?",
+                "pron": "ví hajsn zí",
+                "ok": false,
+                "whyCs": "Vykání sedí, ale jméno paní pekařky už znáš. Chceš zjistit, jestli má preclíky."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Und das Süße? Das Wort weißt du nicht …",
+            "cs": "A to sladké? To slovo přece neznáš…",
+            "pron": "unt das züse das vort vajst dú nicht"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Das da, bitte. Das ist alles, danke.",
+                "cs": "Tamto, prosím. To je všechno, děkuju.",
+                "pron": "das dá bite das ist ales danke",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich weiß nicht. Das ist alles, danke.",
+                "cs": "Nevím. To je všechno, děkuju.",
+                "pron": "ich vajs nicht das ist ales danke",
+                "ok": false,
+                "whyCs": "Slovo znát nemusíš! Stačí ukázat prstem a říct: „Das da, bitte.“"
+              },
+              {
+                "de": "Das da, bitte. Noch einmal, bitte.",
+                "cs": "Tamto, prosím. Ještě jednou, prosím.",
+                "pron": "das dá bite noch ajnmál bite",
+                "ok": false,
+                "whyCs": "Zopakovat nic nepotřebuješ. Nákup uzavřeš větou „Das ist alles, danke.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [
+        {
+          "key": "pecivo",
+          "askDe": "Und was ist „das da“? Es hat einen Namen!",
+          "askCs": "A co je to „tamto“? Má to jméno!",
+          "askPron": "unt vas ist das dá es hat ajnen námen",
+          "options": [
+            {
+              "id": "mohn",
+              "de": "Mohnschnecke",
+              "cs": "makový šnek",
+              "pron": "mónšneke"
+            },
+            {
+              "id": "zimt",
+              "de": "Zimtschnecke",
+              "cs": "skořicový šnek",
+              "pron": "cimtšneke"
+            },
+            {
+              "id": "quark",
+              "de": "Quarktasche",
+              "cs": "tvarohový šátek",
+              "pron": "kvarktaše"
+            }
+          ],
+          "default": "mohn",
+          "laterCs": "Josefina ti prozradí, jak se tvoje „tamto“ jmenuje, a zapamatuje si, na co máš chuť. Zítra se na to v pekárně zeptáš i s cenou."
+        }
+      ],
+      "closing": {
+        "canSayCs": [
+          "Umíš si u pultu zdvořile říct, co chceš: Ich hätte gern zwei Brötchen. Und ein Brot, bitte.",
+          "Umíš se zeptat, jestli něco mají, a ukázat na to, co neumíš pojmenovat: Haben Sie Brezeln? Das da, bitte.",
+          "Umíš nákup uzavřít: Das ist alles, danke."
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k3_1",
+          "titleCs": "Pekárna pod preclíkem",
+          "artPrompt": "Watercolour postcard of a small old bakery on a cobbled market square at dawn: a carved wooden pretzel sign above the door, a warmly lit window with round loaves and pretzels, and just inside the open door a cat asleep on a flour sack, dusted completely white with flour except for one ginger ear. No people.",
+          "backDe": "Guten Morgen! Meine Brötchen sind immer frisch. Bis morgen! Frau Vogel",
+          "backCs": "Dobré ráno! Moje housky jsou vždycky čerstvé. Tak zítra! Paní Vogelová",
+          "backPron": "gútn morgn majne brötchen zint imr friš bis morgn frau fógl",
+          "fromWho": "frau_vogel"
+        },
+        "teaserCs": "Zítra zjistíš, proč v pekárně nevisí jediná cenovka. A že po dvanáctce čísla teprve začínají."
+      }
+    },
+    {
+      "id": "k3d2",
+      "n": 2,
+      "titleCs": "Pekárna bez cenovek",
+      "recapCs": "Včera jsi poprvé nakoupila v pekárně a paní Vogelová zjistila, že její bílý Schneeball je ve skutečnosti zrzavý. Z ceny jsi ale pochytila jen „sieben Euro“ a nikde jsi neviděla jedinou cenovku.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Druhé ráno voní pekárna stejně krásně a {mem:kocour} je zase bílý: spí u pece na pytli s moukou. Ve vitríně leží samé dobroty, ale cenovku nenajdeš ani jednu. Paní Vogelová nosí všechny ceny v hlavě."
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Tak se zeptej! „Was kostet das?“ znamená „Kolik to stojí?“ A nastraž uši: od třinácti se čísla skládají. Drei a zehn je dreizehn, vier a zehn vierzehn a tak dál až po neunzehn. Dvacet je zwanzig."
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s4",
+            "promptCs": "Ukaž na své včerejší „tamto“ a zeptej se na cenu: Was kostet das?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Die {mem:pecivo}? Ein Euro fünfzehn.",
+            "cs": "Tenhle {mem:pecivo}? Euro patnáct.",
+            "pron": "dí {mem:pecivo} ajn ojro fünfcén"
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s4",
+            "promptCs": "Fünf a zehn: euro patnáct. Rozuměla jsi! Vedle leží dlouhá tyčinka zapečená se sýrem. Jméno neznáš, ale to už nevadí: Das da, bitte."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Die Käsestange? Auch ein Euro fünfzehn.",
+            "cs": "Sýrovou tyčinku? Taky euro patnáct.",
+            "pron": "dí kézeštange auch ajn ojro fünfcén"
+          },
+          {
+            "t": "l",
+            "who": "frau_boehm",
+            "de": "Guten Morgen! Zwanzig Brötchen, bitte! Schnell!",
+            "cs": "Dobré ráno! Dvacet housek, prosím! Rychle!",
+            "pron": "gútn morgn cvancich brötchen bite šnel"
+          },
+          {
+            "t": "n",
+            "cs": "Dveře se rozletěly a v nich paní Böhmová, doručovatelka, která mluví rychleji, než jezdí. Dvacet housek pro kolegy! Paní Vogelová je hází do pytle a počítá nahlas, ještě rychleji než paní Böhmová: „…zehn, elf, zwölf…“ Josefina do tebe šťouchne: počítej s ní!"
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s1",
+            "promptCs": "Do pytle letí třináctá, čtrnáctá a patnáctá houska: Dreizehn, vierzehn, fünfzehn."
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s2",
+            "promptCs": "A další tři: Sechzehn, siebzehn, achtzehn."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Neunzehn, zwanzig. Fertig! Neun Euro, bitte.",
+            "cs": "Devatenáct, dvacet. Hotovo! Devět eur, prosím.",
+            "pron": "nojncén cvancich fertich nojn ojro bite"
+          },
+          {
+            "t": "l",
+            "who": "frau_boehm",
+            "de": "Danke schön! Auf Wiedersehen!",
+            "cs": "Děkuju pěkně! Na shledanou!",
+            "pron": "danke šön auf vídrzén"
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s5",
+            "promptCs": "Paní Böhmová je pryč dřív, než dozní zvonek nad dveřmi. Teď dostaneš svůj sáček ty. Poděkuj stejně pěkně jako ona: Danke schön!"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Bitte schön! Zwei Euro dreißig, bitte.",
+            "cs": "Prosím pěkně! Dvě eura třicet, prosím.",
+            "pron": "bite šön cvaj ojro drajsich bite"
+          }
+        ],
+        "hookCs": "„Zwei Euro“ jsi chytila hned. Ale „dreißig“? To přece není třináct… Josefina se zasměje a podá paní Vogelové mince: „Třicet! To je desítka a desítky přijdou na řadu zítra. A platíš taky ty.“"
+      },
+      "sentences": [
+        {
+          "id": "k3d2s1",
+          "de": "Dreizehn, vierzehn, fünfzehn.",
+          "cs": "Třináct, čtrnáct, patnáct.",
+          "pron": "drajcén fircén fünfcén",
+          "cueCs": "Paní Vogelová počítá housky do pytle a právě řekla „zwölf“. Počítej s ní další tři.",
+          "chunks": [
+            "Dreizehn,",
+            "vierzehn,",
+            "fünfzehn."
+          ],
+          "noteCs": "Od třinácti do devatenácti jsou čísla skládačky: jednotka a „zehn“. Ve „vierzehn“ se i čte krátce: fircén.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d2s2",
+          "de": "Sechzehn, siebzehn, achtzehn.",
+          "cs": "Šestnáct, sedmnáct, osmnáct.",
+          "pron": "zechcén zípcén achcén",
+          "cueCs": "V pytli je patnáct housek a paní Vogelová přihazuje další. Počítej šestnáctou až osmnáctou.",
+          "chunks": [
+            "Sechzehn,",
+            "siebzehn,",
+            "achtzehn."
+          ],
+          "noteCs": "Dvě čísla se cestou zkrátila: ze „sechs“ zbylo „sech-“ a ze „sieben“ „sieb-“. Proto sechzehn a siebzehn.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d2s3",
+          "de": "Neunzehn, zwanzig.",
+          "cs": "Devatenáct, dvacet.",
+          "pron": "nojncén cvancich",
+          "cueCs": "Do dvaceti housek chybějí poslední dvě. Dopočítej je.",
+          "chunks": [
+            "Neunzehn,",
+            "zwanzig."
+          ],
+          "noteCs": "Koncovku -ig čti jako „ich“: cvancich.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d2s4",
+          "de": "Was kostet das?",
+          "cs": "Kolik to stojí?",
+          "pron": "vas kostet das",
+          "cueCs": "V pekárně nevisí žádné cenovky. Ukaž na koláč ve vitríně a zeptej se, kolik stojí.",
+          "chunks": [
+            "Was",
+            "kostet",
+            "das?"
+          ],
+          "noteCs": "Doslova „Co to stojí?“ Němčina se na cenu ptá slovem „was“.",
+          "reg": "n",
+          "from": "nakupy"
+        },
+        {
+          "id": "k3d2s5",
+          "de": "Danke schön!",
+          "cs": "Děkuju pěkně!",
+          "pron": "danke šön",
+          "cueCs": "Prodavačka ti podává sáček s ještě teplým pečivem. Poděkuj o něco vřeleji než pouhým „Danke“.",
+          "chunks": [
+            "Danke",
+            "schön!"
+          ],
+          "noteCs": "„schön“ znamená hezký. Na „Danke schön!“ se odpovídá „Bitte schön!“",
+          "reg": "n",
+          "from": "dorozumeni"
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d2s4",
+          "distractors": [
+            "Was ist das?",
+            "Was möchtest du?"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d2s1",
+          "distractorsCs": [
+            "Tři, čtyři, pět.",
+            "Šestnáct, sedmnáct, osmnáct."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d2s3",
+          "extra": [
+            "neun,",
+            "zehn."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Was kostet die Käsestange? Weißt du es noch?",
+          "cs": "Kolik stojí sýrová tyčinka? Víš to ještě?",
+          "pron": "vas kostet dí kézeštange vajst dú es noch",
+          "who": "josefina",
+          "options": [
+            {
+              "de": "Ein Euro fünfzehn.",
+              "cs": "Euro patnáct.",
+              "pron": "ajn ojro fünfcén",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Fünfzehn Euro.",
+              "cs": "Patnáct eur.",
+              "pron": "fünfcén ojro",
+              "ok": false,
+              "whyCs": "Patnáct eur by byla hodně drahá tyčinka! Napřed se říkají eura, potom centy: „ein Euro fünfzehn“."
+            },
+            {
+              "de": "Ein Euro fünf.",
+              "cs": "Euro pět.",
+              "pron": "ajn ojro fünf",
+              "ok": false,
+              "whyCs": "Skoro! „fünf“ je jen pět. Paní Vogelová řekla „fünfzehn“, patnáct: pětka a za ní „zehn“."
+            }
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d2s5",
+          "distractorsCs": [
+            "Prosím pěkně!",
+            "Děkuju, nápodobně!"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d2s2"
+        }
+      ],
+      "talk": {
+        "goalCs": "Pomoz Josefině dopočítat domovní kasičku: od dvanácti do dvaceti. A až ti za odměnu něco podá, pěkně poděkuj a zeptej se, kolik to stálo.",
+        "setupCs": "Večer u Josefiny v kuchyni. Na stole stojí sklenice od okurek s nápisem „Hauskasse“: sousedé do ní házejí mince na společnou snídani. Josefina ji vysypala a počítá eura, jenže u dvanáctého jí doprostřed stolu skočil {mem:kocour}.",
+        "openDe": "Hilfe! Zehn, elf, zwölf … und dann?",
+        "openCs": "Pomoc! Deset, jedenáct, dvanáct… a dál?",
+        "openPron": "hilfe cén elf cvölf unt dan",
+        "use": [
+          "k3d2s1",
+          "k3d2s2",
+          "k3d2s3",
+          "k3d2s4",
+          "k3d2s5"
+        ],
+        "winCs": "„Für dich? Null Euro!“ zasměje se Josefina a zašroubuje sklenici. Dvacet eur: to bohatě stačí na snídani pro celý dům. A kdo pro ni půjde do pekárny, to už nejspíš tušíš.",
+        "briefEn": "You are Josefina. It is evening in your kitchen. On the table stands a pickle jar labelled \"Hauskasse\": the neighbours drop coins into it for a breakfast for the whole house, which you are planning for the day after tomorrow. You have emptied the jar and are counting one-euro coins, but at twelve the ginger tomcat jumped onto the table and you lost count. Ask the learner to count on from twelve: she should say Dreizehn, vierzehn, fünfzehn., then Sechzehn, siebzehn, achtzehn. and Neunzehn, zwanzig. If she slips back to drei, vier, fünf, show her kindly that only zehn is missing at the end. Twenty euros: enough for the breakfast. As a thank-you give her the sweet pastry she pointed at yesterday in the bakery (you bought one for her), so that she says Danke schön! and, because she wants to pay you back, asks Was kostet das? Answer with a laugh: Für dich? Null Euro! This morning at Frau Vogel's she learnt that the bakery has no price tags and heard prices like ein Euro fünfzehn. She knows numbers only up to twenty: use no tens above twenty and no numbers like einundzwanzig. German sentences of at most eight words, Czech help whenever she needs it, praise first, correct at most one thing, finish within six short turns. Do not say who will fetch the rolls for the house breakfast.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Hilfe! Zehn, elf, zwölf … und dann?",
+            "cs": "Pomoc! Deset, jedenáct, dvanáct… a dál?",
+            "pron": "hilfe cén elf cvölf unt dan"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Dreizehn, vierzehn, fünfzehn.",
+                "cs": "Třináct, čtrnáct, patnáct.",
+                "pron": "drajcén fircén fünfcén",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Drei, vier, fünf.",
+                "cs": "Tři, čtyři, pět.",
+                "pron": "draj fír fünf",
+                "ok": false,
+                "whyCs": "Skoro! Chybí jen „zehn“ na konci: z „drei“ bude „dreizehn“, z „vier“ „vierzehn“ a z „fünf“ „fünfzehn“."
+              },
+              {
+                "de": "Sieben, acht, neun.",
+                "cs": "Sedm, osm, devět.",
+                "pron": "zíbn acht nojn",
+                "ok": false,
+                "whyCs": "Sedm, osm a devět má Josefina dávno spočítané. Po „zwölf“ přijde „dreizehn“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Genau! Und weiter? Noch fünf Münzen!",
+            "cs": "Přesně! A dál? Ještě pět mincí!",
+            "pron": "genau unt vajtr noch fünf müncn"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Sechzehn, siebzehn, achtzehn. Neunzehn, zwanzig.",
+                "cs": "Šestnáct, sedmnáct, osmnáct. Devatenáct, dvacet.",
+                "pron": "zechcén zípcén achcén nojncén cvancich",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Sechs, sieben, acht. Neun, zehn.",
+                "cs": "Šest, sedm, osm. Devět, deset.",
+                "pron": "zeks zíbn acht nojn cén",
+                "ok": false,
+                "whyCs": "To je šest až deset. Na stole už ale leží patnáct mincí, takže pokračuj: „sechzehn, siebzehn, achtzehn, neunzehn, zwanzig“."
+              },
+              {
+                "de": "Sechzehn, siebzehn, achtzehn. Neunzehn, zwölf.",
+                "cs": "Šestnáct, sedmnáct, osmnáct. Devatenáct, dvanáct.",
+                "pron": "zechcén zípcén achcén nojncén cvölf",
+                "ok": false,
+                "whyCs": "Po devatenácti nemůže přijít dvanáct. Poslední mince je dvacátá: „zwanzig“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Zwanzig Euro! Danke! Hier: eine {mem:pecivo} für dich.",
+            "cs": "Dvacet eur! Díky! Tady máš: pro tebe {mem:pecivo}.",
+            "pron": "cvancich ojro danke hír ajne {mem:pecivo} für dich"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Danke schön! Was kostet das?",
+                "cs": "Děkuju pěkně! Kolik to stojí?",
+                "pron": "danke šön vas kostet das",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Danke, gut. Was kostet das?",
+                "cs": "Děkuju, dobře. Kolik to stojí?",
+                "pron": "danke gút vas kostet das",
+                "ok": false,
+                "whyCs": "„Danke, gut.“ odpovídáš, když se někdo ptá, jak se máš. Za dárek poděkuj pěkně: „Danke schön!“"
+              },
+              {
+                "de": "Danke schön! Was ist das?",
+                "cs": "Děkuju pěkně! Co je to?",
+                "pron": "danke šön vas ist das",
+                "ok": false,
+                "whyCs": "Co to je, víš od včerejška: tvoje „tamto“. Chceš ho Josefině zaplatit, tak se zeptej na cenu: „Was kostet das?“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš se zeptat na cenu: Was kostet das?",
+          "Umíš počítat od třinácti do dvaceti a rozumíš cenám jako „ein Euro fünfzehn“.",
+          "Umíš pěkně poděkovat: Danke schön!"
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_kosik",
+          "titleCs": "Košík na pečivo",
+          "de": "der Brotkorb",
+          "pron": "dér brótkorp",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Proutěný s bílým plátnem",
+              "artPrompt": "A small round woven wicker bread basket lined with a white linen cloth, three fresh bread rolls inside, on a wooden table in soft morning light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Drátěný s modrou utěrkou",
+              "artPrompt": "A small vintage wire bread basket lined with a blue-and-white checked tea towel, three fresh bread rolls inside, on a wooden table in soft morning light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra uslyšíš ceny, ve kterých není žádné „zehn“. A u pokladny bude stát někdo, kdo se učí stejně jako ty."
+      }
+    },
+    {
+      "id": "k3d3",
+      "n": 3,
+      "titleCs": "Dnes platím já",
+      "recapCs": "Včera jsi z ceny „zwei Euro dreißig“ rozuměla jen první půlce. Josefina slíbila, že dnes přijdou na řadu desítky. A taky že dnes platíš ty.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Dnes stojí u pokladny někdo nový: dívka v zástěře o číslo větší, která se soustředí tak, až jí kouká špička jazyka. Skládá na pult deseticenty, jeden vedle druhého. Paní Vogelová vytahuje z pece plech a volá přes rameno:"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Das ist Lena. Sie lernt bei mir.",
+            "cs": "To je Lena. Učí se u mě.",
+            "pron": "das ist léna zí lernt baj mír"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Lena se učí pekařkou a dnes je poprvé sama u pokladny. Ráno se nejdřív počítají drobné, po deseti centech. Desítky poznáš podle koncovky -zig: zwanzig, dreißig, vierzig… A sto je hundert. Počítej potichu s ní, za chvíli budeš platit."
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Zehn, zwanzig …",
+            "cs": "Deset, dvacet…",
+            "pron": "cén cvancich"
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s1",
+            "promptCs": "Lena přikládá další tři deseticenty. Počítej s ní: Dreißig, vierzig, fünfzig."
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s2",
+            "promptCs": "A ještě tři: Sechzig, siebzig, achtzig."
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Neunzig, hundert. Ein Euro! Guten Morgen!",
+            "cs": "Devadesát, sto. Jedno euro! Dobré ráno!",
+            "pron": "nojncich hundrt ajn ojro gútn morgn"
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s4",
+            "promptCs": "Teď jsi na řadě ty. Ve vitríně leží houska s čokoládou. Ukaž na ni a zeptej se Leny: Was kostet das?"
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Ein Euro fünfzehn … nein! Ein Euro fünfzig.",
+            "cs": "Euro patnáct… ne! Euro padesát.",
+            "pron": "ajn ojro fünfcén najn ajn ojro fünfcich"
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s4",
+            "promptCs": "Patnáct, nebo padesát? Na téhle dvojici se chytí každý, dokonce i Lena. Zopakuj cenu, ať máte obě jasno: Ein Euro fünfzig."
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s2",
+            "promptCs": "Lena vděčně přikývne a houska putuje do sáčku. Ještě chleba: Und ein Brot, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s5",
+            "promptCs": "To je pro dnešek všechno. Zeptej se, kolik to dělá dohromady: Was macht das?"
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Fünf Euro dreißig. Haben Sie es passend?",
+            "cs": "Pět eur třicet. Máte to přesně?",
+            "pron": "fünf ojro drajsich hábn zí es pasnt"
+          },
+          {
+            "t": "c",
+            "id": "k3d3c1",
+            "promptCs": "„Passend“ znamená přesně, bez vracení: drobných není v pekárně po ránu nikdy dost. V peněžence máš desetieurovou bankovku a taky hrst mincí. Jak zaplatíš?",
+            "options": [
+              {
+                "id": "a",
+                "de": "Ja. Hier, bitte.",
+                "cs": "Ano. Tady, prosím.",
+                "pron": "já hír bite",
+                "sets": "k3_presne",
+                "then": [
+                  {
+                    "t": "n",
+                    "cs": "Odpočítáš na pult pět eur a k nim tři deseticenty: zehn, zwanzig, dreißig. Přesně."
+                  },
+                  {
+                    "t": "l",
+                    "who": "frau_vogel",
+                    "de": "Passend? Sie sind ein Schatz!",
+                    "cs": "Přesně? Vy jste poklad!",
+                    "pron": "pasnt zí zint ajn šac"
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k3d2s5",
+                    "promptCs": "Lena ti podává sáček oběma rukama. Poděkuj jí: Danke schön!"
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "de": "Nein. Entschuldigung.",
+                "cs": "Ne. Promiňte.",
+                "pron": "najn entšuldigung",
+                "sets": null,
+                "then": [
+                  {
+                    "t": "l",
+                    "who": "lena",
+                    "de": "Kein Problem! Vier Euro siebzig zurück.",
+                    "cs": "Žádný problém! Čtyři eura sedmdesát zpátky.",
+                    "pron": "kajn problém fír ojro zípcich curük"
+                  },
+                  {
+                    "t": "n",
+                    "cs": "Odpočítá ti je do dlaně minci po minci a ani jednou se nesplete. Paní Vogelová na ni od pece hrdě mrkne."
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k3d2s5",
+                    "promptCs": "Lena ti podává sáček oběma rukama. Poděkuj jí: Danke schön!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "hookCs": "Poprvé jsi zaplatila německy a rozuměla jsi každé cifře. Ve dveřích za vámi paní Vogelová ještě zavolá: „Josefina! Morgen Hausfrühstück?“ Zítra domovní snídaně? Josefina přikývne a podívá se na tebe tak, že je hned jasné, kdo ponese nákup. Jen kolik housek sní celý dům?"
+      },
+      "sentences": [
+        {
+          "id": "k3d3s1",
+          "de": "Dreißig, vierzig, fünfzig.",
+          "cs": "Třicet, čtyřicet, padesát.",
+          "pron": "drajsich fircich fünfcich",
+          "cueCs": "Lena počítá do pokladny deseticenty a právě řekla „zwanzig“. Počítej s ní další tři mince.",
+          "chunks": [
+            "Dreißig,",
+            "vierzig,",
+            "fünfzig."
+          ],
+          "noteCs": "Desítky končí na -zig, čti „cich“. Jen třicítka má -ßig: dreißig, čti „drajsich“.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d3s2",
+          "de": "Sechzig, siebzig, achtzig.",
+          "cs": "Šedesát, sedmdesát, osmdesát.",
+          "pron": "zechcich zípcich achcich",
+          "cueCs": "Na pultě leží padesát centů v deseticentech. Přidej s Lenou další tři mince.",
+          "chunks": [
+            "Sechzig,",
+            "siebzig,",
+            "achtzig."
+          ],
+          "noteCs": "Poslouchej konec slova: „achtzehn“ je osmnáct, „achtzig“ osmdesát.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d3s3",
+          "de": "Neunzig, hundert.",
+          "cs": "Devadesát, sto.",
+          "pron": "nojncich hundrt",
+          "cueCs": "Do celého eura chybějí Leně poslední dva deseticenty. Dopočítej je.",
+          "chunks": [
+            "Neunzig,",
+            "hundert."
+          ],
+          "noteCs": "Sto centů je jedno euro. „Hundert“ už jsi jednou slyšela: kukačce pana Winklera je „hundert Jahre“.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d3s4",
+          "de": "Ein Euro fünfzig.",
+          "cs": "Euro padesát.",
+          "pron": "ajn ojro fünfcich",
+          "cueCs": "Josefina se ptá, kolik stála houska s čokoládou. Bylo to 1,50 €: řekni jí cenu.",
+          "chunks": [
+            "Ein",
+            "Euro",
+            "fünfzig."
+          ],
+          "noteCs": "Napřed eura, potom centy, a slovo „Cent“ se obvykle vynechá. „Euro“ se v cenách nemění: ein Euro, zwei Euro, zehn Euro.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d3s5",
+          "de": "Was macht das?",
+          "cs": "Kolik to dělá?",
+          "pron": "vas macht das",
+          "cueCs": "V sáčku máš chleba i housku a chceš platit. Zeptej se, kolik to dělá dohromady.",
+          "chunks": [
+            "Was",
+            "macht",
+            "das?"
+          ],
+          "noteCs": "„Was kostet das?“ se ptáš na jednu věc, „Was macht das?“ na celý nákup. Odpověď často začíná „Das macht …“.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d3s4",
+          "distractors": [
+            "Ein Euro fünfzehn.",
+            "Fünf Euro fünfzig."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d3s1",
+          "distractorsCs": [
+            "Třináct, čtrnáct, patnáct.",
+            "Tři, čtyři, pět."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d3s5",
+          "extra": [
+            "Wie",
+            "bitte?"
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Das macht drei Euro achtzig.",
+          "cs": "Dělá to tři eura osmdesát.",
+          "pron": "das macht draj ojro achcich",
+          "who": "lena",
+          "options": [
+            {
+              "de": "Hier, bitte: vier Euro.",
+              "cs": "Tady, prosím: čtyři eura.",
+              "pron": "hír bite fír ojro",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Hier, bitte: drei Euro.",
+              "cs": "Tady, prosím: tři eura.",
+              "pron": "hír bite draj ojro",
+              "ok": false,
+              "whyCs": "Tři eura nestačí: Lena chce ještě osmdesát centů. Podej jí čtyři eura a ona ti dvacet centů vrátí."
+            },
+            {
+              "de": "Hier, bitte: drei Euro achtzehn.",
+              "cs": "Tady, prosím: tři eura osmnáct.",
+              "pron": "hír bite draj ojro achcén",
+              "ok": false,
+              "whyCs": "Skoro! „achtzehn“ je osmnáct, jenže Lena řekla „achtzig“, osmdesát. Rozdíl je jen v koncovce."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d3s2",
+          "extra": [
+            "sechzehn,",
+            "achtzehn."
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d3s3"
+        }
+      ],
+      "talk": {
+        "goalCs": "Josefina nakoupila na zítřejší snídani a chce si peníze vzít z domovní kasy. Pomoz jí: přečti cenu z másla, zeptej se, kolik to dělá dohromady, a dopočítej deseticenty do celého eura.",
+        "setupCs": "Večer sedíte nad sklenicí „Hauskasse“. Josefina koupila máslo a marmeládu a účtenku nechala v obchodě. Na másle naštěstí zůstala cenovka: 1,50. A na dně sklenice se krčí hromádka deseticentů.",
+        "openDe": "Die Butter: ein Euro fünfzehn? Oder fünfzig?",
+        "openCs": "Máslo: euro patnáct? Nebo padesát?",
+        "openPron": "dí butr ajn ojro fünfcén ódr fünfcich",
+        "use": [
+          "k3d3s1",
+          "k3d3s2",
+          "k3d3s3",
+          "k3d3s4",
+          "k3d3s5"
+        ],
+        "winCs": "Hundert! První euro v deseticentech leží na stole a zbytek dopočítáte spolu. Josefina zapíše do sešitu „Butter, Marmelade: 3,50“ a přistrčí ti lísteček na zítřek. Stojí na něm jediné číslo: 25.",
+        "briefEn": "You are Josefina. It is evening; on your kitchen table stands the pickle jar labelled \"Hauskasse\", the kitty for tomorrow's breakfast for the whole house. You have bought butter and jam for it and want to take the money back out of the kitty, but you left the receipt in the shop. The butter still has its price sticker: 1,50. Pretend you cannot remember whether it was ein Euro fünfzehn or fünfzig, so that the learner reads the sticker to you: Ein Euro fünfzig. (the pair fünfzehn / fünfzig is today's trap; if she mixes them up, that is the one thing to correct, kindly). Say that the jam was zwei Euro and start adding up aloud, so that she asks for the total with Was macht das? (not Was kostet das?, which asks about one thing). The total is drei Euro fünfzig. At the bottom of the jar there are only ten-cent coins: start counting them out, zehn, zwanzig, and let her go on to one euro: Dreißig, vierzig, fünfzig. Sechzig, siebzig, achtzig. Neunzig, hundert. This morning she paid by herself for the first time, at the till of Lena, Frau Vogel's apprentice. She knows the numbers to twenty and the tens to a hundred, but not yet numbers like fünfundzwanzig: avoid them. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. At the end hand her a note for tomorrow's bakery order with a single number on it, 25, and do not say that number in German: it is tomorrow's lesson.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Die Butter: ein Euro fünfzehn? Oder fünfzig?",
+            "cs": "Máslo: euro patnáct? Nebo padesát?",
+            "pron": "dí butr ajn ojro fünfcén ódr fünfcich"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ein Euro fünfzig.",
+                "cs": "Euro padesát.",
+                "pron": "ajn ojro fünfcich",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ein Euro fünfzehn.",
+                "cs": "Euro patnáct.",
+                "pron": "ajn ojro fünfcén",
+                "ok": false,
+                "whyCs": "Na cenovce stojí 1,50. „fünfzehn“ je patnáct; padesát se řekne „fünfzig“."
+              },
+              {
+                "de": "Fünfzig Euro.",
+                "cs": "Padesát eur.",
+                "pron": "fünfcich ojro",
+                "ok": false,
+                "whyCs": "Padesát eur za máslo? To snad ne! Napřed euro, potom centy: „ein Euro fünfzig“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Danke! Und die Marmelade: zwei Euro. Hm, zusammen …",
+            "cs": "Díky! A marmeláda: dvě eura. Hm, dohromady…",
+            "pron": "danke unt dí marmeláde cvaj ojro hm cuzamn"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Was macht das?",
+                "cs": "Kolik to dělá?",
+                "pron": "vas macht das",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Was kostet das?",
+                "cs": "Kolik to stojí?",
+                "pron": "vas kostet das",
+                "ok": false,
+                "whyCs": "Tak se ptáš na cenu jedné věci. Teď chceš součet za máslo i marmeládu: „Was macht das?“"
+              },
+              {
+                "de": "Was ist das?",
+                "cs": "Co je to?",
+                "pron": "vas ist das",
+                "ok": false,
+                "whyCs": "Co to je, víš: máslo a marmeláda. Zajímá tě, kolik to dělá dohromady."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Drei Euro fünfzig. Hier sind nur Zehner! Zehn, zwanzig …",
+            "cs": "Tři eura padesát. Tady jsou jen deseticenty! Deset, dvacet…",
+            "pron": "draj ojro fünfcich hír zint núr cénr cén cvancich"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Dreißig, vierzig, fünfzig. Sechzig, siebzig, achtzig. Neunzig, hundert.",
+                "cs": "Třicet, čtyřicet, padesát. Šedesát, sedmdesát, osmdesát. Devadesát, sto.",
+                "pron": "drajsich fircich fünfcich zechcich zípcich achcich nojncich hundrt",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Dreizehn, vierzehn, fünfzehn. Sechzehn, siebzehn, achtzehn. Neunzehn, zwanzig.",
+                "cs": "Třináct, čtrnáct, patnáct. Šestnáct, sedmnáct, osmnáct. Devatenáct, dvacet.",
+                "pron": "drajcén fircén fünfcén zechcén zípcén achcén nojncén cvancich",
+                "ok": false,
+                "whyCs": "To jsou čísla od třinácti do dvaceti, s koncovkou -zehn. Deseticenty se počítají po desítkách, s koncovkou -zig: dreißig, vierzig, fünfzig…"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš počítat po desítkách do sta: dreißig, vierzig, fünfzig …",
+          "Rozumíš cenám v eurech a umíš je zopakovat: Ein Euro fünfzig.",
+          "Umíš se zeptat, kolik to dělá dohromady: Was macht das?"
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_pokladnicka",
+          "titleCs": "Pokladnička",
+          "de": "die Spardose",
+          "pron": "dí špárdóze",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Keramické prasátko s puntíky",
+              "artPrompt": "A small glazed ceramic piggy bank in cream white with tiny blue dots, standing on a wooden shelf in an attic room, a few coins beside it, warm light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Plechová s malovanou lípou",
+              "artPrompt": "A small round vintage tin money box with a coin slot in the lid, dark green with a hand-painted golden linden tree, standing on a wooden shelf in an attic room, a few coins beside it, warm light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra poneseš z pekárny největší nákup, jaký jsi kdy objednala. A zjistíš, že německá čísla nad dvacet znáš z češtiny: stačí si vzpomenout na „pětadvacet“."
+      }
+    },
+    {
+      "id": "k3d4",
+      "n": 4,
+      "titleCs": "Pětadvacet housek",
+      "recapCs": "Včera jsi poprvé sama zaplatila a Lena se u pokladny ani jednou nespletla. A paní Vogelová se ptala na dnešní „Hausfrühstück“, snídani pro celý dům.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Dnes snídá na dvorku celý dům a kdo půjde kolem, je zván. Josefina nese v náručí sklenici „Hauskasse“ a tobě dala lísteček: „25 Brötchen“. U dveří pekárny se zastaví. Dovnitř jdeš první ty."
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Pětadvacet umíš, ani o tom nevíš: němčina to říká stejně jako čeština. Pět-a-dvacet, fünf-und-zwanzig. Jednotky napřed, pak „und“ a nakonec desítka. Jednadvacet je einundzwanzig, dvaadvacet zweiundzwanzig. A píše se to celé dohromady."
+          },
+          {
+            "t": "say",
+            "sid": "k3d4s2",
+            "promptCs": "Lena už na tebe kývá: „Was darf es sein?“ Nadechni se a řekni to číslo vcelku: Fünfundzwanzig Brötchen, bitte."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Fünfundzwanzig?! Haben Sie ein Hotel?",
+            "cs": "Pětadvacet?! Vy máte hotel?",
+            "pron": "fünf-unt-cvancich hábn zí ajn hotel"
+          },
+          {
+            "t": "n",
+            "cs": "Josefina ode dveří zavolá jediné slovo: „Hausfrühstück!“ Paní Vogelová se rozesměje a Lena začne házet housky do největšího pytle, jaký tu mají. „…neunzehn, zwanzig…“ U dvacáté znejistí a podívá se na tebe."
+          },
+          {
+            "t": "say",
+            "sid": "k3d4s1",
+            "promptCs": "Pomoz jí přes dvacítku. Jednotky napřed: Einundzwanzig, zweiundzwanzig, dreiundzwanzig."
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Vierundzwanzig, fünfundzwanzig. Fertig! Danke schön!",
+            "cs": "Čtyřiadvacet, pětadvacet. Hotovo! Děkuju pěkně!",
+            "pron": "fír-unt-cvancich fünf-unt-cvancich fertich danke šön"
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s5",
+            "promptCs": "Pytel je plný až po okraj. Zeptej se, kolik to dělá: Was macht das?"
+          },
+          {
+            "t": "l",
+            "who": "lena",
+            "de": "Elf Euro fünfundzwanzig.",
+            "cs": "Jedenáct eur dvacet pět.",
+            "pron": "elf ojro fünf-unt-cvancich"
+          },
+          {
+            "t": "say",
+            "sid": "k3d4s4",
+            "promptCs": "Jedenáct eur dvacet pět: rozuměla jsi napoprvé! Jenže odpočítávat tolik mincí ze sklenice… Zkus to jinak: Kann ich mit Karte zahlen?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Mit Karte? Leider nein. Nur bar!",
+            "cs": "Kartou? Bohužel ne. Jen hotově!",
+            "pron": "mit karte lajdr najn núr bár"
+          },
+          {
+            "t": "say",
+            "sid": "k3d4s5",
+            "promptCs": "V malých německých obchodech to tak bývá: platí se jen hotově. Takže přece jen sklenice. Řekni: Ich zahle bar."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Und wieder passend? Sie sind ein Schatz!",
+            "cs": "A zase přesně? Vy jste poklad!",
+            "pron": "unt vídr pasnt zí zint ajn šac",
+            "if": "k3_presne"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Kleingeld! Wunderbar. Das brauche ich immer.",
+            "cs": "Drobné! Báječné. Ty potřebuju pořád.",
+            "pron": "klajngelt vundrbár das brauche ich imr",
+            "ifNot": "k3_presne"
+          }
+        ],
+        "hookCs": "Na pult vysypeš jedenáct eurových mincí a pětadvacet centů a Lena je přepočítá bez jediné chyby. S pytlem větším než {mem:kocour} vyjdete na náměstí. Z dvorku už je slyšet cinkání hrnků: Josefina od rána prostírá, vaří kávu a všechny zve. A tebe cestou napadne: kdy naposledy někdo pozval ji?"
+      },
+      "sentences": [
+        {
+          "id": "k3d4s1",
+          "de": "Einundzwanzig, zweiundzwanzig, dreiundzwanzig.",
+          "cs": "Jednadvacet, dvaadvacet, třiadvacet.",
+          "pron": "ajn-unt-cvancich cvaj-unt-cvancich draj-unt-cvancich",
+          "cueCs": "Lena počítá housky do pytle a u dvacáté znejistěla. Pomoz jí s dalšími třemi.",
+          "chunks": [
+            "Einundzwanzig,",
+            "zweiundzwanzig,",
+            "dreiundzwanzig."
+          ],
+          "noteCs": "Doslova jedna-a-dvacet, píše se dohromady. Z „eins“ tu zbude jen „ein“: einundzwanzig.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k3d4s2",
+          "de": "Fünfundzwanzig Brötchen, bitte.",
+          "cs": "Pětadvacet housek, prosím.",
+          "pron": "fünf-unt-cvancich brötchen bite",
+          "cueCs": "Chystáš snídani pro celý dům a na lístečku máš napsáno „25 Brötchen“. Objednej je.",
+          "chunks": [
+            "Fünfundzwanzig",
+            "Brötchen,",
+            "bitte."
+          ],
+          "noteCs": "„Brötchen“ se v množném čísle nemění: ein Brötchen, zwei Brötchen, fünfundzwanzig Brötchen.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d4s3",
+          "de": "Elf Euro fünfundzwanzig.",
+          "cs": "Jedenáct eur dvacet pět.",
+          "pron": "elf ojro fünf-unt-cvancich",
+          "cueCs": "Josefina zapisuje do sešitu, kolik stálo pětadvacet housek. Bylo to 11,25 €: řekni jí cenu.",
+          "chunks": [
+            "Elf",
+            "Euro",
+            "fünfundzwanzig."
+          ],
+          "noteCs": "U ceny poslouchej až do konce: nejdřív eura, a centy mají jednotky zase napřed. 11,25 je „elf Euro fünf-und-zwanzig“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d4s4",
+          "de": "Kann ich mit Karte zahlen?",
+          "cs": "Můžu platit kartou?",
+          "pron": "kan ich mit karte cáln",
+          "cueCs": "V peněžence máš jen pár drobných a platební kartu. Zeptej se u pokladny, jestli můžeš platit kartou.",
+          "chunks": [
+            "Kann",
+            "ich",
+            "mit",
+            "Karte",
+            "zahlen?"
+          ],
+          "noteCs": "V malých německých obchodech se často platí jen hotově: „Nur bar.“ Proto se vyplatí zeptat předem.",
+          "reg": "n",
+          "from": "kavarna"
+        },
+        {
+          "id": "k3d4s5",
+          "de": "Ich zahle bar.",
+          "cs": "Zaplatím hotově.",
+          "pron": "ich cále bár",
+          "cueCs": "Pokladní se ptá, jestli platíš kartou, nebo hotově. Máš u sebe bankovky.",
+          "chunks": [
+            "Ich",
+            "zahle",
+            "bar."
+          ],
+          "noteCs": "„bar“ je hotově. Když se zeptají „Bar oder mit Karte?“, stačí i jediné slovo: „Bar.“",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d4s3",
+          "distractors": [
+            "Elf Euro zweiundfünfzig.",
+            "Zwölf Euro fünfundzwanzig."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d4s2",
+          "distractorsCs": [
+            "Dvaapadesát housek, prosím.",
+            "Patnáct housek, prosím."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d4s4",
+          "extra": [
+            "bar.",
+            "ohne"
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Sieben Euro, bitte. Bar oder mit Karte?",
+          "cs": "Sedm eur, prosím. Hotově, nebo kartou?",
+          "pron": "zíbn ojro bite bár ódr mit karte",
+          "who": "jonas",
+          "options": [
+            {
+              "de": "Ich zahle bar.",
+              "cs": "Zaplatím hotově.",
+              "pron": "ich cále bár",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Die Karte, bitte.",
+              "cs": "Jídelní lístek, prosím.",
+              "pron": "dí karte bite",
+              "ok": false,
+              "whyCs": "Tím bys Jonase poprosila o jídelní lístek, a ty už chceš platit. Vyber si: hotově je „bar“."
+            },
+            {
+              "de": "Getrennt, bitte.",
+              "cs": "Zvlášť, prosím.",
+              "pron": "getrent bite",
+              "ok": false,
+              "whyCs": "To je odpověď na otázku „Zusammen oder getrennt?“ Jonas se ptá, čím zaplatíš: hotově, nebo kartou."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d4s5",
+          "extra": [
+            "trinke",
+            "gern"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d4s1"
+        }
+      ],
+      "talk": {
+        "goalCs": "Hanna nevěří, že jsi pětadvacet housek objednala sama a německy. Předveď jí to: Josefina si zahraje Lenu, ty objednej, dopočítej housky a zaplať.",
+        "setupCs": "Na dvorku cinkají hrnky a pytel s houskami jde z ruky do ruky. Poslední přibíhá Hanna s helmou v ruce a nevěří vlastním očím: tohle že jsi objednala ty? Josefina si uváže utěrku místo zástěry a postaví se za stůl jako za pult.",
+        "openDe": "Zeig es Hanna! Ich bin Lena: Was darf es sein?",
+        "openCs": "Ukaž to Hanně! Já jsem Lena: Co to bude?",
+        "openPron": "cajk es hana ich bin léna vas darf es zajn",
+        "use": [
+          "k3d4s1",
+          "k3d4s2",
+          "k3d4s3",
+          "k3d4s4",
+          "k3d4s5"
+        ],
+        "winCs": "Hanna hvízdne a zatleská helmou o dlaň. Pan Winkler smekne klobouk a {mem:kocour}, dnes bílý od mouky až po uši, si pod stolem odnáší drobky. Pětadvacet housek zmizí rychleji, než je Lena stihla spočítat.",
+        "briefEn": "You are Josefina. This morning the learner ordered twenty-five rolls at Frau Vogel's bakery for the breakfast of the whole house, helped the apprentice Lena to count past twenty, understood the price (elf Euro fünfundzwanzig), learnt that the bakery takes cash only and paid with the coins from the house kitty. Now everybody is having breakfast in the courtyard. Your neighbour Hanna arrives last, helmet in hand, and cannot believe that the learner ordered all that by herself, in German. So you tie a tea towel round your waist, stand behind the table as if it were the counter and play Lena, so that she can show Hanna how it went. Ask Was darf es sein? and let her order (Fünfundzwanzig Brötchen, bitte.) and ask Kann ich mit Karte zahlen?; answer Nur bar! Count rolls into an imaginary bag, stop at zwanzig and let her continue: Einundzwanzig, zweiundzwanzig, dreiundzwanzig. Finish the count and name the price so that she repeats it and pays: Elf Euro fünfundzwanzig. Ich zahle bar. If she swaps units and tens (zweiundfünfzig), that is the one thing to correct, kindly: units first, just like Czech pětadvacet. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End with Hanna's applause and Herr Winkler raising his hat; the ginger tomcat, white with flour, collects the crumbs under the table.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Zeig es Hanna! Ich bin Lena: Was darf es sein?",
+            "cs": "Ukaž to Hanně! Já jsem Lena: Co to bude?",
+            "pron": "cajk es hana ich bin léna vas darf es zajn"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Fünfundzwanzig Brötchen, bitte. Kann ich mit Karte zahlen?",
+                "cs": "Pětadvacet housek, prosím. Můžu platit kartou?",
+                "pron": "fünf-unt-cvancich brötchen bite kan ich mit karte cáln",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Zweiundfünfzig Brötchen, bitte. Kann ich mit Karte zahlen?",
+                "cs": "Dvaapadesát housek, prosím. Můžu platit kartou?",
+                "pron": "cvaj-unt-fünfcich brötchen bite kan ich mit karte cáln",
+                "ok": false,
+                "whyCs": "Dvaapadesát housek by nesnědla ani Hanna. Jednotky napřed: pět-a-dvacet, „fünfundzwanzig“."
+              },
+              {
+                "de": "Fünfundzwanzig Brötchen, bitte. Die Karte, bitte.",
+                "cs": "Pětadvacet housek, prosím. Jídelní lístek, prosím.",
+                "pron": "fünf-unt-cvancich brötchen bite dí karte bite",
+                "ok": false,
+                "whyCs": "„Die Karte, bitte.“ říkáš v kavárně, když chceš jídelní lístek. Na placení kartou se ptáš: „Kann ich mit Karte zahlen?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Nur bar! Ich zähle: … neunzehn, zwanzig … und weiter?",
+            "cs": "Jen hotově! Počítám: …devatenáct, dvacet… a dál?",
+            "pron": "núr bár ich céle nojncén cvancich unt vajtr"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Einundzwanzig, zweiundzwanzig, dreiundzwanzig.",
+                "cs": "Jednadvacet, dvaadvacet, třiadvacet.",
+                "pron": "ajn-unt-cvancich cvaj-unt-cvancich draj-unt-cvancich",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Eins, zwei, drei.",
+                "cs": "Jedna, dva, tři.",
+                "pron": "ajns cvaj draj",
+                "ok": false,
+                "whyCs": "Skoro! Jednotky máš správně, jen za ně přidej „-undzwanzig“: einundzwanzig, zweiundzwanzig, dreiundzwanzig."
+              },
+              {
+                "de": "Elf, zwölf, dreizehn.",
+                "cs": "Jedenáct, dvanáct, třináct.",
+                "pron": "elf cvölf drajcén",
+                "ok": false,
+                "whyCs": "To je jedenáct až třináct. Josefina je ale už u dvaceti: po „zwanzig“ přijde „einundzwanzig“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Vierundzwanzig, fünfundzwanzig. Das macht elf Euro fünfundzwanzig.",
+            "cs": "Čtyřiadvacet, pětadvacet. Dělá to jedenáct eur dvacet pět.",
+            "pron": "fír-unt-cvancich fünf-unt-cvancich das macht elf ojro fünf-unt-cvancich"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Elf Euro fünfundzwanzig. Ich zahle bar.",
+                "cs": "Jedenáct eur dvacet pět. Zaplatím hotově.",
+                "pron": "elf ojro fünf-unt-cvancich ich cále bár",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Elf Euro zweiundfünfzig. Ich zahle bar.",
+                "cs": "Jedenáct eur padesát dva. Zaplatím hotově.",
+                "pron": "elf ojro cvaj-unt-fünfcich ich cále bár",
+                "ok": false,
+                "whyCs": "Pozor na pořadí! „zweiundfünfzig“ je dvaapadesát. Josefina řekla „fünfundzwanzig“: pět-a-dvacet."
+              },
+              {
+                "de": "Elf Euro fünfundzwanzig. Stimmt so.",
+                "cs": "Jedenáct eur dvacet pět. To je dobré.",
+                "pron": "elf ojro fünf-unt-cvancich štimt zó",
+                "ok": false,
+                "whyCs": "„Stimmt so.“ říkáš v kavárně, když necháváš spropitné. V pekárně se spropitné nedává: prostě zaplatíš. „Ich zahle bar.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš čísla od jednadvaceti výš: jednotky napřed, jako „pětadvacet“.",
+          "Umíš objednat velký nákup a rozumíš ceně: Elf Euro fünfundzwanzig.",
+          "Umíš se zeptat na platbu kartou a zaplatit hotově: Ich zahle bar."
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k3_2",
+          "titleCs": "Snídaně na dvorku",
+          "artPrompt": "Watercolour postcard of a small cobbled courtyard behind an old town house on a sunny morning: a long table of planks on trestles with a checked cloth, mismatched mugs, jam jars and a huge paper bag overflowing with bread rolls, a bicycle leaning against the wall, a linden branch overhead, and under the table a cat dusted white with flour. No people.",
+          "backDe": "Fünfundzwanzig Brötchen! Du bist die Beste. Nächste Woche wieder? Hanna",
+          "backCs": "Pětadvacet housek! Jsi nejlepší. Příští týden zase? Hanna",
+          "backPron": "fünf-unt-cvancich brötchen dú bist dí beste néchste voche vídr hana",
+          "fromWho": "hanna"
+        },
+        "teaserCs": "Zítra zveš ty: na kávu a na něco sladkého. A Josefina ti předvede, co všechno si o tobě pamatuje."
+      }
+    },
+    {
+      "id": "k3d5",
+      "n": 5,
+      "titleCs": "Káva a koláč pod lípou",
+      "recapCs": "Včera snídal na dvorku celý dům a pětadvacet housek zmizelo jako nic. Josefina všechny zvala a obsluhovala a tebe napadlo: kdy naposledy někdo pozval ji?",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Dnes zveš ty. Ráno jsi Josefině strčila pod dveře lísteček: „Kaffee und Kuchen?“ Teď stojíte spolu před vitrínou s koláči a Josefina už sahá do kapsy pro peněženku."
+          },
+          {
+            "t": "say",
+            "sid": "k2d6s4",
+            "promptCs": "Zastav ji včas, stejně jako tenkrát v kavárně: Ich lade dich ein."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Schon wieder du? Du bist ein Schatz!",
+            "cs": "Už zase ty? Jsi poklad!",
+            "pron": "šón vídr dú dú bist ajn šac",
+            "if": "k2_zvu"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Oh! Heute nicht getrennt? Danke schön!",
+            "cs": "Jé! Dneska ne zvlášť? Děkuju pěkně!",
+            "pron": "ó hojte nicht getrent danke šön",
+            "ifNot": "k2_zvu"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Apfelkuchen! Den esse ich so gern.",
+            "cs": "Jablečný koláč! Ten jím tak ráda.",
+            "pron": "apflkúchn dén ese ich zó gern"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "O koláč si řekneš po kouscích: „ein Stück“. Slovo za ním se nemění: ein Stück Apfelkuchen, ein Stück Käsekuchen."
+          },
+          {
+            "t": "say",
+            "sid": "k3d5s1",
+            "promptCs": "Objednej Josefině kousek toho jablečného: Ein Stück Apfelkuchen, bitte."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Und für sie: {mem:kolac}! Den isst sie so gern.",
+            "cs": "A pro ni {mem:kolac}! Ten jí hrozně ráda.",
+            "pron": "unt für zí {mem:kolac} dén ist zí zó gern"
+          },
+          {
+            "t": "say",
+            "sid": "k3d5s2",
+            "promptCs": "Pamatuje si to z kavárny! Malé „sie“ tu není vykání, ale „ona“: Josefina mluví o tobě. A ještě chleba na doma. Celý bochník sama nesníš, tak si řekni o půlku: Ein halbes Brot, bitte."
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Ein halbes Brot. Geschnitten oder am Stück?",
+            "cs": "Půlku chleba. Nakrájený, nebo vcelku?",
+            "pron": "ajn halbes brót gešnitn ódr am štük"
+          },
+          {
+            "t": "say",
+            "sid": "k3d5s3",
+            "promptCs": "Krájet se ti doma nechce. Odpověz: Geschnitten, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k3d5s4",
+            "promptCs": "Krabička s koláči, chleba… a to ještě nemáte kávu. Tohle v rukou neuneseš. Popros o tašku: Eine Tüte, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k3d5s5",
+            "promptCs": "Sednete si ven na lavičku pod lípou. Objednej Josefině kávu s sebou: Einen Kaffee zum Mitnehmen, bitte."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Und für sie: {mem:napoj} {mem:mleko}. Wie immer!",
+            "cs": "A pro ni {mem:napoj} {mem:mleko}. Jako vždycky!",
+            "pron": "unt für zí {mem:napoj} {mem:mleko} ví imr"
+          }
+        ],
+        "hookCs": "„Das ist alles, danke,“ uzavřeš nákup. „Zehn Euro neunzig,“ řekne paní Vogelová. Deset eur devadesát: rozumíš napoprvé. „Ich zahle bar,“ odpovíš, jak jinak. S taškou a dvěma kelímky se usadíte na lavičce pod lípou. „V neděli ti to oplatím pořádnou snídaní,“ slíbí Josefina. Pak se zarazí: „Jenže v neděli mají v Německu obchody zavřeno. Úplně všechny?“"
+      },
+      "sentences": [
+        {
+          "id": "k3d5s1",
+          "de": "Ein Stück Apfelkuchen, bitte.",
+          "cs": "Kousek jablečného koláče, prosím.",
+          "pron": "ajn štük apflkúchn bite",
+          "cueCs": "Ve vitríně voní jablečný koláč a Josefina z něj nespouští oči. Objednej jí jeden kousek.",
+          "chunks": [
+            "Ein",
+            "Stück",
+            "Apfelkuchen,",
+            "bitte."
+          ],
+          "noteCs": "„ein Stück“ je kousek. To, co následuje, se nemění: ein Stück Kuchen, ein Stück Käsekuchen.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d5s2",
+          "de": "Ein halbes Brot, bitte.",
+          "cs": "Půlku chleba, prosím.",
+          "pron": "ajn halbes brót bite",
+          "cueCs": "Celý bochník sama nesníš. Řekni si v pekárně jen o půlku.",
+          "chunks": [
+            "Ein",
+            "halbes",
+            "Brot,",
+            "bitte."
+          ],
+          "noteCs": "V německé pekárně ti bochník ochotně rozpůlí. „halb“ je půl: ein halbes Brot.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d5s3",
+          "de": "Geschnitten, bitte.",
+          "cs": "Nakrájený, prosím.",
+          "pron": "gešnitn bite",
+          "cueCs": "Prodavačka se ptá: „Geschnitten oder am Stück?“ Chceš chleba rovnou nakrájený.",
+          "chunks": [
+            "Geschnitten,",
+            "bitte."
+          ],
+          "noteCs": "Na tuhle otázku se připrav, u chleba ji uslyšíš skoro vždycky. „Am Stück“ znamená vcelku.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d5s4",
+          "de": "Eine Tüte, bitte.",
+          "cs": "Tašku, prosím.",
+          "pron": "ajne tüte bite",
+          "cueCs": "Máš plné ruce: chleba, koláče a ještě kávu. Popros prodavačku o tašku.",
+          "chunks": [
+            "Eine",
+            "Tüte,",
+            "bitte."
+          ],
+          "noteCs": "„Tüte“ je papírový sáček i igelitová taška. Hlásku ü znáš z „Tschüss“.",
+          "reg": "n",
+          "from": "nakupy"
+        },
+        {
+          "id": "k3d5s5",
+          "de": "Einen Kaffee zum Mitnehmen, bitte.",
+          "cs": "Jednu kávu s sebou, prosím.",
+          "pron": "ajnen kafe cum mitnémen bite",
+          "cueCs": "Na kávu si nechceš sedat, vypiješ si ji na lavičce pod lípou. Objednej si jednu s sebou.",
+          "chunks": [
+            "Einen",
+            "Kaffee",
+            "zum",
+            "Mitnehmen,",
+            "bitte."
+          ],
+          "noteCs": "„zum Mitnehmen“ je doslova „k vzetí s sebou“. Funguje se vším: ein Stück Kuchen zum Mitnehmen.",
+          "reg": "n",
+          "from": "kavarna"
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d5s3",
+          "distractors": [
+            "Getrennt, bitte.",
+            "Zusammen, bitte."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d5s5",
+          "extra": [
+            "Tee",
+            "mit"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d5s2",
+          "distractorsCs": [
+            "Jeden chleba, prosím.",
+            "Půlku koláče, prosím."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Ein halbes Brot. Geschnitten oder am Stück?",
+          "cs": "Půlku chleba. Nakrájený, nebo vcelku?",
+          "pron": "ajn halbes brót gešnitn ódr am štük",
+          "who": "frau_vogel",
+          "options": [
+            {
+              "de": "Geschnitten, bitte.",
+              "cs": "Nakrájený, prosím.",
+              "pron": "gešnitn bite",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Getrennt, bitte.",
+              "cs": "Zvlášť, prosím.",
+              "pron": "getrent bite",
+              "ok": false,
+              "whyCs": "Zní to podobně, ale „getrennt“ je zvlášť: tak se platí v kavárně. Chleba chceš nakrájený: „geschnitten“."
+            },
+            {
+              "de": "Ja, gern.",
+              "cs": "Ano, ráda.",
+              "pron": "já gern",
+              "ok": false,
+              "whyCs": "Na otázku s „oder“ se nedá odpovědět „ano“. Paní Vogelová potřebuje vědět, kterou možnost chceš: „Geschnitten, bitte.“"
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d5s1",
+          "extra": [
+            "halbes",
+            "Brötchen,"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d5s4"
+        }
+      ],
+      "talk": {
+        "goalCs": "Taška se protrhla a o chleba se postarali holubi. Josefina jde do pekárny znovu: nadiktuj jí, co má přinést a jak to má chtít.",
+        "setupCs": "Sedíte na lavičce pod lípou. Než dopijete, papírová taška se protrhne a nakrájený chleba se rozsype po dlažbě. Holubi jsou rychlejší než vy a poslední krajíc si odnáší {mem:kocour}. Josefina se směje a zvedá se.",
+        "openDe": "Ich gehe noch einmal! Was möchtest du?",
+        "openCs": "Jdu tam ještě jednou! Co chceš?",
+        "openPron": "ich gé-e noch ajnmál vas möchtest dú",
+        "use": [
+          "k3d5s1",
+          "k3d5s2",
+          "k3d5s3",
+          "k3d5s4",
+          "k3d5s5"
+        ],
+        "winCs": "Josefina se vrátí s novou taškou, tentokrát pořádnou, a hlásí: „Geschnitten, zum Mitnehmen und in der Tüte!“ Holubi mají smůlu. A ty jsi právě německy nadiktovala celý nákup.",
+        "briefEn": "You are Josefina. Today the learner invited YOU: she bought apple cake, half a sliced loaf and coffee to go at Frau Vogel's bakery, and you are sitting together on the bench under the linden tree on the square. Then the paper bag tore, the sliced bread fell on the cobbles, the pigeons took most of it and the ginger tomcat carried off the last slice. You laugh and get up: you will go back into the bakery, and she shall tell you what to bring and how to ask for it. Ask Was möchtest du? and draw out Ein halbes Brot, bitte. and, when you ask Geschnitten oder am Stück?, Geschnitten, bitte. (if she says Getrennt, explain kindly that this is the word for paying separately). Offer something sweet and coffee, so that she says Ein Stück Apfelkuchen, bitte. and Einen Kaffee zum Mitnehmen, bitte. Then complain that this is too much for two hands, so that she tells you what to ask for: Eine Tüte, bitte. Prices only if she asks, and only with numbers she knows (for example ein Euro neunzig, zwei Euro fünfzig). German sentences of at most eight words, Czech help whenever she needs it, praise first, correct at most one thing, finish within six short turns. End by coming back with a sturdy new bag. Do not answer the open question whether the bakery is open on Sunday: you two will find out tomorrow.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Ich gehe noch einmal! Was möchtest du?",
+            "cs": "Jdu tam ještě jednou! Co chceš?",
+            "pron": "ich gé-e noch ajnmál vas möchtest dú"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ein halbes Brot, bitte. Geschnitten, bitte.",
+                "cs": "Půlku chleba, prosím. Nakrájený, prosím.",
+                "pron": "ajn halbes brót bite gešnitn bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ein halbes Brot, bitte. Getrennt, bitte.",
+                "cs": "Půlku chleba, prosím. Zvlášť, prosím.",
+                "pron": "ajn halbes brót bite getrent bite",
+                "ok": false,
+                "whyCs": "„Getrennt“ znamená zvlášť: tak se platí v kavárně. Nakrájený chleba je „geschnitten“."
+              },
+              {
+                "de": "Ein Brot, bitte. Geschnitten, bitte.",
+                "cs": "Jeden chleba, prosím. Nakrájený, prosím.",
+                "pron": "ajn brót bite gešnitn bite",
+                "ok": false,
+                "whyCs": "Celý bochník by zase skončil u holubů. Chtěla jsi jen půlku: „ein halbes Brot“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Okay! Und noch etwas Süßes? Und Kaffee?",
+            "cs": "Dobře! A ještě něco sladkého? A kávu?",
+            "pron": "oké unt noch etvas züses unt kafe"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ein Stück Apfelkuchen, bitte. Einen Kaffee zum Mitnehmen, bitte.",
+                "cs": "Kousek jablečného koláče, prosím. Jednu kávu s sebou, prosím.",
+                "pron": "ajn štük apflkúchn bite ajnen kafe cum mitnémen bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich esse gern Kuchen. Einen Kaffee zum Mitnehmen, bitte.",
+                "cs": "Ráda jím koláče. Jednu kávu s sebou, prosím.",
+                "pron": "ich ese gern kúchn ajnen kafe cum mitnémen bite",
+                "ok": false,
+                "whyCs": "To je pravda, jenže Josefina potřebuje vědět, co přesně ti má přinést: „Ein Stück Apfelkuchen, bitte.“"
+              },
+              {
+                "de": "Ein Stück Apfelkuchen, bitte. Die Rechnung, bitte.",
+                "cs": "Kousek jablečného koláče, prosím. Účet, prosím.",
+                "pron": "ajn štük apflkúchn bite dí rechnung bite",
+                "ok": false,
+                "whyCs": "O účet si říkáš v kavárně u stolu. Teď si přeješ ještě kávu, a to s sebou: „Einen Kaffee zum Mitnehmen, bitte.“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Brot, Kuchen, Kaffee … Das ist viel für zwei Hände!",
+            "cs": "Chleba, koláč, káva… To je moc na dvě ruce!",
+            "pron": "brót kúchn kafe das ist fíl für cvaj hende"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Eine Tüte, bitte.",
+                "cs": "Tašku, prosím.",
+                "pron": "ajne tüte bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Eine Tasse, bitte.",
+                "cs": "Hrnek, prosím.",
+                "pron": "ajne tase bite",
+                "ok": false,
+                "whyCs": "Skoro! „Tasse“ je hrnek a do toho se chleba nevejde. Taška je „Tüte“."
+              },
+              {
+                "de": "Das ist alles, danke.",
+                "cs": "To je všechno, děkuju.",
+                "pron": "das ist ales danke",
+                "ok": false,
+                "whyCs": "Ještě ne! Tohle všechno Josefina v rukou neunese. Poraď jí, ať si řekne o tašku."
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš si říct o kousek koláče a o půlku chleba: Ein Stück Apfelkuchen, bitte. Ein halbes Brot, bitte.",
+          "Umíš si nechat chleba nakrájet a poprosit o tašku: Geschnitten, bitte. Eine Tüte, bitte.",
+          "Umíš objednat kávu s sebou: Einen Kaffee zum Mitnehmen, bitte."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_stul",
+          "titleCs": "Stůl",
+          "de": "der Tisch",
+          "pron": "dér tiš",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Kulatý s mramorovou deskou",
+              "artPrompt": "A small round café table with a white marble top and a dark cast-iron base, standing by an attic window, a paper bakery bag and a coffee cup on it, warm afternoon light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Dřevěný selský se šuplíkem",
+              "artPrompt": "A small sturdy farmhouse table of pale scrubbed wood with one drawer, standing by an attic window, a paper bakery bag and a coffee cup on it, warm afternoon light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra zjistíš, jak je to v Německu s nedělí. A přečteš celý týden z jedné cedulky na dveřích."
+      }
+    },
+    {
+      "id": "k3d6",
+      "n": 6,
+      "titleCs": "Od pondělí do neděle",
+      "recapCs": "Včera jsi pozvala Josefinu na kávu a koláč a ona ti za to slíbila nedělní snídani. Jenže v neděli mají v Německu obchody zavřeno. Platí to i pro pekárnu?",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Je pátek odpoledne a jdete to s Josefinou zjistit. Na dveřích pekárny visí ručně malovaná cedulka s otevírací dobou. Samé zkratky: Mo, Di, Mi, Do, Fr, Sa, So."
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "To jsou dny v týdnu: Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag. Skoro všechny končí na „Tag“, den. Jen středa je Mittwoch, střed týdne: úplně jako česky."
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s1",
+            "promptCs": "Přečti první tři zkratky celými slovy: Montag, Dienstag, Mittwoch."
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s2",
+            "promptCs": "A zbytek týdne: Donnerstag, Freitag, Samstag, Sonntag."
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s3",
+            "promptCs": "Uvnitř paní Vogelová zametá mouku. Oslov ji svým „Entschuldigung“ a zeptej se na neděli: Haben Sie am Sonntag geöffnet?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Am Sonntag? Ja! Von acht bis elf Uhr.",
+            "cs": "V neděli? Ano! Od osmi do jedenácti hodin.",
+            "pron": "am zonták já fon acht bis elf úr"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "„Von … bis …“ znamená „od … do …“. A časy na cedulkách se říkají po čtyřiadvacítce: šest večer je „achtzehn Uhr“, osmnáct hodin."
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s4",
+            "promptCs": "Nedělní snídaně je zachráněná! A dnes? Chleba k večeři bys ráda koupila až cestou z procházky. Zeptej se: Bis wann haben Sie heute geöffnet?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Heute? Montag bis Freitag: von sieben bis achtzehn Uhr.",
+            "cs": "Dnes? Od pondělí do pátku: od sedmi do osmnácti hodin.",
+            "pron": "hojte mónták bis frajták fon zíbn bis achcén úr"
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s5",
+            "promptCs": "Od sedmi do osmnácti. Zopakuj si to po ní, ať si to zapamatuješ: Von sieben bis achtzehn Uhr."
+          },
+          {
+            "t": "say",
+            "sid": "k2d4s3",
+            "promptCs": "A kolik je vlastně teď? Zeptej se: Wie spät ist es?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Es ist siebzehn Uhr. Sie haben noch Zeit.",
+            "cs": "Je sedmnáct hodin. Máte ještě čas.",
+            "pron": "es ist zípcén úr zí hábn noch cajt"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Morgen ist Samstag: Markttag! Wann kommen Sie?",
+            "cs": "Zítra je sobota: den trhu! Kdy přijdete?",
+            "pron": "morgn ist zamsták markt-ták van komn zí"
+          },
+          {
+            "t": "c",
+            "id": "k3d6c1",
+            "promptCs": "V sobotu je na náměstí trh a v pekárně bývá plno od rána. Na cedulce stojí: Sa 7–13. Kdy si zítra přijdeš pro snídani?",
+            "options": [
+              {
+                "id": "a",
+                "de": "Um sieben Uhr.",
+                "cs": "V sedm hodin.",
+                "pron": "um zíbn úr",
+                "sets": "k3_v_sedm",
+                "then": [
+                  {
+                    "t": "l",
+                    "who": "frau_vogel",
+                    "de": "Um sieben? Dann sind Sie die Erste!",
+                    "cs": "V sedm? To budete první!",
+                    "pron": "um zíbn dan zint zí dí érste"
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k1d7s5",
+                    "promptCs": "Tak zítra v sedm. Rozluč se s ní: Bis morgen!"
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "de": "Um zehn Uhr.",
+                "cs": "V deset hodin.",
+                "pron": "um cén úr",
+                "sets": null,
+                "then": [
+                  {
+                    "t": "l",
+                    "who": "frau_vogel",
+                    "de": "Um zehn? Dann sehen Sie den Markt!",
+                    "cs": "V deset? To uvidíte trh!",
+                    "pron": "um cén dan zé-en zí dén markt"
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k1d7s5",
+                    "promptCs": "Tak zítra v deset. Rozluč se s ní: Bis morgen!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "hookCs": "Cestou domů se Josefina zastaví uprostřed náměstí a plácne se do čela. „Zítra ráno nemůžu! Slíbila jsem pomoct na trhu.“ Podívá se na tebe a oči jí zajiskří. „Půjdeš sama. Žádné šeptání za zády, žádná nápověda. A přines mi preclík, ano?“"
+      },
+      "sentences": [
+        {
+          "id": "k3d6s1",
+          "de": "Montag, Dienstag, Mittwoch.",
+          "cs": "Pondělí, úterý, středa.",
+          "pron": "mónták dínsták mitvoch",
+          "cueCs": "Na dveřích pekárny stojí zkratky Mo, Di, Mi. Přečti je celými slovy.",
+          "chunks": [
+            "Montag,",
+            "Dienstag,",
+            "Mittwoch."
+          ],
+          "noteCs": "„Tag“ je den, proto na něj dny končí. Jen středa je „Mittwoch“, střed týdne: stejně jako v češtině.",
+          "reg": "n",
+          "from": "cas"
+        },
+        {
+          "id": "k3d6s2",
+          "de": "Donnerstag, Freitag, Samstag, Sonntag.",
+          "cs": "Čtvrtek, pátek, sobota, neděle.",
+          "pron": "donrsták frajták zamsták zonták",
+          "cueCs": "Na cedulce pokračují zkratky Do, Fr, Sa, So. Přečti zbytek týdne.",
+          "chunks": [
+            "Donnerstag,",
+            "Freitag,",
+            "Samstag,",
+            "Sonntag."
+          ],
+          "noteCs": "„Sonntag“ je doslova den slunce. V neděli mají v Německu obchody zavřeno; otevírají jen pekárny, a to na pár hodin.",
+          "reg": "n",
+          "from": "cas"
+        },
+        {
+          "id": "k3d6s3",
+          "de": "Haben Sie am Sonntag geöffnet?",
+          "cs": "Máte v neděli otevřeno?",
+          "pron": "hábn zí am zonták ge-öfnet",
+          "cueCs": "Plánuješ nedělní snídani a nevíš, jestli pekárna otevře. Zeptej se prodavačky.",
+          "chunks": [
+            "Haben",
+            "Sie",
+            "am",
+            "Sonntag",
+            "geöffnet?"
+          ],
+          "noteCs": "Se dnem v týdnu se pojí „am“: am Sonntag, am Montag, am Freitag.",
+          "reg": "Sie",
+          "from": "cas"
+        },
+        {
+          "id": "k3d6s4",
+          "de": "Bis wann haben Sie heute geöffnet?",
+          "cs": "Do kolika máte dnes otevřeno?",
+          "pron": "bis van hábn zí hojte ge-öfnet",
+          "cueCs": "Je pozdě odpoledne a chleba chceš koupit až cestou domů. Zeptej se, do kolika mají dnes otevřeno.",
+          "chunks": [
+            "Bis",
+            "wann",
+            "haben",
+            "Sie",
+            "heute",
+            "geöffnet?"
+          ],
+          "noteCs": "„bis“ znáš z „Bis morgen!“ a znamená „do“. „Bis wann?“ je tedy „do kdy?“",
+          "reg": "Sie",
+          "from": "cas"
+        },
+        {
+          "id": "k3d6s5",
+          "de": "Von sieben bis achtzehn Uhr.",
+          "cs": "Od sedmi do osmnácti hodin.",
+          "pron": "fon zíbn bis achcén úr",
+          "cueCs": "Josefina se ptá, kdy má pekárna ve všední den otevřeno. Na cedulce stojí 7–18.",
+          "chunks": [
+            "Von",
+            "sieben",
+            "bis",
+            "achtzehn",
+            "Uhr."
+          ],
+          "noteCs": "„von … bis …“ je „od … do …“. Otevírací doba se říká po čtyřiadvacítce: 18 Uhr je šest večer.",
+          "reg": "n",
+          "from": "cas"
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d6s5",
+          "distractors": [
+            "Von sieben bis acht Uhr.",
+            "Von sechs bis achtzehn Uhr."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d6s3",
+          "distractorsCs": [
+            "Máte v sobotu otevřeno?",
+            "Do kolika máte dnes otevřeno?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d6s4",
+          "extra": [
+            "am",
+            "Sonntag"
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Am Sonntag: von acht bis elf Uhr. Wann kommen Sie?",
+          "cs": "V neděli: od osmi do jedenácti hodin. Kdy přijdete?",
+          "pron": "am zonták fon acht bis elf úr van komn zí",
+          "who": "frau_vogel",
+          "options": [
+            {
+              "de": "Um neun Uhr.",
+              "cs": "V devět hodin.",
+              "pron": "um nojn úr",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Um zwölf Uhr.",
+              "cs": "Ve dvanáct hodin.",
+              "pron": "um cvölf úr",
+              "ok": false,
+              "whyCs": "Ve dvanáct už bude zavřeno: v neděli má pekárna otevřeno jen do jedenácti."
+            },
+            {
+              "de": "Um sieben Uhr.",
+              "cs": "V sedm hodin.",
+              "pron": "um zíbn úr",
+              "ok": false,
+              "whyCs": "V sedm budou dveře ještě zamčené. V neděli otevírá paní Vogelová až v osm."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d6s1",
+          "extra": [
+            "Sonntag.",
+            "Freitag,"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d6s2"
+        }
+      ],
+      "talk": {
+        "goalCs": "Josefinino „Café Josefina“ dostává cedulku s otevírací dobou. Pomoz jí s dny v týdnu a s časy a pak se jako první host zeptej, kdy má otevřeno.",
+        "setupCs": "Večer klepeš u Josefiny, která zrovna maluje štětcem na kus kartonu. Její „Café Josefina“ prý potřebuje otevírací dobu jako každý pořádný podnik. U dnů v týdnu se jí štětec zastavil, ale koutky úst jí cukají: zkouší tě.",
+        "openDe": "Mein Schild! Montag … und dann? Hilf mir!",
+        "openCs": "Moje cedulka! Pondělí… a dál? Pomoz mi!",
+        "openPron": "majn šilt mónták unt dan hilf mír",
+        "use": [
+          "k3d6s1",
+          "k3d6s2",
+          "k3d6s3",
+          "k3d6s4",
+          "k3d6s5"
+        ],
+        "winCs": "Josefina pověsí cedulku na kliku: „Café Josefina. Montag bis Sonntag: von sieben bis achtzehn Uhr. Für Freunde immer.“ Pro přátele vždycky. A dolů připíše: „Sonntag: Frühstück!“ Housky zajistí paní Vogelová, v neděli má přece otevřeno od osmi do jedenácti.",
+        "briefEn": "You are Josefina. This afternoon the learner read the days of the week from the opening-hours sign on the bakery door and asked Frau Vogel about her hours: Sunday from eight to eleven, Monday to Friday from seven to eighteen o'clock. In the evening she finds you painting a cardboard sign for your kitchen café, the \"Café Josefina\" where she was your guest last week: every proper business needs opening hours. Pretend, with a twinkle, that you are stuck after Montag, so that she gives you the whole week: Montag, Dienstag, Mittwoch. Donnerstag, Freitag, Samstag, Sonntag. Then ask for the times, the same as Frau Vogel's on weekdays, so that she says Von sieben bis achtzehn Uhr. Then declare the sign finished and turn into the grand café owner who says Sie: she is your first guest and should ask about Sunday and about today, so that she says Haben Sie am Sonntag geöffnet? and Bis wann haben Sie heute geöffnet? (with Sie, not du; that is the one thing to correct, kindly). Answer in the role: for friends always, and today until the cake is gone. Times only as full hours. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. Tomorrow, Saturday, you cannot go to the bakery with her because you promised to help at the market: she will go alone. Do not reveal anything else about the market.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Mein Schild! Montag … und dann? Hilf mir!",
+            "cs": "Moje cedulka! Pondělí… a dál? Pomoz mi!",
+            "pron": "majn šilt mónták unt dan hilf mír"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Montag, Dienstag, Mittwoch. Donnerstag, Freitag, Samstag, Sonntag.",
+                "cs": "Pondělí, úterý, středa. Čtvrtek, pátek, sobota, neděle.",
+                "pron": "mónták dínsták mitvoch donrsták frajták zamsták zonták",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Montag, Mittwoch, Dienstag. Donnerstag, Freitag, Samstag, Sonntag.",
+                "cs": "Pondělí, středa, úterý. Čtvrtek, pátek, sobota, neděle.",
+                "pron": "mónták mitvoch dínsták donrsták frajták zamsták zonták",
+                "ok": false,
+                "whyCs": "Úterý a středa se ti prohodily. Po pondělí přijde „Dienstag“ a teprve potom „Mittwoch“, střed týdne."
+              },
+              {
+                "de": "Montag, Dienstag, Mittwoch. Donnerstag, Freitag, Sonntag, Samstag.",
+                "cs": "Pondělí, úterý, středa. Čtvrtek, pátek, neděle, sobota.",
+                "pron": "mónták dínsták mitvoch donrsták frajták zonták zamsták",
+                "ok": false,
+                "whyCs": "Na konci týdne je nejdřív sobota, „Samstag“, a až po ní neděle, „Sonntag“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Danke! Und die Zeiten? Wie bei Frau Vogel, bitte!",
+            "cs": "Díky! A časy? Jako u paní Vogelové, prosím!",
+            "pron": "danke unt dí cajtn ví baj frau fógl bite"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Von sieben bis achtzehn Uhr.",
+                "cs": "Od sedmi do osmnácti hodin.",
+                "pron": "fon zíbn bis achcén úr",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Von sieben bis acht Uhr.",
+                "cs": "Od sedmi do osmi hodin.",
+                "pron": "fon zíbn bis acht úr",
+                "ok": false,
+                "whyCs": "Jedna hodina denně? To by Josefina moc hostů nestihla. Osmnáct je „achtzehn“."
+              },
+              {
+                "de": "Um sieben Uhr.",
+                "cs": "V sedm hodin.",
+                "pron": "um zíbn úr",
+                "ok": false,
+                "whyCs": "To je jen začátek. Na cedulku patří od kdy do kdy: „von sieben bis achtzehn Uhr“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Fertig! Jetzt sind Sie mein Gast. Sonntag? Heute? Fragen Sie!",
+            "cs": "Hotovo! Teď jste můj host. Neděle? Dnešek? Ptejte se!",
+            "pron": "fertich ject zint zí majn gast zonták hojte frágn zí"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Haben Sie am Sonntag geöffnet? Bis wann haben Sie heute geöffnet?",
+                "cs": "Máte v neděli otevřeno? Do kolika máte dnes otevřeno?",
+                "pron": "hábn zí am zonták ge-öfnet bis van hábn zí hojte ge-öfnet",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Hast du am Sonntag geöffnet? Bis wann haben Sie heute geöffnet?",
+                "cs": "Máš v neděli otevřeno? Do kolika máte dnes otevřeno?",
+                "pron": "hast dú am zonták ge-öfnet bis van hábn zí hojte ge-öfnet",
+                "ok": false,
+                "whyCs": "„Hast du“ je tykání. Josefina teď hraje paní majitelku a té vykáš v obou otázkách: „Haben Sie …?“"
+              },
+              {
+                "de": "Haben Sie am Sonntag geöffnet? Wie spät ist es?",
+                "cs": "Máte v neděli otevřeno? Kolik je hodin?",
+                "pron": "hábn zí am zonták ge-öfnet ví špét ist es",
+                "ok": false,
+                "whyCs": "Kolik je hodin, vidíš na hodinách. Chceš vědět, do kolika má dnes kavárna otevřeno: „Bis wann haben Sie heute geöffnet?“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [
+        {
+          "key": "den",
+          "askDe": "Und dein Lieblingstag? Freitag, Samstag oder Sonntag?",
+          "askCs": "A tvůj nejmilejší den? Pátek, sobota, nebo neděle?",
+          "askPron": "unt dajn líplingsták frajták zamsták ódr zonták",
+          "options": [
+            {
+              "id": "freitag",
+              "de": "Freitag",
+              "cs": "pátek",
+              "pron": "frajták"
+            },
+            {
+              "id": "samstag",
+              "de": "Samstag",
+              "cs": "sobota",
+              "pron": "zamsták"
+            },
+            {
+              "id": "sonntag",
+              "de": "Sonntag",
+              "cs": "neděle",
+              "pron": "zonták"
+            }
+          ],
+          "default": "samstag",
+          "laterCs": "Josefina si to poznamená do kalendáře na lednici. Až bude plánovat něco hezkého, vybere na to právě tenhle den."
+        }
+      ],
+      "closing": {
+        "canSayCs": [
+          "Umíš vyjmenovat dny v týdnu, od „Montag“ po „Sonntag“.",
+          "Umíš se zeptat na otevírací dobu: Haben Sie am Sonntag geöffnet? Bis wann haben Sie heute geöffnet?",
+          "Rozumíš časům na cedulce: Von sieben bis achtzehn Uhr."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_kalendar",
+          "titleCs": "Kalendář",
+          "de": "der Kalender",
+          "pron": "dér kalendr",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Trhací s velkými čísly",
+              "artPrompt": "A small tear-off block calendar with one big bold number and the weekday printed above it, hanging on a pale attic wall next to a window, warm light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Nástěnný s akvarelem lípy",
+              "artPrompt": "A wall calendar with a watercolour of a linden tree above a neat grid of days, one day circled in red pencil, hanging on a pale attic wall next to a window, warm light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra je sobota a do pekárny půjdeš poprvé úplně sama, od pozdravu až po rozloučení. A něco, s čím počítáš, tam nebude."
+      }
+    },
+    {
+      "id": "k3d7",
+      "n": 7,
+      "titleCs": "Sama, od pozdravu po rozloučení",
+      "recapCs": "Včera jsi z cedulky na dveřích přečetla celý týden a zjistila, kdy má pekárna otevřeno. Josefina dnes ráno pomáhá na trhu, a tak jdeš nakoupit úplně sama. S jedinou prosbou: přinést jí preclík.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Je sobota ráno. Pod dveřmi jsi našla lísteček s nakresleným preclíkem: „Tvůj nejmilejší den je {mem:den}, to si pamatuju. Můj je ten, kdy je trh!“ Před pekárnou stojíš sama, bez nápovědy za zády. Zvonek cinkne a ty pozdravíš jako první: „Guten Morgen!“"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Guten Morgen! Sie sind heute die Erste!",
+            "cs": "Dobré ráno! Dnes jste první!",
+            "pron": "gútn morgn zí zint hojte dí érste",
+            "if": "k3_v_sedm"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Guten Morgen! Heute ist viel los: Markttag!",
+            "cs": "Dobré ráno! Dnes je tu rušno: je trh!",
+            "pron": "gútn morgn hojte ist fíl lós markt-ták",
+            "ifNot": "k3_v_sedm"
+          },
+          {
+            "t": "say",
+            "sid": "k3d1s3",
+            "promptCs": "Nejdřív to nejdůležitější, Josefinin preclík: Haben Sie Brezeln?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Brezeln? Leider aus! Der ganze Markt isst Brezeln.",
+            "cs": "Preclíky? Bohužel došly! Celý trh jí preclíky.",
+            "pron": "brécln lajdr aus dér gance markt ist brécln"
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s1",
+            "promptCs": "Trhovci je skoupili ještě za tmy. Tohle sis nenacvičila, ale jedno slovo na to máš: Schade!"
+          },
+          {
+            "t": "say",
+            "sid": "k2d5s3",
+            "promptCs": "Josefina preclík nedostane. Co místo něj? Nech si poradit jako v kavárně: Was empfehlen Sie?"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Die {mem:pecivo}! Die essen Sie doch gern.",
+            "cs": "Co třeba {mem:pecivo}? Ten přece máte ráda.",
+            "pron": "dí {mem:pecivo} dí esn zí doch gern"
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s2",
+            "promptCs": "Pamatuje si, na co máš chuť. A co chutná tobě, bude chutnat i Josefině. Rozhodni se: Das nehme ich."
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s3",
+            "promptCs": "Lena sahá po sáčku. Řekni jí, pro koho to je: Das ist für meine Freundin."
+          },
+          {
+            "t": "say",
+            "sid": "k3d3s5",
+            "promptCs": "„Für Josefina!“ usměje se paní Vogelová. Sobě přidáš ještě dvě housky a půlku chleba, nakrájenou: to už ti jde samo. A teď: Was macht das?"
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s4",
+            "promptCs": "„Drei Euro fünfundneunzig,“ řekne Lena. Tři eura devadesát pět: rozuměla jsi napoprvé a platíš hotově. Je sobota, tak se rozluč, jak se o víkendu patří: Schönes Wochenende!"
+          },
+          {
+            "t": "l",
+            "who": "frau_vogel",
+            "de": "Danke, gleichfalls! Bis bald!",
+            "cs": "Děkuju, nápodobně! Brzy na viděnou!",
+            "pron": "danke glajchfals bis balt"
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s5",
+            "promptCs": "Tohle není loučení nadlouho: do pekárny teď chodíš ty. Odpověz stejně: Bis bald!"
+          }
+        ],
+        "hookCs": "Dveře za tebou cinknou. Celý nákup, od „Guten Morgen“ po „Bis bald“, a nikdo ti nenapovídal. Rozhlédneš se a náměstí nepoznáváš: přes noc na něm vyrostly stánky s pruhovanými plachtami, bedny jablek, sýry, sklenice medu. A zpoza jednoho pultu na tebe někdo mává. Josefina, v zástěře o tři čísla větší. Co ta tam dělá?"
+      },
+      "sentences": [
+        {
+          "id": "k3d7s1",
+          "de": "Schade!",
+          "cs": "Škoda!",
+          "pron": "šáde",
+          "cueCs": "Těšila ses na preclík, ale prodavačka krčí rameny: právě došly. Zalituj jedním slovem.",
+          "chunks": [
+            "Schade!"
+          ],
+          "noteCs": "Krátké, zdvořilé a hodí se pokaždé, když něco nevyjde.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d7s2",
+          "de": "Das nehme ich.",
+          "cs": "To si vezmu.",
+          "pron": "das néme ich",
+          "cueCs": "Prodavačka ti doporučila makový koláč a ty souhlasíš. Řekni, že si ho vezmeš.",
+          "chunks": [
+            "Das",
+            "nehme",
+            "ich."
+          ],
+          "noteCs": "„Ich nehme“ znáš z kavárny. Když začneš slovem „das“, sloveso zůstane druhé a „ich“ se přestěhuje za něj.",
+          "reg": "n",
+          "from": "nakupy"
+        },
+        {
+          "id": "k3d7s3",
+          "de": "Das ist für meine Freundin.",
+          "cs": "To je pro moji kamarádku.",
+          "pron": "das ist für majne frojndin",
+          "cueCs": "Kupuješ něco, co nebudeš jíst sama: neseš to Josefině. Řekni prodavačce, pro koho to je.",
+          "chunks": [
+            "Das",
+            "ist",
+            "für",
+            "meine",
+            "Freundin."
+          ],
+          "noteCs": "„Freundin“ je kamarádka, „Freund“ kamarád. Koncovku -in znáš z „Tschechin“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k3d7s4",
+          "de": "Schönes Wochenende!",
+          "cs": "Hezký víkend!",
+          "pron": "šönes vochn-ende",
+          "cueCs": "Je sobota dopoledne a odcházíš z obchodu. Popřej prodavačce hezký víkend.",
+          "chunks": [
+            "Schönes",
+            "Wochenende!"
+          ],
+          "noteCs": "„Woche“ je týden a „Ende“ konec: konec týdne. Říká se v pátek a v sobotu a odpovídá se „Danke, gleichfalls!“",
+          "reg": "n",
+          "from": "cas"
+        },
+        {
+          "id": "k3d7s5",
+          "de": "Bis bald!",
+          "cs": "Brzy na viděnou!",
+          "pron": "bis balt",
+          "cueCs": "Loučíš se s někým, koho brzy zase uvidíš, jen ještě nevíš přesně kdy.",
+          "chunks": [
+            "Bis",
+            "bald!"
+          ],
+          "noteCs": "„bald“ znamená brzy. A zase to „bis“, které už znáš: Bis morgen, Bis Montag, Bis bald.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k3d7s4",
+          "distractors": [
+            "Schönen Tag noch!",
+            "Auf Wiedersehen!"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k3d7s3",
+          "extra": [
+            "mit",
+            "Wohnung."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d7s2",
+          "distractorsCs": [
+            "To je všechno.",
+            "To je pro mě."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Brezeln? Leider aus!",
+          "cs": "Preclíky? Bohužel došly!",
+          "pron": "brécln lajdr aus",
+          "who": "frau_vogel",
+          "options": [
+            {
+              "de": "Schade! Was empfehlen Sie?",
+              "cs": "Škoda! Co doporučujete?",
+              "pron": "šáde vas empféln zí",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Das ist sehr lecker!",
+              "cs": "To je moc dobré!",
+              "pron": "das ist zér lekr",
+              "ok": false,
+              "whyCs": "Chválit není co: preclíky právě došly. Zalituj a nech si poradit něco jiného."
+            },
+            {
+              "de": "Danke, gleichfalls!",
+              "cs": "Děkuju, nápodobně!",
+              "pron": "danke glajchfals",
+              "ok": false,
+              "whyCs": "Tak odpovídáš na přání, třeba hezkého dne. Paní Vogelová ti ale nic nepřeje: oznamuje, že preclíky nejsou."
+            }
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k3d7s1",
+          "distractorsCs": [
+            "Promiňte!",
+            "Skvělé!"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k3d7s5"
+        }
+      ],
+      "talk": {
+        "goalCs": "Josefina na chvíli hlídá stánek s medem a hraje trhovkyni, která tě vidí poprvé. Zvládni u ní celý malý nákup: zalituj, nech si poradit, rozhodni se, řekni, pro koho to je, a rozluč se.",
+        "setupCs": "Náměstí se přes noc proměnilo v trh. Za pultem stánku s medem stojí Josefina: hlídá ho kamarádce, která si odběhla pro kávu. Když tě uvidí, nasadí obchodní úsměv a dělá, že tě nikdy neviděla.",
+        "openDe": "Guten Morgen! Honig? Der Lindenhonig ist leider aus.",
+        "openCs": "Dobré ráno! Med? Lipový bohužel došel.",
+        "openPron": "gútn morgn hónich dér lindnhónich ist lajdr aus",
+        "use": [
+          "k3d7s1",
+          "k3d7s2",
+          "k3d7s3",
+          "k3d7s4",
+          "k3d7s5"
+        ],
+        "winCs": "„Pro kamarádku“ je samozřejmě pro ni. Josefina vyprskne smíchy, sundá cizí zástěru a obejme tě i se sklenicí medu. Na začátku jsi před domem pod lípou uměla říct jen „Hallo!“ Dnes jsi sama nakoupila v pekárně, od pozdravu po rozloučení, a ještě jsi zvládla trh. Majitelka stánku se vrací s kávou a Josefina bere do ruky veliký prázdný košík: „Heute kochen wir!“ Dnes se vaří. Co, to ti neprozradí.",
+        "briefEn": "You are Josefina. It is Saturday morning and the square has turned into a market. The learner has just done her first whole purchase alone at Frau Vogel's bakery, from Guten Morgen to Bis bald: the pretzels you wished for were sold out, so she let Frau Vogel recommend something and bought it for you. Now she finds you behind a honey stall in an apron three sizes too big: you are minding it for a few minutes for a friend who went to fetch a coffee. You play a market woman who has never seen her before, so in this game you and she say Sie. Tell her that the linden honey is unfortunately sold out, so that she says Schade! and asks Was empfehlen Sie? Recommend the forest honey (Waldhonig), so that she decides Das nehme ich. and adds, with a wink, Das ist für meine Freundin. (the friend is you). Be delighted in the role, say goodbye, and let her answer Schönes Wochenende! and Bis bald! If she slips into du, that is the one thing to correct, kindly. Then drop the role, hug her and tell her warmly, in Czech, how far she has come: at the beginning she could only say Hallo!, today she shops alone. No grades, no points. If a price is needed, use whole euros or tens only. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. When your friend comes back, pick up a big empty basket and announce Heute kochen wir!, but do NOT say what you will cook: that belongs to next week at the market. The ginger tomcat, white with flour, is already on his way to the cheese stall.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Guten Morgen! Honig? Der Lindenhonig ist leider aus.",
+            "cs": "Dobré ráno! Med? Lipový bohužel došel.",
+            "pron": "gútn morgn hónich dér lindnhónich ist lajdr aus"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Schade! Was empfehlen Sie?",
+                "cs": "Škoda! Co doporučujete?",
+                "pron": "šáde vas empféln zí",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Schade! Was möchtest du?",
+                "cs": "Škoda! Co si dáš?",
+                "pron": "šáde vas möchtest dú",
+                "ok": false,
+                "whyCs": "Josefina dnes hraje paní trhovkyni a těm se vyká. A radu chceš ty od ní: „Was empfehlen Sie?“"
+              },
+              {
+                "de": "Das ist sehr lecker! Was empfehlen Sie?",
+                "cs": "To je moc dobré! Co doporučujete?",
+                "pron": "das ist zér lekr vas empféln zí",
+                "ok": false,
+                "whyCs": "Zatím jsi nic neochutnala a lipový med došel. Na takovou zprávu se říká „Schade!“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Den Waldhonig! Dunkel und nicht so süß. Hier!",
+            "cs": "Lesní med! Tmavý a ne tak sladký. Tady!",
+            "pron": "dén valthónich dunkl unt nicht zó züs hír"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Das nehme ich. Das ist für meine Freundin.",
+                "cs": "To si vezmu. To je pro moji kamarádku.",
+                "pron": "das néme ich das ist für majne frojndin",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Das nehme ich. Das ist meine Wohnung.",
+                "cs": "To si vezmu. To je můj byt.",
+                "pron": "das néme ich das ist majne vónung",
+                "ok": false,
+                "whyCs": "Byt sem nepatří! Chceš říct, pro koho med kupuješ: „Das ist für meine Freundin.“"
+              },
+              {
+                "de": "Ich weiß nicht. Das ist für meine Freundin.",
+                "cs": "Nevím. To je pro moji kamarádku.",
+                "pron": "ich vajs nicht das ist für majne frojndin",
+                "ok": false,
+                "whyCs": "Ale víš! Lesní med voní krásně. Rozhodni se: „Das nehme ich.“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Für Ihre Freundin? Die hat aber Glück! Auf Wiedersehen!",
+            "cs": "Pro vaši kamarádku? Ta má ale štěstí! Na shledanou!",
+            "pron": "für íre frojndin dí hat ábr glük auf vídrzén"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Schönes Wochenende! Bis bald!",
+                "cs": "Hezký víkend! Brzy na viděnou!",
+                "pron": "šönes vochn-ende bis balt",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Gute Nacht! Bis bald!",
+                "cs": "Dobrou noc! Brzy na viděnou!",
+                "pron": "gúte nacht bis balt",
+                "ok": false,
+                "whyCs": "Je sobota ráno a spát se ještě dlouho nepůjde. Popřej hezký víkend: „Schönes Wochenende!“"
+              },
+              {
+                "de": "Schade! Bis bald!",
+                "cs": "Škoda! Brzy na viděnou!",
+                "pron": "šáde bis balt",
+                "ok": false,
+                "whyCs": "„Schade!“ říkáš, když něco nevyjde. Tady se všechno povedlo, tak popřej hezký víkend."
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš zalitovat, když něco dojde, a nechat si poradit: Schade! Was empfehlen Sie?",
+          "Umíš se rozhodnout a říct, pro koho to je: Das nehme ich. Das ist für meine Freundin.",
+          "Na začátku jsi uměla říct „Hallo!“. Dnes zvládneš celý nákup sama, od pozdravu po rozloučení: Schönes Wochenende! Bis bald!"
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k3_3",
+          "titleCs": "Sobotní ráno na náměstí",
+          "artPrompt": "Watercolour postcard of a cobbled small-town market square on a Saturday morning: market stalls with striped awnings, crates of apples, jars of honey and wheels of cheese, in the background the bakery with its wooden pretzel sign, a paper bakery bag on a bench under a linden tree, and a cat dusted white with flour trotting toward the cheese stall. No people.",
+          "backDe": "Am Anfang nur „Hallo!“. Heute kaufst du allein ein. Bravo! Josefina",
+          "backCs": "Na začátku jen „Hallo!“. Dnes nakupuješ sama. Bravo! Josefina",
+          "backPron": "am anfang núr halo hojte kaufst dú alajn ajn brávo jozefína",
+          "fromWho": "josefina"
+        },
+        "teaserCs": "Příště: sobotní trh. Josefina chce vařit a neprozradí co: prý to poznáš, až ochutnáš půlku trhu. A {mem:kocour}, bílý od mouky až po uši, už vyrazil napřed. Rovnou ke stánku se sýry."
+      }
+    }
+  ]
+}

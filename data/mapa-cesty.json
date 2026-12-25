@@ -1,0 +1,1577 @@
+{
+  "titleCs": "Rok v Lindenau",
+  "paceNoteCs": "Poctivě: celá cesta má 48 kapitol po sedmi dnech, tedy 336 chvilek. Při sedmi až deseti minutách denně je to dohromady zhruba 40 až 55 hodin. Jazykové školy počítají jen na úroveň A1 obvykle s 80 a více hodinami výuky a na A2 s dalšími zhruba sto hodinami, takže zkoušku ani certifikát tahle cesta neslibuje. Dává ale jistou, opravdu použitelnou každodenní A1 a základy A2 v situacích, které příběh pokrývá: pozdravit a představit se, nakoupit, objednat si, zeptat se na cestu, domluvit schůzku, zajít k lékaři, vyřídit věc na poště nebo na úřadě, vyprávět, co se stalo, říct proč a říct, co si myslíš. Za rok projde necelých 1 700 vět a díky opakování se vracejí, dokud nezůstanou. Slabší zůstane psaní, delší souvislý poslech a gramatika do hloubky; na ty by bylo potřeba víc času nebo kurz. Čím dál od začátku, tím víc záleží na rozhovorech s Josefinou, protože teprve v nich se naučené věty mění ve vlastní řeč. Tempo určuješ ty: kapitola nemusí trvat přesně týden a vynechaný den nic nekazí, cesta prostě počká.",
+  "places": [
+    {
+      "id": "byt",
+      "cs": "Můj byt",
+      "de": "meine Wohnung",
+      "pron": "majne vónung",
+      "unlockChapter": 1
+    },
+    {
+      "id": "kavarna",
+      "cs": "Kavárna",
+      "de": "das Café",
+      "pron": "das kafé",
+      "unlockChapter": 2
+    },
+    {
+      "id": "pekarna",
+      "cs": "Pekárna",
+      "de": "die Bäckerei",
+      "pron": "dí bekeraj",
+      "unlockChapter": 3
+    },
+    {
+      "id": "trh",
+      "cs": "Trh",
+      "de": "der Markt",
+      "pron": "dér markt",
+      "unlockChapter": 4
+    },
+    {
+      "id": "butik",
+      "cs": "Butik",
+      "de": "die Boutique",
+      "pron": "dí butík",
+      "unlockChapter": 5
+    },
+    {
+      "id": "nadrazi",
+      "cs": "Nádraží",
+      "de": "der Bahnhof",
+      "pron": "dér bánhóf",
+      "unlockChapter": 6
+    },
+    {
+      "id": "kvetinarstvi",
+      "cs": "Květinářství",
+      "de": "der Blumenladen",
+      "pron": "dér blúmenládn",
+      "unlockChapter": 7
+    },
+    {
+      "id": "lekar",
+      "cs": "Lékař",
+      "de": "die Arztpraxis",
+      "pron": "dí árctpraksis",
+      "unlockChapter": 8
+    },
+    {
+      "id": "park",
+      "cs": "Park",
+      "de": "der Park",
+      "pron": "dér park",
+      "unlockChapter": 10
+    },
+    {
+      "id": "namesti",
+      "cs": "Náměstí",
+      "de": "der Marktplatz",
+      "pron": "dér marktplac",
+      "unlockChapter": 12
+    },
+    {
+      "id": "obchod",
+      "cs": "Obchod na rohu",
+      "de": "der Laden",
+      "pron": "dér ládn",
+      "unlockChapter": 13
+    },
+    {
+      "id": "posta",
+      "cs": "Pošta",
+      "de": "die Post",
+      "pron": "dí post",
+      "unlockChapter": 15
+    },
+    {
+      "id": "hospoda",
+      "cs": "Hostinec",
+      "de": "das Gasthaus",
+      "pron": "das gasthaus",
+      "unlockChapter": 16
+    },
+    {
+      "id": "lekarna",
+      "cs": "Lékárna",
+      "de": "die Apotheke",
+      "pron": "dí apotéke",
+      "unlockChapter": 18
+    },
+    {
+      "id": "knihovna",
+      "cs": "Knihovna",
+      "de": "die Bibliothek",
+      "pron": "dí biblioték",
+      "unlockChapter": 20
+    },
+    {
+      "id": "kino",
+      "cs": "Kino",
+      "de": "das Kino",
+      "pron": "das kíno",
+      "unlockChapter": 24
+    },
+    {
+      "id": "jezero",
+      "cs": "Jezero",
+      "de": "der See",
+      "pron": "dér zé",
+      "unlockChapter": 26
+    },
+    {
+      "id": "radnice",
+      "cs": "Radnice",
+      "de": "das Rathaus",
+      "pron": "das ráthaus",
+      "unlockChapter": 28
+    },
+    {
+      "id": "zahradka",
+      "cs": "Zahrádka",
+      "de": "der Schrebergarten",
+      "pron": "dér šrébrgartn",
+      "unlockChapter": 38
+    }
+  ],
+  "seasons": [
+    {
+      "id": "s1",
+      "nameCs": "Příjezd",
+      "cefr": "A1.1",
+      "themeCs": "První týdny v Lindenau. Poznáváš osm míst městečka a v každém se naučíš to nejnutnější: pozdravit, říct si o něco, zeptat se, zaplatit a ozvat se, když nerozumíš.",
+      "chapters": [
+        {
+          "n": 1,
+          "placeId": "byt",
+          "newPlace": true,
+          "titleCs": "Můj byt",
+          "storyCs": "Přijíždíš do Lindenau a Josefina ti předá klíče od bytu. Během prvního týdne poznáš dům i sousedy a zjistíš, že s pár slovy se dá domluvit skoro na všem.",
+          "canDoCs": [
+            "Pozdravit podle denní doby a rozloučit se",
+            "Představit se a říct, odkud jsi",
+            "Rozlišit tykání a vykání",
+            "Říct, že nerozumíš, a poprosit o zopakování nebo pomalejší řeč",
+            "Zeptat se, co to je a jak se to řekne německy"
+          ],
+          "grammarCs": [
+            "„ich bin“ a „ich heiße“: první věty o sobě",
+            "tykání (du) a vykání (Sie)",
+            "otázky s Wie, Woher, Wo a Was",
+            "ženský tvar: Tschechin"
+          ],
+          "topics": [
+            "pozdravy",
+            "představení",
+            "země a původ",
+            "dorozumění",
+            "věci v bytě"
+          ],
+          "reuseLessons": [
+            "pozdravy",
+            "dorozumeni",
+            "rodina",
+            "cesta",
+            "cas"
+          ]
+        },
+        {
+          "n": 2,
+          "placeId": "kavarna",
+          "newPlace": true,
+          "titleCs": "Kavárna",
+          "storyCs": "Josefina tě vezme do své oblíbené kavárny, kde se schází půlka městečka. Než týden skončí, objednáš si sama, zaplatíš a obsluha už bude vědět, co si dáváš.",
+          "canDoCs": [
+            "Objednat si pití a něco sladkého",
+            "Říct, co ráda piješ a jíš",
+            "Počítat od nuly do dvanácti a říct celou hodinu",
+            "Zaplatit dohromady nebo zvlášť a nechat spropitné",
+            "Zdvořile si popovídat s obsluhou, které vykáš"
+          ],
+          "grammarCs": [
+            "„Ich möchte …“ jako zdvořilé přání",
+            "ein a einen při objednávání, zatím jen jako hotové fráze",
+            "„gern“: co dělám ráda",
+            "čísla 0 až 12 a celé hodiny",
+            "vykání v praxi: Sie a Ihnen"
+          ],
+          "topics": [
+            "nápoje a zákusky",
+            "čísla 0–12",
+            "celé hodiny",
+            "placení a spropitné",
+            "zdvořilá přání na rozloučenou"
+          ],
+          "reuseLessons": [
+            "kavarna",
+            "cisla",
+            "cas",
+            "pozdravy",
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 3,
+          "placeId": "pekarna",
+          "newPlace": true,
+          "titleCs": "Pekárna",
+          "storyCs": "Ráno v Lindenau začíná v pekárně. Učíš se říct si o housky a chleba, rozumět cenám a na konci týdne poprvé nakoupíš úplně sama.",
+          "canDoCs": [
+            "Zdvořile si říct o pečivo a ukázat na to, co neumíš pojmenovat",
+            "Zeptat se na cenu a rozumět cenám do sta",
+            "Říct si o kousek, půlku, nakrájení nebo o kávu s sebou",
+            "Zjistit otevírací dobu a vyjmenovat dny v týdnu",
+            "Zaplatit hotově a rozloučit se přáním hezkého víkendu"
+          ],
+          "grammarCs": [
+            "„Ich hätte gern …“ jako zdvořilá prosba u pultu",
+            "čísla do 100: jednotky napřed, jako české „pětadvacet“",
+            "ceny: zwei Euro fünfzig",
+            "dny v týdnu s „am“ a časy „von … bis …“",
+            "„Haben Sie …?“ jako otázka v obchodě"
+          ],
+          "topics": [
+            "pečivo",
+            "čísla 13–100",
+            "ceny a placení",
+            "množství a balení",
+            "dny v týdnu a otevírací doba"
+          ],
+          "reuseLessons": [
+            "cisla",
+            "nakupy",
+            "kavarna",
+            "cas",
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 4,
+          "placeId": "trh",
+          "newPlace": true,
+          "titleCs": "Trh",
+          "storyCs": "V sobotu je na náměstí trh a Josefina chce vařit. Ochutnáváš, vybíráš a s trhovci se naučíš říct, kolik čeho potřebuješ.",
+          "canDoCs": [
+            "Pojmenovat běžné ovoce a zeleninu",
+            "Říct si o kilo, půl kila nebo o pár kusů",
+            "Zeptat se, jestli něco mají, a co je čerstvé",
+            "Říct, co potřebuješ a co už nechceš",
+            "Přijmout ochutnávku a pochválit ji"
+          ],
+          "grammarCs": [
+            "der, die, das: slovo se učíme i se členem",
+            "množné číslo běžných potravin",
+            "„Ich brauche …“ a „Ich nehme …“",
+            "první zápor: kein a keine („Nein, keine Tomaten.“)"
+          ],
+          "topics": [
+            "ovoce a zelenina",
+            "váhy a míry",
+            "sýr, vejce, med",
+            "chutě",
+            "nákup na trhu"
+          ],
+          "reuseLessons": [
+            "nakupy",
+            "cisla"
+          ]
+        },
+        {
+          "n": 5,
+          "placeId": "butik",
+          "newPlace": true,
+          "titleCs": "Butik",
+          "storyCs": "Na večer v Lindenau potřebuješ něco na sebe a butik na rohu má krásnou výlohu. Zkoušíš, vybíráš a učíš se říct, co se ti líbí a co je moc velké nebo moc drahé.",
+          "canDoCs": [
+            "Říct, co hledáš, nebo že se jen díváš",
+            "Zeptat se na velikost a barvu a poprosit o zkoušení",
+            "Říct, že je něco moc malé, velké nebo drahé",
+            "Říct, co se ti líbí, a rozhodnout se",
+            "Najít pokladnu a zaplatit"
+          ],
+          "grammarCs": [
+            "„zu“ před přídavným jménem: zu groß, zu teuer",
+            "„Das gefällt mir.“ jako hotová fráze",
+            "přídavná jména po „ist“: Das ist schön.",
+            "„Ich suche einen / eine / ein …“: první setkání se 4. pádem"
+          ],
+          "topics": [
+            "oblečení",
+            "barvy",
+            "velikosti",
+            "líbí a nelíbí",
+            "zkoušení a placení"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 6,
+          "placeId": "nadrazi",
+          "newPlace": true,
+          "titleCs": "Nádraží",
+          "storyCs": "Josefina navrhne první výlet vlakem do sousedního města. Kupuješ jízdenku, hledáš nástupiště a zjišťuješ, že i v Německu mívá vlak zpoždění.",
+          "canDoCs": [
+            "Koupit jízdenku tam i zpět",
+            "Zeptat se, kdy a odkud jede vlak",
+            "Rozumět času s minutami a číslu nástupiště",
+            "Zeptat se na cestu a rozumět vlevo, vpravo, rovně",
+            "Najít toaletu a zeptat se, jestli je to daleko"
+          ],
+          "grammarCs": [
+            "otázky Wann a Wohin",
+            "„nach“ + město: nach Berlin",
+            "čas s minutami: um neun Uhr dreißig",
+            "sloveso fahren: ich fahre, du fährst, der Zug fährt"
+          ],
+          "topics": [
+            "vlak a jízdenky",
+            "nástupiště a zpoždění",
+            "časy odjezdů",
+            "směry",
+            "výlet"
+          ],
+          "reuseLessons": [
+            "cesta",
+            "cas"
+          ]
+        },
+        {
+          "n": 7,
+          "placeId": "kvetinarstvi",
+          "newPlace": true,
+          "titleCs": "Květinářství",
+          "storyCs": "Sousedka slaví a ty nechceš přijít s prázdnou. V květinářství vybíráš kytici, říkáš, pro koho je, a učíš se německy popřát.",
+          "canDoCs": [
+            "Říct, pro koho něco hledáš",
+            "Vybrat květiny podle barvy a ceny",
+            "Popřát k narozeninám a k svátku",
+            "Předat dárek a zdvořile přijmout pozvání",
+            "Říct, co je moje a co tvoje"
+          ],
+          "grammarCs": [
+            "„für“ + osoba: für meine Nachbarin",
+            "mein a meine, dein a deine",
+            "barvy před podstatným jménem jako hotové vzory: rote Rosen",
+            "„Ich nehme es.“ a „Das gefällt mir.“ v novém obchodě"
+          ],
+          "topics": [
+            "květiny a barvy",
+            "dárky",
+            "blahopřání",
+            "pozvání",
+            "lidé kolem mě"
+          ],
+          "reuseLessons": [
+            "nakupy",
+            "rodina"
+          ]
+        },
+        {
+          "n": 8,
+          "placeId": "lekar",
+          "newPlace": true,
+          "titleCs": "U lékaře",
+          "storyCs": "Chytne tě nachlazení a Josefina tě objedná k lékařce. Zjistíš, že říct, co tě bolí, zvládneš i s rýmou, a čekárna je plná známých tváří.",
+          "canDoCs": [
+            "Objednat se a říct, že máš termín",
+            "Říct, co tě bolí a jak se cítíš",
+            "Pojmenovat hlavní části těla",
+            "Rozumět jednoduchým pokynům lékařky",
+            "Domluvit den a hodinu příští návštěvy"
+          ],
+          "grammarCs": [
+            "sloveso haben: ich habe, du hast, sie hat",
+            "„Ich habe Kopfschmerzen.“ a „Ich bin krank.“",
+            "den a hodina dohromady: am Montag um acht",
+            "„Haben Sie …?“ při domlouvání termínu"
+          ],
+          "topics": [
+            "tělo",
+            "nemoc a bolest",
+            "termín u lékaře",
+            "čekárna",
+            "přání uzdravení"
+          ],
+          "reuseLessons": [
+            "cas",
+            "rodina"
+          ]
+        },
+        {
+          "n": 9,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Návštěva u mě doma",
+          "storyCs": "Poprvé zveš Josefinu a sousedy k sobě. Povídáte si o tom, kdo je kdo, a Josefina si zapamatuje, co jí o sobě a svých blízkých řekneš; nic se tu nepředpokládá, všechno vybíráš ty.",
+          "canDoCs": [
+            "Pozvat někoho dál a nabídnout mu místo a pití",
+            "Představit lidi kolem sebe a říct, kdo je kdo",
+            "Odpovědět na otázky o sobě tak, jak sama chceš",
+            "Zeptat se druhých na rodinu a bydlení",
+            "Pojmenovat pokoje a hlavní kusy nábytku"
+          ],
+          "grammarCs": [
+            "sloveso sein celé: ich bin, du bist, er/sie ist, wir sind",
+            "er a sie: mluvíme o někom třetím",
+            "mein, dein, sein, ihr",
+            "„Das ist …“ a „Das sind …“"
+          ],
+          "topics": [
+            "rodina a blízcí",
+            "pokoje a nábytek",
+            "pohostit návštěvu",
+            "věk a čísla",
+            "kdo je kdo"
+          ],
+          "reuseLessons": [
+            "rodina"
+          ]
+        },
+        {
+          "n": 10,
+          "placeId": "park",
+          "newPlace": true,
+          "titleCs": "Park",
+          "storyCs": "Za domem začíná park s lípami, kde se Lindenau prochází, běhá a venčí psy. Jeden z nich si tě oblíbí víc, než bys čekala, a ty se naučíš mluvit o počasí a o tom, co ráda děláš.",
+          "canDoCs": [
+            "Říct, jaké je počasí",
+            "Říct, co ráda děláš ve volném čase a co ne",
+            "Zeptat se druhých na jejich záliby",
+            "Navrhnout procházku",
+            "Prohodit pár vět s cizím člověkem na lavičce"
+          ],
+          "grammarCs": [
+            "přítomný čas pravidelných sloves: ich gehe, du gehst, sie geht",
+            "„gern“ se slovesy: Ich lese gern.",
+            "zápor nicht: Ich spiele nicht Tennis.",
+            "„Es ist warm.“ a „Es regnet.“"
+          ],
+          "topics": [
+            "počasí",
+            "volný čas a záliby",
+            "příroda a zvířata",
+            "procházka",
+            "nezávazný rozhovor"
+          ],
+          "reuseLessons": [
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 11,
+          "placeId": "kavarna",
+          "newPlace": false,
+          "titleCs": "Máš zítra čas?",
+          "storyCs": "Tentokrát zveš na kávu ty. Jenže každý může jindy, a tak se učíš domlouvat den a hodinu, navrhovat a zdvořile odmítat.",
+          "canDoCs": [
+            "Zeptat se, jestli má někdo čas",
+            "Navrhnout den a hodinu a potvrdit je",
+            "Říct, že nemůžeš, a navrhnout jiný termín",
+            "Mluvit o dnešku, zítřku a víkendu",
+            "Rozloučit se s tím, kdy se uvidíte"
+          ],
+          "grammarCs": [
+            "kein a nicht vedle sebe: Ich habe keine Zeit. Ich kann nicht.",
+            "sloveso je druhé: Morgen habe ich Zeit.",
+            "am + den, um + hodina",
+            "heute, morgen, gestern, am Wochenende"
+          ],
+          "topics": [
+            "domluva schůzky",
+            "dny a hodiny",
+            "návrhy a odmítnutí",
+            "plány na víkend"
+          ],
+          "reuseLessons": [
+            "cas",
+            "kavarna"
+          ]
+        },
+        {
+          "n": 12,
+          "placeId": "namesti",
+          "newPlace": true,
+          "titleCs": "Náměstí",
+          "storyCs": "Na náměstí se chystá malá městská slavnost a ty máš cestou vyzvednout pár věcí. Jednou zabloudíš, třikrát se zeptáš na cestu a večer zjistíš, kolik lidí tě už zdraví jménem.",
+          "canDoCs": [
+            "Zeptat se na cestu a rozumět odpovědi",
+            "Popsat, kde co ve městě je",
+            "Říct, že jsi zabloudila, a požádat o pomoc",
+            "Vést krátký rozhovor se známými z celé první sezóny",
+            "Říct pár vět o sobě a o svém městečku"
+          ],
+          "grammarCs": [
+            "„Wo ist …?“ a „Wie komme ich zum / zur …?“",
+            "links, rechts, geradeaus a zdvořilý pokyn „Gehen Sie …“",
+            "místo jako hotové spojení: am Marktplatz, neben der Bäckerei",
+            "opakování první sezóny v jedné situaci"
+          ],
+          "topics": [
+            "orientace ve městě",
+            "budovy a místa",
+            "městská slavnost",
+            "známí z městečka"
+          ],
+          "reuseLessons": [
+            "cesta",
+            "pozdravy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "nameCs": "Zabydluju se",
+      "cefr": "A1.2",
+      "themeCs": "Z návštěvy se stává domov. Zařizuješ si běžný den, vyřizuješ první věci sama a učíš se říct, co chceš, můžeš a musíš.",
+      "chapters": [
+        {
+          "n": 13,
+          "placeId": "obchod",
+          "newPlace": true,
+          "titleCs": "Obchod na rohu",
+          "storyCs": "Lednice je prázdná a Josefina ti napíše nákupní seznam, ze kterého přečteš sotva polovinu. V obchůdku na rohu hledáš, ptáš se a poprvé vracíš zálohované lahve.",
+          "canDoCs": [
+            "Zeptat se, kde co v obchodě najdeš",
+            "Říct, co potřebuješ a co doma chybí",
+            "Rozumět nákupnímu seznamu",
+            "Vrátit zálohované lahve a rozumět slovu Pfand",
+            "Odpovědět u pokladny na běžné otázky"
+          ],
+          "grammarCs": [
+            "4. pád: den, die, das a einen, eine, ein",
+            "„Ich brauche …“ a „Wo finde ich …?“",
+            "kein ve 4. pádu: Ich habe keinen Zucker.",
+            "„To už znáš!“: Flasche, Tasche, Zucker"
+          ],
+          "topics": [
+            "potraviny a drogerie",
+            "nákupní seznam",
+            "zálohované lahve",
+            "u pokladny"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 14,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Můj den",
+          "storyCs": "Josefina tvrdí, že o člověku nejvíc prozradí jeho ráno. Porovnáváte své dny od budíku po večer a ukáže se, kdo z vás je ranní ptáče.",
+          "canDoCs": [
+            "Popsat svůj běžný den od rána do večera",
+            "Říct čas na půl a na čtvrt",
+            "Zeptat se druhého, kdy vstává a co dělá večer",
+            "Říct, co děláš každý den a co jen někdy"
+          ],
+          "grammarCs": [
+            "slovesa, která se rozdělí: aufstehen → Ich stehe um sieben auf.",
+            "časy: halb acht, Viertel nach, Viertel vor",
+            "zuerst, dann, danach",
+            "jeden Tag, oft, manchmal"
+          ],
+          "topics": [
+            "denní režim",
+            "hodiny podrobně",
+            "domácnost",
+            "ráno a večer"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 15,
+          "placeId": "posta",
+          "newPlace": true,
+          "titleCs": "Pošta",
+          "storyCs": "Chceš poslat domů do Česka balíček a první pohlednici z Lindenau. Na poště se naučíš hláskovat a zjistíš, že i úřední okénko se umí usmát.",
+          "canDoCs": [
+            "Říct, co chceš poslat a kam",
+            "Koupit známky a zeptat se na cenu",
+            "Vyhláskovat své jméno a adresu",
+            "Vyplnit jednoduchý štítek na balík",
+            "Napsat krátký pozdrav na pohlednici"
+          ],
+          "grammarCs": [
+            "abeceda a hláskování",
+            "„Ich möchte …“ a „Ich will …“ se slovesem na konci: Ich möchte ein Paket schicken.",
+            "„nach Tschechien“",
+            "otázky Wie viel a Wie lange"
+          ],
+          "topics": [
+            "pošta a balíky",
+            "abeceda",
+            "adresa",
+            "pohlednice"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 16,
+          "placeId": "hospoda",
+          "newPlace": true,
+          "titleCs": "Hostinec u lípy",
+          "storyCs": "Josefina tě vezme na večeři do starého hostince a jídelní lístek je plný slov, která neznáš. Ptáš se, vybíráš a učíš se říct, co jíst můžeš a co ne.",
+          "canDoCs": [
+            "Zarezervovat stůl na určitý den a hodinu",
+            "Zeptat se, co které jídlo je",
+            "Říct, co nejíš nebo jíst nemůžeš",
+            "Objednat si jídlo a pití na celý večer",
+            "Pochválit jídlo, nebo zdvořile říct, že něco není v pořádku"
+          ],
+          "grammarCs": [
+            "sloveso können: Ich kann, Können Sie …?",
+            "sloveso na konci po können a möchten",
+            "kein u jídla: Ich esse kein Fleisch.",
+            "„Was ist das?“ v praxi: vysvětlit si jídlo"
+          ],
+          "topics": [
+            "jídla a nápoje",
+            "rezervace",
+            "v restauraci",
+            "chutě a přání",
+            "„To už znáš!“: Knödel, Schinken"
+          ],
+          "reuseLessons": [
+            "kavarna"
+          ]
+        },
+        {
+          "n": 17,
+          "placeId": "nadrazi",
+          "newPlace": false,
+          "titleCs": "Musím přestoupit",
+          "storyCs": "Jedeš poprvé sama do většího města a hned napoprvé se přestupuje. Vlak má zpoždění, nástupiště se mění a ty to celé zvládneš.",
+          "canDoCs": [
+            "Zeptat se, kde a kdy musíš přestoupit",
+            "Rozumět hlášení o zpoždění a změně nástupiště",
+            "Říct, co musíš stihnout",
+            "Požádat o pomoc na nástupišti",
+            "Zavolat Josefině, že přijedeš později"
+          ],
+          "grammarCs": [
+            "sloveso müssen: Ich muss umsteigen.",
+            "rozdělovací slovesa na cestě: ankommen, abfahren, umsteigen",
+            "později a dříve: später, früher",
+            "„Der Zug hat Verspätung.“"
+          ],
+          "topics": [
+            "přestup a zpoždění",
+            "hlášení na nádraží",
+            "jízdní řád",
+            "telefonát na cestě"
+          ],
+          "reuseLessons": [
+            "cesta"
+          ]
+        },
+        {
+          "n": 18,
+          "placeId": "lekarna",
+          "newPlace": true,
+          "titleCs": "Lékárna",
+          "storyCs": "Tentokrát je nachlazená Josefina a pro léky jdeš ty. Lékárník se ptá na příznaky, které nejsou tvoje, a ty je musíš popsat za ni.",
+          "canDoCs": [
+            "Popsat příznaky nachlazení, své i cizí",
+            "Říct si o něco proti kašli nebo bolesti",
+            "Rozumět, kolikrát denně se lék bere",
+            "Zeptat se, co smíš a co ne",
+            "Popřát brzké uzdravení"
+          ],
+          "grammarCs": [
+            "„etwas gegen …“",
+            "zdvořilý pokyn: Nehmen Sie …",
+            "„Wie oft soll ich …?“",
+            "er a sie hat: mluvím o někom jiném"
+          ],
+          "topics": [
+            "nachlazení",
+            "léky a dávkování",
+            "v lékárně",
+            "péče o nemocnou kamarádku"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 19,
+          "placeId": "trh",
+          "newPlace": false,
+          "titleCs": "Vaříme spolu",
+          "storyCs": "Na oplátku za všechnu pomoc uvaříš Josefině něco českého. Na trhu sháníte suroviny a v kuchyni si říkáte, co kdo má podat a nakrájet.",
+          "canDoCs": [
+            "Říct, co máš ráda a co ti nechutná",
+            "Koupit suroviny podle receptu",
+            "Dát a pochopit jednoduchý pokyn v kuchyni",
+            "Říct, kolik čeho je potřeba",
+            "Popsat jídlo: sladké, slané, ostré"
+          ],
+          "grammarCs": [
+            "sloveso mögen: Ich mag …, Ich mag kein …",
+            "pokyn kamarádce: Nimm …, Gib mir …",
+            "množství: ein bisschen, viel, genug",
+            "„To už znáš!“: Knödel, Strudel"
+          ],
+          "topics": [
+            "vaření",
+            "suroviny",
+            "recept",
+            "chutě",
+            "kuchyně"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 20,
+          "placeId": "knihovna",
+          "newPlace": true,
+          "titleCs": "Knihovna",
+          "storyCs": "Josefina tě zavede na své nejmilejší místo a ty si necháš vystavit čtenářský průkaz. S formulářem přijdou data a měsíce a s nimi otázka, kdy kdo slaví narozeniny.",
+          "canDoCs": [
+            "Vyřídit si průkaz a odpovědět na otázky u přepážky",
+            "Říct a pochopit datum",
+            "Vyjmenovat měsíce a říct, kdy máš narozeniny",
+            "Zeptat se, dokdy si smíš knihu nechat",
+            "Říct si o lehkou knihu nebo časopis"
+          ],
+          "grammarCs": [
+            "měsíce a datum: am dritten Mai",
+            "řadové číslovky do 31",
+            "„Wann hast du Geburtstag?“",
+            "„bis“ + datum"
+          ],
+          "topics": [
+            "knihovna a knihy",
+            "měsíce a data",
+            "narozeniny",
+            "formulář"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 21,
+          "placeId": "butik",
+          "newPlace": false,
+          "titleCs": "Tohle, nebo tamto?",
+          "storyCs": "Svetr z butiku je doma o číslo větší, než vypadal. Jdeš ho vyměnit, vybíráš mezi dvěma barvami a majitelka ti k tomu přidá svůj názor.",
+          "canDoCs": [
+            "Říct, že něco nesedí, a požádat o výměnu",
+            "Vybrat mezi dvěma věcmi a říct proč",
+            "Zeptat se na jinou velikost nebo barvu",
+            "Popsat oblečení barvou a vzorem",
+            "Zeptat se druhého na názor"
+          ],
+          "grammarCs": [
+            "dieser, diese, dieses a otázka Welche …?",
+            "„Das passt.“ a „Das passt nicht.“",
+            "„Ich möchte das umtauschen.“",
+            "přídavné jméno ve 4. pádu jako hotový vzor: einen blauen Pullover"
+          ],
+          "topics": [
+            "výměna zboží",
+            "barvy a vzory",
+            "velikosti",
+            "názor a rada"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 22,
+          "placeId": "pekarna",
+          "newPlace": false,
+          "titleCs": "Dort na sobotu",
+          "storyCs": "Blíží se oslava a dort je na tobě. V pekárně ho objednáváš na určitý den a hodinu a tajně zjišťuješ, který má oslavenkyně nejraději.",
+          "canDoCs": [
+            "Objednat něco předem na určitý den a hodinu",
+            "Říct, pro kolik lidí a k jaké příležitosti",
+            "Domluvit vyzvednutí",
+            "Zeptat se, jestli něco smíš",
+            "Rozumět otázce „Darf es sonst noch etwas sein?“"
+          ],
+          "grammarCs": [
+            "bestellen a abholen: Ich hole die Torte am Samstag ab.",
+            "„für“ + den, osoba, počet lidí",
+            "sloveso dürfen: Darf ich …?",
+            "datum a čas v jedné větě"
+          ],
+          "topics": [
+            "objednávka předem",
+            "dorty a oslava",
+            "vyzvednutí",
+            "data a časy"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 23,
+          "placeId": "kvetinarstvi",
+          "newPlace": false,
+          "titleCs": "Květiny na balkon",
+          "storyCs": "Tvůj balkon je jediný v ulici bez květin a květinářka to tak nenechá. Vybíráš, co chceš pěstovat, a vezeš to domů, s kým a čím se dá.",
+          "canDoCs": [
+            "Říct, co chceš a co nechceš",
+            "Poradit se, co kde poroste",
+            "Říct, čím a s kým někam jedeš",
+            "Pojmenovat roční období a co k nim patří",
+            "Požádat o radu a poděkovat za ni"
+          ],
+          "grammarCs": [
+            "sloveso wollen: Ich will …",
+            "„mit“ + 3. pád: mit dem Bus, mit meiner Freundin, mit dir",
+            "roční období: im Frühling, im Sommer",
+            "zopakování: möchten, können, müssen, dürfen, wollen"
+          ],
+          "topics": [
+            "rostliny a balkon",
+            "roční období",
+            "doprava po městě",
+            "rady"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 24,
+          "placeId": "kino",
+          "newPlace": true,
+          "titleCs": "Kino",
+          "storyCs": "Malé kino v Lindenau hraje jednou týdně a Josefina tě zve. Domlouváte film, kupuješ lístky a po promítání poprvé německy řekneš, co si o něčem myslíš.",
+          "canDoCs": [
+            "Pozvat někoho a navrhnout program",
+            "Přijmout nebo odmítnout pozvání",
+            "Koupit lístky a vybrat si místa",
+            "Říct jednoduše svůj názor na film",
+            "Shrnout, co už ve městě zvládneš sama"
+          ],
+          "grammarCs": [
+            "návrhy: Wollen wir …? Hast du Lust?",
+            "názor: Ich finde den Film gut.",
+            "„Wie war es?“ a „Es war schön.“: první krůček do minulosti",
+            "opakování druhé sezóny v jedné situaci"
+          ],
+          "topics": [
+            "kino a kultura",
+            "pozvání",
+            "vstupenky",
+            "názory"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "nameCs": "Mezi svými",
+      "cefr": "A2.1",
+      "themeCs": "Už nejsi nová. Začínáš vyprávět, co se stalo, vysvětlovat proč a říkat, co si myslíš, a čím dál častěji pomáháš ty druhým.",
+      "chapters": [
+        {
+          "n": 25,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Co jsi dělala včera?",
+          "storyCs": "Josefina se vrací z pár dnů pryč a chce slyšet všechno, co jí uteklo. Poprvé vyprávíš o tom, co už bylo, a jedna drobnost z tvého vyprávění ji pořádně překvapí.",
+          "canDoCs": [
+            "Říct, co jsi dělala včera a o víkendu",
+            "Zeptat se druhého, jak se měl a co dělal",
+            "Vyprávět krátce v minulosti, co jsi koupila, uvařila a viděla",
+            "Říct, jaké to bylo"
+          ],
+          "grammarCs": [
+            "minulý čas s haben: Ich habe gekocht. Ich habe eingekauft.",
+            "„war“ a „hatte“: Es war schön. Ich hatte Zeit.",
+            "gestern, vorgestern, letzte Woche",
+            "sloveso v minulém čase stojí na konci věty"
+          ],
+          "topics": [
+            "včerejšek a víkend",
+            "domácnost",
+            "vyprávění",
+            "novinky"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 26,
+          "placeId": "jezero",
+          "newPlace": true,
+          "titleCs": "Jezero",
+          "storyCs": "Kousek za městem je jezero a k němu se jezdí na kole. Výlet nejde úplně podle plánu, a právě proto je o čem vyprávět.",
+          "canDoCs": [
+            "Vyprávět o výletě: kam jste jely a co jste viděly",
+            "Říct, jaké bylo počasí",
+            "Popsat malou nehodu a jak dopadla",
+            "Domluvit, co vzít s sebou",
+            "Říct, co se ti líbilo nejvíc"
+          ],
+          "grammarCs": [
+            "minulý čas se sein: Ich bin gefahren. Wir sind gegangen.",
+            "kdy haben a kdy sein: pohyb a změna",
+            "„Es war warm.“ a „Es hat geregnet.“",
+            "zuerst, dann, am Ende ve vyprávění"
+          ],
+          "topics": [
+            "výlet a příroda",
+            "kolo a koupání",
+            "počasí v minulosti",
+            "piknik"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 27,
+          "placeId": "lekar",
+          "newPlace": false,
+          "titleCs": "Co se stalo?",
+          "storyCs": "Po výletě tě bolí kotník a lékařka chce vědět, jak se to stalo a odkdy to trvá. Dostaneš pár pokynů a čekárna se postará o zbytek dne.",
+          "canDoCs": [
+            "Popsat, co se ti stalo a kdy",
+            "Říct, co tě bolí a jak dlouho",
+            "Rozumět doporučení lékařky",
+            "Zeptat se, co smíš a co máš dělat",
+            "Vyřídit si recept a další termín"
+          ],
+          "grammarCs": [
+            "„Mir tut der Fuß weh.“",
+            "„Seit wann?“ a „seit gestern“",
+            "sloveso sollen: Sie sollen den Fuß kühlen.",
+            "minulý čas v praxi: Ich bin gefallen."
+          ],
+          "topics": [
+            "úraz a bolest",
+            "vyšetření",
+            "doporučení",
+            "recept"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 28,
+          "placeId": "radnice",
+          "newPlace": true,
+          "titleCs": "Radnice",
+          "storyCs": "Kdo v Německu bydlí, musí se přihlásit na úřadě. Na radnici tě čeká pořadové číslo, formulář a úřednice, která je mnohem milejší než její razítko.",
+          "canDoCs": [
+            "Říct, co potřebuješ vyřídit",
+            "Rozumět základním kolonkám formuláře",
+            "Zdvořile požádat o pomoc a o vysvětlení",
+            "Zeptat se, co máš přinést a kdy přijít",
+            "Poděkovat a potvrdit, že jsi rozuměla"
+          ],
+          "grammarCs": [
+            "3. pád zájmen: mir, dir, Ihnen („Können Sie mir helfen?“)",
+            "„Ich möchte mich anmelden.“",
+            "„Was brauche ich?“ a „Muss ich …?“",
+            "úřední vykání a zdvořilé „bitte“"
+          ],
+          "topics": [
+            "úřad a formuláře",
+            "přihlášení pobytu",
+            "doklady",
+            "pořadové číslo a čekání"
+          ],
+          "reuseLessons": [
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 29,
+          "placeId": "trh",
+          "newPlace": false,
+          "titleCs": "Lepší, levnější, nejlepší",
+          "storyCs": "Dva trhovci vedle sebe se léta přou, kdo má lepší jahody, a ty máš být soudkyní. Ochutnáváš, porovnáváš a diplomaticky volíš slova.",
+          "canDoCs": [
+            "Porovnat dvě věci cenou, chutí a velikostí",
+            "Říct, co máš raději a co nejraději",
+            "Zdůvodnit výběr jednou větou",
+            "Usmlouvat drobnost nebo se zeptat na lepší cenu",
+            "Pochválit tak, aby se nikdo neurazil"
+          ],
+          "grammarCs": [
+            "druhý stupeň: billiger, frischer, größer",
+            "„als“ při porovnání: süßer als …",
+            "gut, besser, am besten a gern, lieber, am liebsten",
+            "„genauso gut wie …“"
+          ],
+          "topics": [
+            "porovnávání",
+            "kvalita a cena",
+            "chutě",
+            "smlouvání"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 30,
+          "placeId": "kavarna",
+          "newPlace": false,
+          "titleCs": "Protože…",
+          "storyCs": "V kavárně se řeší, proč chce majitelka změnit lístek, a každý na to má názor. Ty se učíš říkat nejen co, ale i proč.",
+          "canDoCs": [
+            "Říct, proč něco děláš nebo neděláš",
+            "Zeptat se na důvod",
+            "Popsat člověka: jaký je a jak vypadá",
+            "Souhlasit a zdvořile nesouhlasit",
+            "Vysvětlit, proč máš něco ráda"
+          ],
+          "grammarCs": [
+            "věty s weil: sloveso jde na konec",
+            "„Warum?“ a „Deshalb …“",
+            "přídavná jména o lidech: nett, lustig, ruhig",
+            "„Das stimmt.“ a „Das finde ich nicht.“"
+          ],
+          "topics": [
+            "důvody",
+            "lidé a povahy",
+            "názory",
+            "stálí hosté"
+          ],
+          "reuseLessons": [
+            "kavarna"
+          ]
+        },
+        {
+          "n": 31,
+          "placeId": "knihovna",
+          "newPlace": false,
+          "titleCs": "Myslím, že…",
+          "storyCs": "Knihovna pořádá čtenářský večer a Josefina tě přihlásí dřív, než stačíš říct ne. Čtete krátký lehký příběh a ty poprvé říkáš, co si o něm myslíš.",
+          "canDoCs": [
+            "Říct, co si myslíš a jak na tebe něco působí",
+            "Krátce říct, o čem je příběh nebo film",
+            "Doporučit knihu, film nebo místo",
+            "Zeptat se druhých na názor a reagovat na něj",
+            "Přiznat, že si nejsi jistá"
+          ],
+          "grammarCs": [
+            "věty s dass: Ich finde, dass … Ich glaube, dass …",
+            "„Es geht um …“",
+            "„Ich bin nicht sicher.“",
+            "weil a dass vedle sebe"
+          ],
+          "topics": [
+            "knihy a příběhy",
+            "názory a dojmy",
+            "doporučení",
+            "čtenářský večer"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 32,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Topení nefunguje",
+          "storyCs": "V bytě přestane topit radiátor a ty poprvé voláš správci domu sama. Po telefonu není vidět ruce ani nohy, takže musí stačit slova.",
+          "canDoCs": [
+            "Zavolat, představit se a říct, proč voláš",
+            "Popsat, co nefunguje a kde to je",
+            "Domluvit termín opravy",
+            "Rozumět otázkám po telefonu a požádat o zopakování",
+            "Zjistit, kam se v domě co vyhazuje"
+          ],
+          "grammarCs": [
+            "kde: in der Küche, im Bad, auf dem Tisch (Wo? + 3. pád)",
+            "„… funktioniert nicht.“ a „… ist kaputt.“",
+            "telefonní fráze: Hier ist … Auf Wiederhören!",
+            "„Wann können Sie kommen?“"
+          ],
+          "topics": [
+            "závady v bytě",
+            "telefonování",
+            "řemeslník a správce",
+            "třídění odpadu"
+          ],
+          "reuseLessons": [
+            "cas",
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 33,
+          "placeId": "butik",
+          "newPlace": false,
+          "titleCs": "Za pultem",
+          "storyCs": "Majitelka butiku musí na hodinu odběhnout a poprosí tě, abys pohlídala obchod. Samozřejmě právě tehdy přijde nejvíc zákaznic.",
+          "canDoCs": [
+            "Přivítat zákaznici a nabídnout pomoc",
+            "Poradit, co komu sluší a sedí",
+            "Říct, co máte a co bohužel ne",
+            "Zdvořile poprosit o chvilku strpení",
+            "Vyřídit vzkaz"
+          ],
+          "grammarCs": [
+            "„Kann ich Ihnen helfen?“",
+            "slovesa se 3. pádem: helfen, gefallen, passen, stehen („Das steht Ihnen gut.“)",
+            "3. pád se členem: der Kundin, dem Kunden",
+            "„leider“ a „gern“ v obsluze"
+          ],
+          "topics": [
+            "obsluha zákazníků",
+            "rady a komplimenty",
+            "vzkazy",
+            "role naruby"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 34,
+          "placeId": "park",
+          "newPlace": false,
+          "titleCs": "Jak často?",
+          "storyCs": "Sousedka zakládá ranní cvičení v parku a nábor bere vážně. Mluvíte o zvycích, o tom, co kdo dělá pro radost, a kdo se na co těší.",
+          "canDoCs": [
+            "Říct, jak často co děláš",
+            "Mluvit o sportu, odpočinku a zdraví",
+            "Domluvit pravidelné setkání",
+            "Říct, na co se těšíš a co tě baví",
+            "Odmítnout tak, aby to nikoho nemrzelo"
+          ],
+          "grammarCs": [
+            "zvratná slovesa: sich treffen, sich freuen, sich ausruhen",
+            "immer, oft, manchmal, selten, nie",
+            "„einmal pro Woche“",
+            "„Ich freue mich auf …“"
+          ],
+          "topics": [
+            "sport a pohyb",
+            "zvyky",
+            "zdraví",
+            "těšení"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 35,
+          "placeId": "nadrazi",
+          "newPlace": false,
+          "titleCs": "Provádím já",
+          "storyCs": "Josefině přijede návštěva, sama je ale v práci, a tak hosta vyzvedneš na nádraží ty. Poprvé ukazuješ Lindenau někomu, kdo ho nezná.",
+          "canDoCs": [
+            "Přivítat hosta a zeptat se na cestu",
+            "Popsat cestu městem krok za krokem",
+            "Říct, kam jdete a kde co je",
+            "Ukázat svá oblíbená místa a říct k nim pár vět",
+            "Navrhnout program dne"
+          ],
+          "grammarCs": [
+            "kam × kde: in die Stadt × in der Stadt",
+            "zum a zur: zum Markt, zur Bäckerei",
+            "předložky místa: neben, gegenüber, hinter, vor",
+            "„Hier kann man …“"
+          ],
+          "topics": [
+            "prohlídka města",
+            "popis cesty",
+            "oblíbená místa",
+            "hosté"
+          ],
+          "reuseLessons": [
+            "cesta"
+          ]
+        },
+        {
+          "n": 36,
+          "placeId": "hospoda",
+          "newPlace": false,
+          "titleCs": "To byl den!",
+          "storyCs": "Večer se všichni sejdou v hostinci a každý vypráví svou verzi téhož dne. Ta tvoje je nejdelší německé vyprávění, jaké jsi kdy řekla.",
+          "canDoCs": [
+            "Vyprávět krátký příběh od začátku do konce",
+            "Reagovat na cizí vyprávění: opravdu? a co potom?",
+            "Pronést přípitek",
+            "Říct, co bylo nejlepší a co nejtěžší",
+            "Shrnout, co ses za třetí sezónu naučila"
+          ],
+          "grammarCs": [
+            "minulý čas s haben i sein v jednom vyprávění",
+            "zuerst, dann, danach, zum Schluss",
+            "„war“ a „hatte“ při popisu",
+            "opakování třetí sezóny v jedné situaci"
+          ],
+          "topics": [
+            "vyprávění",
+            "společná večeře",
+            "přípitky",
+            "ohlédnutí"
+          ],
+          "reuseLessons": [
+            "kavarna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "nameCs": "Jako doma",
+      "cefr": "A2.2",
+      "themeCs": "Lindenau je tvoje městečko. Plánuješ, radíš, zdvořile žádáš, řešíš malé potíže a ohlížíš se za rokem, na jehož začátku jsi uměla říct jen „Hallo“.",
+      "chapters": [
+        {
+          "n": 37,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Co bude příští týden",
+          "storyCs": "Na lednici visí kalendář a pomalu se plní. S Josefinou plánujete další týdny a domlouváte, co uděláte, když vyjde čas a počasí.",
+          "canDoCs": [
+            "Mluvit o plánech na příští dny a týdny",
+            "Říct, co uděláš, když něco nastane",
+            "Domluvit společný plán a rozdělit úkoly",
+            "Říct, co máš v úmyslu a na co se těšíš"
+          ],
+          "grammarCs": [
+            "budoucnost přítomným časem: Morgen fahre ich …",
+            "„Ich werde …“ jen na ukázku",
+            "věty s wenn: Wenn ich Zeit habe, komme ich.",
+            "nächste Woche, in zwei Tagen, bald"
+          ],
+          "topics": [
+            "plány",
+            "kalendář",
+            "podmínky",
+            "úkoly"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 38,
+          "placeId": "zahradka",
+          "newPlace": true,
+          "titleCs": "Zahrádka",
+          "storyCs": "Sousedé tě zvou na grilování do zahrádkářské kolonie za městem. Ptáš se, co máš přinést, nabízíš pomoc a zjišťuješ, že plot je nejlepší místo na povídání.",
+          "canDoCs": [
+            "Přijmout pozvání a zeptat se, co přinést",
+            "Nabídnout pomoc a přijmout ji",
+            "Vést nezávazný rozhovor s lidmi, které neznáš",
+            "Pochválit zahradu a jídlo",
+            "Poděkovat za pozvání a pozvat na oplátku"
+          ],
+          "grammarCs": [
+            "„Soll ich etwas mitbringen?“",
+            "wenn v praxi: Wenn es regnet, …",
+            "„Kann ich dir helfen?“ a „Kannst du mir … geben?“",
+            "3. pád po bei a von: bei den Nachbarn, von meiner Freundin"
+          ],
+          "topics": [
+            "grilování",
+            "zahrada",
+            "pozvání a pohoštění",
+            "sousedské povídání"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 39,
+          "placeId": "lekar",
+          "newPlace": false,
+          "titleCs": "Měla bys…",
+          "storyCs": "Na preventivní prohlídce dostaneš od lékařky pár dobře míněných rad. Stejné rady pak s chutí rozdáváš dál, hlavně Josefině.",
+          "canDoCs": [
+            "Rozumět radě a doporučení",
+            "Poradit kamarádce a navrhnout řešení",
+            "Mluvit o tom, co děláš pro své zdraví",
+            "Zdvořile se zeptat, jestli je něco nutné",
+            "Říct, co bys ráda změnila"
+          ],
+          "grammarCs": [
+            "rady: Sie sollten … a Du solltest …",
+            "„Ich würde gern …“",
+            "„Es ist wichtig, dass …“",
+            "mehr a weniger: mehr schlafen, weniger Kaffee"
+          ],
+          "topics": [
+            "zdraví a prevence",
+            "rady",
+            "návyky",
+            "předsevzetí"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 40,
+          "placeId": "kino",
+          "newPlace": false,
+          "titleCs": "Napíšu ti",
+          "storyCs": "Domluva na film se tentokrát odehrává ve zprávách a plán se třikrát změní. Učíš se psát krátce a mile a odmítnout tak, aby tě pozvali i příště.",
+          "canDoCs": [
+            "Napsat a přečíst krátkou zprávu",
+            "Zdvořile pozvat a navrhnout jinou možnost",
+            "Odmítnout s důvodem a omluvit se",
+            "Potvrdit čas a místo písemně",
+            "Rozumět běžným zkratkám ve zprávách"
+          ],
+          "grammarCs": [
+            "zdvořilé návrhy: Hättest du Lust …? Könnten wir …?",
+            "„Ich würde gern kommen, aber …“",
+            "„Tut mir leid, ich kann leider nicht.“",
+            "weil ve zprávách"
+          ],
+          "topics": [
+            "zprávy v telefonu",
+            "pozvání a omluvy",
+            "změna plánu",
+            "psaní"
+          ],
+          "reuseLessons": [
+            "cas"
+          ]
+        },
+        {
+          "n": 41,
+          "placeId": "obchod",
+          "newPlace": false,
+          "titleCs": "To se dá vyřešit",
+          "storyCs": "Nová konvice doslouží po třech dnech. Jdeš ji reklamovat a vysvětluješ, co jsi chtěla, co jsi musela a co prostě nešlo.",
+          "canDoCs": [
+            "Popsat závadu a říct, kdy jsi věc koupila",
+            "Požádat o výměnu nebo vrácení peněz",
+            "Vysvětlit, co se stalo a co jsi zkusila",
+            "Zůstat zdvořilá, i když něco není v pořádku",
+            "Poděkovat za vstřícnost"
+          ],
+          "grammarCs": [
+            "minulý čas způsobových sloves: Ich konnte, ich musste, ich wollte",
+            "„Könnte ich …?“ a „Wäre es möglich …?“",
+            "„Das Gerät ist kaputt.“ a „Ich möchte es zurückgeben.“",
+            "„vor drei Tagen“"
+          ],
+          "topics": [
+            "reklamace",
+            "účtenka a záruka",
+            "domácí spotřebiče",
+            "zdvořilé stížnosti"
+          ],
+          "reuseLessons": [
+            "nakupy"
+          ]
+        },
+        {
+          "n": 42,
+          "placeId": "nadrazi",
+          "newPlace": false,
+          "titleCs": "Vlak nejede",
+          "storyCs": "Večerní spoj domů zruší a informační tabule mlčí. Ptáš se, hledáš jinou cestu a pomůžeš i dvěma turistkám, které jsou na tom hůř než ty.",
+          "canDoCs": [
+            "Zdvořile se zeptat na informaci",
+            "Rozumět, proč spoj nejede a co místo něj",
+            "Najít jinou možnost a ověřit si ji",
+            "Pomoci cizímu člověku s cestou",
+            "Zavolat domů a vysvětlit, co se děje"
+          ],
+          "grammarCs": [
+            "nepřímé otázky: Wissen Sie, wann der nächste Zug fährt?",
+            "„Können Sie mir sagen, wo …?“",
+            "„statt“ a „stattdessen“ jako slovíčka",
+            "„Der Zug fällt aus.“"
+          ],
+          "topics": [
+            "výluky a zrušené spoje",
+            "informace",
+            "náhradní doprava",
+            "pomoc druhým"
+          ],
+          "reuseLessons": [
+            "cesta"
+          ]
+        },
+        {
+          "n": 43,
+          "placeId": "radnice",
+          "newPlace": false,
+          "titleCs": "Ztráty a nálezy",
+          "storyCs": "Někde mezi trhem a parkem zmizí tvoje taška. Na radnici ji musíš popsat tak přesně, aby ji mezi desítkami jiných poznali.",
+          "canDoCs": [
+            "Říct, co jsi ztratila, kde a kdy",
+            "Popsat věc: velikost, barva, materiál, co je uvnitř",
+            "Odpovídat na upřesňující otázky",
+            "Vyplnit krátké hlášení",
+            "Poděkovat nálezci"
+          ],
+          "grammarCs": [
+            "přídavná jména před podstatným jménem jako hotové vzory: eine kleine braune Tasche",
+            "„Ich habe … verloren.“ a „Ich habe … gefunden.“",
+            "„aus Leder“, „aus Stoff“",
+            "„Darin ist …“ a „Darin sind …“"
+          ],
+          "topics": [
+            "ztráty a nálezy",
+            "popis věcí",
+            "materiály a barvy",
+            "„To už znáš!“: Tasche, Brille, Rucksack"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 44,
+          "placeId": "pekarna",
+          "newPlace": false,
+          "titleCs": "Jak se to dělá u nás",
+          "storyCs": "Pekařka je zvědavá na české pečení a nabídne ti na jedno odpoledne svou pec. Vysvětluješ postup, porovnáváte zvyky a v sobotu má pekárna novinku.",
+          "canDoCs": [
+            "Vysvětlit postup krok za krokem",
+            "Říct, co se u nás dělá jinak a co stejně",
+            "Pojmenovat suroviny a množství",
+            "Mluvit o zvycích a svátcích obecně",
+            "Přijmout pochvalu i dobře míněnou radu"
+          ],
+          "grammarCs": [
+            "„man“: In Tschechien backt man …",
+            "postup: zuerst, dann, zum Schluss, „man muss …“",
+            "„anders als“ a „genauso wie“",
+            "„bei uns“ a „bei euch“"
+          ],
+          "topics": [
+            "pečení",
+            "zvyky a svátky",
+            "Česko a Německo",
+            "recept"
+          ],
+          "reuseLessons": []
+        },
+        {
+          "n": 45,
+          "placeId": "kvetinarstvi",
+          "newPlace": false,
+          "titleCs": "Komu co dát",
+          "storyCs": "Blíží se oslava, na které chceš poděkovat všem, kdo ti tenhle rok pomáhali. Vybíráš drobnosti, píšeš přání a poprvé posíláš pohlednici z Lindenau ty.",
+          "canDoCs": [
+            "Říct, komu co dáš a proč",
+            "Napsat krátké přání a poděkování",
+            "Poradit se o vhodném dárku",
+            "Popsat, co má kdo rád",
+            "Napsat pohlednici o pár větách"
+          ],
+          "grammarCs": [
+            "komu a co: Ich schenke meiner Freundin Blumen.",
+            "3. pád: meiner, meinem, den Nachbarn",
+            "„Vielen Dank für …“",
+            "psaná přání: Liebe …, Herzliche Grüße"
+          ],
+          "topics": [
+            "dárky",
+            "poděkování",
+            "psaní přání a pohlednic",
+            "oslavy"
+          ],
+          "reuseLessons": [
+            "rodina"
+          ]
+        },
+        {
+          "n": 46,
+          "placeId": "kavarna",
+          "newPlace": false,
+          "titleCs": "Stálý stůl",
+          "storyCs": "V kavárně máš už své místo u stolu štamgastů a řeč se točí kolem všeho možného. Učíš se vstoupit do hovoru, souhlasit, pochybovat a doptat se.",
+          "canDoCs": [
+            "Zapojit se do rozhovoru ve skupině",
+            "Souhlasit, nesouhlasit a říct to mile",
+            "Doptat se, když ti něco uteče",
+            "Navázat na to, co řekl někdo jiný",
+            "Vyprávět krátkou příhodu ze svého týdne"
+          ],
+          "grammarCs": [
+            "spojky deshalb a trotzdem",
+            "„Das stimmt, aber …“",
+            "„Was meinst du?“ a „Wie meinst du das?“",
+            "opakování: weil, dass, wenn"
+          ],
+          "topics": [
+            "rozhovor ve skupině",
+            "názory",
+            "novinky z městečka",
+            "humor"
+          ],
+          "reuseLessons": [
+            "kavarna",
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 47,
+          "placeId": "byt",
+          "newPlace": false,
+          "titleCs": "Před rokem",
+          "storyCs": "Při úklidu najdeš lísteček, na který ti Josefina první den napsala „Hallo“. Probíráte spolu celý rok: co bylo těžké, co k smíchu a co se změnilo.",
+          "canDoCs": [
+            "Porovnat, jaké to bylo tehdy a jaké je to teď",
+            "Říct, co ses naučila a co ti pomohlo",
+            "Vyprávět vzpomínku",
+            "Poděkovat vlastními slovy",
+            "Říct, co chceš dělat dál"
+          ],
+          "grammarCs": [
+            "„Vor einem Jahr …“ a „Am Anfang …“",
+            "früher × jetzt",
+            "minulý čas ve vzpomínce: Ich habe nichts verstanden.",
+            "„Ich möchte weiter …“"
+          ],
+          "topics": [
+            "ohlédnutí",
+            "vzpomínky",
+            "pokrok",
+            "poděkování"
+          ],
+          "reuseLessons": [
+            "pozdravy",
+            "dorozumeni"
+          ]
+        },
+        {
+          "n": 48,
+          "placeId": "namesti",
+          "newPlace": false,
+          "titleCs": "Slavnost pod lípami",
+          "storyCs": "Na náměstí je zase slavnost, jenže tentokrát ji pomáháš chystat. Sejdou se tu všichni z celého roku a ty řekneš pár vět před celým městečkem.",
+          "canDoCs": [
+            "Domluvit se s více lidmi na společné práci",
+            "Přivítat hosty a představit je mezi sebou",
+            "Pronést krátké poděkování před ostatními",
+            "Povídat si volně o běžných věcech s kýmkoli z městečka",
+            "Říct, na co se těšíš v dalším roce"
+          ],
+          "grammarCs": [
+            "opakování celého roku v živém rozhovoru",
+            "přípitek a poděkování: Ich möchte mich bedanken.",
+            "„Auf …!“",
+            "plány: Nächstes Jahr möchte ich …"
+          ],
+          "topics": [
+            "slavnost",
+            "všichni známí",
+            "krátký proslov",
+            "další rok"
+          ],
+          "reuseLessons": [
+            "pozdravy"
+          ]
+        }
+      ]
+    }
+  ]
+}

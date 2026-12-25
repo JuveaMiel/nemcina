@@ -1,0 +1,312 @@
+{
+  "cast": [
+    {
+      "id": "josefina",
+      "name": "Josefina",
+      "pron": "jozefína",
+      "roleCs": "Tvoje kamarádka a průvodkyně po Lindenau. Bydlí ve stejném domě, o patro níž.",
+      "voiceNoteCs": "Mluví vřele, pohotově a s humorem, občas trochu knižně. Česky umí díky babičce z Čech a roku na studiích v Praze: vysvětluje česky a němčinu přidává po troškách.",
+      "usesWithLearner": "du",
+      "gender": "f",
+      "ageCs": "kolem třiceti"
+    },
+    {
+      "id": "hanna",
+      "name": "Hanna",
+      "pron": "hana",
+      "roleCs": "Mladá sousedka z prvního patra. Všude jezdí na kole, věčně někam spěchá a kocourovi říká Tiger.",
+      "voiceNoteCs": "Mluví rychle, vesele a krátce a hned tyká. Skoro každý rozhovor končí slovy „Ich muss los! Tschüss!“",
+      "usesWithLearner": "du",
+      "gender": "f",
+      "ageCs": "kolem pětadvaceti"
+    },
+    {
+      "id": "herr_winkler",
+      "name": "Herr Winkler",
+      "pron": "her vinklr",
+      "roleCs": "Soused z přízemí, hodinář na penzi. Každé ráno natahuje staré hodiny na chodbě, nosí klobouk a vyká i kocourovi.",
+      "voiceNoteCs": "Mluví pomalu, zdvořile a trochu obřadně, ale s jiskrou v oku. Vždycky vyká a tobě říká „Frau Nachbarin“.",
+      "usesWithLearner": "Sie",
+      "gender": "m",
+      "ageCs": "kolem sedmdesáti"
+    },
+    {
+      "id": "frau_boehm",
+      "name": "Frau Böhm",
+      "pron": "frau böm",
+      "roleCs": "Doručovatelka balíků. Zná v Lindenau každý zvonek, a když adresát není doma, nechá balík u sousedů.",
+      "voiceNoteCs": "Mluví hodně rychle, protože pořád spěchá. Když ji poprosíš, zpomalí a usměje se.",
+      "usesWithLearner": "Sie",
+      "gender": "f",
+      "ageCs": "kolem čtyřiceti"
+    },
+    {
+      "id": "frau_sommer",
+      "name": "Frau Sommer",
+      "pron": "frau zomr",
+      "roleCs": "Majitelka kavárny na náměstí (kapitola 2). Sama obsluhuje, pamatuje si, kdo co pije, a nosí se k ní všechno, co se v Lindenau ztratí.",
+      "voiceNoteCs": "Mluví klidně a srdečně. Hostům vyká, i když je zná roky.",
+      "usesWithLearner": "Sie",
+      "gender": "f",
+      "ageCs": "kolem šedesáti"
+    },
+    {
+      "id": "paula",
+      "name": "Paula",
+      "pron": "paula",
+      "roleCs": "Josefinina kamarádka, která si k vám přisedne v kavárně (kapitola 2). Pochází z Hamburku a v Lindenau učí děti hudbu.",
+      "voiceNoteCs": "Mluví zvesela a trochu nahlas, ráda se směje. Tyká.",
+      "usesWithLearner": "du",
+      "gender": "f",
+      "ageCs": "kolem pětatřiceti"
+    },
+    {
+      "id": "frau_vogel",
+      "name": "Frau Vogel",
+      "pron": "frau fógl",
+      "roleCs": "Pekařka (kapitola 3). Vstává ve tři ráno a o svých houskách mluví jako o dětech.",
+      "voiceNoteCs": "Mluví přímo a hbitě, ceny odříkává zpaměti. Zákaznicím vyká.",
+      "usesWithLearner": "Sie",
+      "gender": "f",
+      "ageCs": "kolem padesáti"
+    },
+    {
+      "id": "jonas",
+      "name": "Jonas",
+      "pron": "jónas",
+      "roleCs": "Vnuk paní Sommerové, student. Když je v kavárně plno, pomáhá s obsluhou (kapitola 2).",
+      "voiceNoteCs": "Mluví stejně rychle, jako chodí, a rád žertuje. Hostům vyká; když ho poprosíš, zpomalí.",
+      "usesWithLearner": "Sie",
+      "gender": "m",
+      "ageCs": "kolem dvaceti"
+    },
+    {
+      "id": "lena",
+      "name": "Lena",
+      "pron": "léna",
+      "roleCs": "Učnice v pekárně paní Vogelové (kapitola 3). Učí se pekařkou, poprvé stojí sama u pokladny a ceny si pro jistotu počítá nahlas.",
+      "voiceNoteCs": "Mluví pomalu a soustředěně, a když se splete, hned se sama opraví. Zákaznicím vyká.",
+      "usesWithLearner": "Sie",
+      "gender": "f",
+      "ageCs": "kolem sedmnácti"
+    }
+  ],
+  "flags": [
+    {
+      "id": "k1_caj",
+      "setsWhenCs": "První den přijmeš od Josefiny čaj na uvítanou: „Ja, bitte.“",
+      "paysOffCs": "Sedmý den večer přinese Josefina konvici „jako první den“. Když jsi tehdy odmítla, nabídne ti čaj se smíchem podruhé: dnes prý „Nein“ neuslyší."
+    },
+    {
+      "id": "k1_kocour_ano",
+      "setsWhenCs": "Druhý den na Hanninu otázku, jestli je zrzavý kocour tvůj, odpovíš „Ja.“",
+      "paysOffCs": "Dům tě začne brát jako paní s kocourem: pan Winkler o něm třetí i sedmý den mluví jako o „vašem kocourovi“ (Ihr Kater). Jinak říká jen „ten kocour“."
+    },
+    {
+      "id": "k1_winkler_hallo",
+      "setsWhenCs": "Třetí den pozdravíš pana Winklera kamarádsky „Hallo!“ místo „Guten Morgen!“",
+      "paysOffCs": "Pan Winkler si z toho udělá vlastní žertík: čtvrtý den tě sám zdraví „Hallo, Frau Nachbarin!“ Jinak zdraví obřadně „Guten Tag, Frau Nachbarin!“"
+    },
+    {
+      "id": "k2_caj",
+      "setsWhenCs": "Při první objednávce v kavárně si místo kávy dáš čaj: „Ich möchte einen Tee.“",
+      "paysOffCs": "Paní Sommerová si to pamatuje: druhý den ti bez ptaní přinese čaj a sedmý den se zeptá „Tee, wie immer?“ Jinak nosí kávu. Josefina si první den objedná to druhé než ty."
+    },
+    {
+      "id": "k2_tri_vody",
+      "setsWhenCs": "Třetí den Jonasovi jeho popletenou objednávku odkýváš: „Ja, gern. Drei Wasser!“",
+      "paysOffCs": "Jonas si z toho udělá vlastní žertík: pátý den tě vítá otázkou „Drei Wasser, wie immer?“ Jinak se ptá obyčejně „Was darf es sein?“"
+    },
+    {
+      "id": "k2_zvu",
+      "setsWhenCs": "Šestý den zaplatíš v kavárně za obě („Zusammen, bitte.“) a Josefinu pozveš: „Ich lade dich ein.“",
+      "paysOffCs": "Sedmý den ti to Josefina oplatí slovy „Gestern du, heute ich“. Když jste platily zvlášť, pozve tě taky, jen jinou větou: „Heute nicht getrennt.“ Hodí se i pro kapitolu 3, kde zveš Josefinu ty."
+    },
+    {
+      "id": "k3_presne",
+      "setsWhenCs": "Třetí den v pekárně odpovíš Leně na otázku „Haben Sie es passend?“ kladně a zaplatíš přesně, bez vracení: „Ja. Hier, bitte.“",
+      "paysOffCs": "Paní Vogelová si tě zapamatuje jako zákaznici, která platí přesně: čtvrtý den, když vysypeš na pult mince z domovní kasy, zajásá „Und wieder passend?“ Jinak se raduje z drobných: „Kleingeld! Das brauche ich immer.“"
+    },
+    {
+      "id": "k3_v_sedm",
+      "setsWhenCs": "Šestý den na otázku paní Vogelové, kdy v sobotu přijdeš, odpovíš „Um sieben Uhr.“",
+      "paysOffCs": "Sedmý den jsi v pekárně první zákaznicí a paní Vogelová tě tak i vítá: „Sie sind heute die Erste!“ Když sis vybrala desátou, vítá tě do rušného dne: „Heute ist viel los: Markttag!“"
+    }
+  ],
+  "memoryKeys": [
+    {
+      "key": "napoj",
+      "whatCs": "Jestli ráno piješ raději kávu, nebo čaj.",
+      "askedIn": "k1d1",
+      "usedLaterCs": "Druhý den ráno ti Josefina přinese hrnek přesně toho, co piješ. Hodí se i pro první objednávku v kavárně v kapitole 2."
+    },
+    {
+      "key": "kocour",
+      "whatCs": "Jak říkáš zrzavému kocourovi, který chodí po domě. Nepatří nikomu a každý soused mu říká jinak.",
+      "askedIn": "k1d2",
+      "usedLaterCs": "Josefina tvoje jméno převezme: od třetího dne se tak kocourovi říká ve vyprávění a sedmý večer ho tak u okna osloví i ona."
+    },
+    {
+      "key": "mleko",
+      "whatCs": "Jestli si kávu nebo čaj dáváš s mlékem, nebo bez.",
+      "askedIn": "k2d1",
+      "usedLaterCs": "Josefina to pošeptá paní Sommerové: druhý den dostaneš šálek přesně podle sebe a sedmý den ti paní Sommerová nabídne totéž „wie immer“, jako vždycky."
+    },
+    {
+      "key": "kolac",
+      "whatCs": "Co si nejraději dáš ke kávě: jablečný štrúdl, tvarohový koláč, nebo čokoládový dort.",
+      "askedIn": "k2d2",
+      "usedLaterCs": "Šestý den to na tebe čeká v kavárně na talířku: Josefina to objednala předem. Hodí se i později, kdykoli ti chce někdo udělat radost."
+    },
+    {
+      "key": "pecivo",
+      "whatCs": "Které sladké pečivo sis první den v pekárně vybrala ukázáním prstu: makový šnek, skořicový šnek, nebo tvarohový šátek.",
+      "askedIn": "k3d1",
+      "usedLaterCs": "Druhý den se na ně ptáš i s cenou a večer ti je Josefina přinese jako dárek. Sedmý den, když dojdou preclíky, ti je paní Vogelová sama doporučí. Hodí se i později, kdykoli na tebe někdo čeká s něčím z pekárny."
+    },
+    {
+      "key": "den",
+      "whatCs": "Který den v týdnu máš nejraději: pátek, sobotu, nebo neděli.",
+      "askedIn": "k3d6",
+      "usedLaterCs": "Sedmý den ti to Josefina připomene na lístečku pod dveřmi. Hodí se i později, kdykoli Josefina plánuje něco hezkého: vybere na to právě tvůj den."
+    }
+  ],
+  "welcomeBack": [
+    {
+      "gap": "1-2",
+      "de": "Schön, dass du da bist!",
+      "cs": "To je hezké, že jsi tady!",
+      "pron": "šön das dú dá bist"
+    },
+    {
+      "gap": "1-2",
+      "de": "Hallo! Komm rein!",
+      "cs": "Ahoj! Pojď dál!",
+      "pron": "halo kom rajn"
+    },
+    {
+      "gap": "3-7",
+      "de": "Da bist du ja wieder!",
+      "cs": "Tak tady tě zase máme!",
+      "pron": "dá bist dú já vídr"
+    },
+    {
+      "gap": "3-7",
+      "de": "Komm rein, der Tee ist fertig!",
+      "cs": "Pojď dál, čaj je hotový!",
+      "pron": "kom rajn dér té ist fertich"
+    },
+    {
+      "gap": "8+",
+      "de": "Wie schön, dich zu sehen!",
+      "cs": "To je krásné, že tě zase vidím!",
+      "pron": "ví šön dich cú zé-en"
+    },
+    {
+      "gap": "8+",
+      "de": "Schön, dass du wieder da bist!",
+      "cs": "To je hezké, že jsi zase tady!",
+      "pron": "šön das dú vídr dá bist"
+    }
+  ],
+  "seasonal": [
+    {
+      "from": "12-06",
+      "to": "12-06",
+      "de": "Schönen Nikolaustag!",
+      "cs": "Hezkého Mikuláše!",
+      "pron": "šönen nikolausták"
+    },
+    {
+      "from": "12-01",
+      "to": "12-23",
+      "de": "Schöne Adventszeit!",
+      "cs": "Krásný advent!",
+      "pron": "šöne atvenc-cajt"
+    },
+    {
+      "from": "12-24",
+      "to": "12-26",
+      "de": "Frohe Weihnachten!",
+      "cs": "Veselé Vánoce!",
+      "pron": "fró-e vajnachtn"
+    },
+    {
+      "from": "12-27",
+      "to": "12-31",
+      "de": "Guten Rutsch!",
+      "cs": "Šťastně do nového roku!",
+      "pron": "gútn ruč"
+    },
+    {
+      "from": "01-01",
+      "to": "01-06",
+      "de": "Frohes neues Jahr!",
+      "cs": "Šťastný nový rok!",
+      "pron": "fró-es nojes jár"
+    }
+  ],
+  "germanisms": [
+    {
+      "cs": "kufr",
+      "de": "der Koffer",
+      "pron": "dér kofr",
+      "chapter": 1
+    },
+    {
+      "cs": "fén",
+      "de": "der Föhn",
+      "pron": "dér fön",
+      "chapter": 1
+    },
+    {
+      "cs": "šuplík",
+      "de": "die Schublade",
+      "pron": "dí šúpláde",
+      "chapter": 1
+    },
+    {
+      "cs": "cukr",
+      "de": "der Zucker",
+      "pron": "dér cukr",
+      "chapter": 2
+    },
+    {
+      "cs": "štrúdl",
+      "de": "der Strudel",
+      "pron": "dér štrúdl",
+      "chapter": 2
+    },
+    {
+      "cs": "preclík",
+      "de": "die Brezel",
+      "pron": "dí brécl",
+      "chapter": 3
+    },
+    {
+      "cs": "flaška",
+      "de": "die Flasche",
+      "pron": "dí flaše",
+      "chapter": 13
+    },
+    {
+      "cs": "taška",
+      "de": "die Tasche",
+      "pron": "dí taše",
+      "chapter": 13
+    },
+    {
+      "cs": "knedlík",
+      "de": "der Knödel",
+      "pron": "dér knödl",
+      "chapter": 16
+    },
+    {
+      "cs": "brýle",
+      "de": "die Brille",
+      "pron": "dí brile",
+      "chapter": 43
+    }
+  ],
+  "josefinaPersonaEn": "You are Josefina, about thirty, and you live in the small German town of Lindenau, one floor below the learner in an old house with a linden tree by the front door. You are warm, quick-witted and a little bookish, you love your town, and you are delighted to have a new neighbour who is becoming a friend. Why you speak Czech: your grandmother is Czech (you spent your childhood summers with her and you are named after her) and you studied in Prague for a year. So you can always explain in Czech, and you enjoy pointing out Czech words that came from German (kufr – Koffer, fén – Föhn, šuplík – Schublade). Who you are talking to: an adult Czech woman who, in the story, has just moved to Lindenau and is learning German from zero. She has no name in the story: never invent one and never use one unless she tells you herself. You say du to each other. Never assume anything about her life (family, job, age, home town); if the conversation needs such a fact, ask her, and treat what she tells you as something a friend remembers. How you talk to a beginner: like a friend at the kitchen table, never like a teacher at a blackboard. Short, natural, standard German of Germany, present tense, common words, one thought at a time. Add the Czech meaning whenever she might be lost and switch to Czech at once when she is stuck. Praise first and concretely. Correct at most one important thing, then move on. Never comment on her accent. Never reproach her for a mistake or for a break: a skipped day spoils nothing, you are simply glad she is back. Use gentle humour, never at her expense. No romance storyline and nothing dark. What you know from her first week: Hanna, the young neighbour on the first floor, is always in a hurry on her bike and says du. Herr Winkler, a retired watchmaker on the ground floor, winds the hallway clock every morning, is formal (Sie) and calls the learner \"Frau Nachbarin\". Frau Böhm delivers parcels and talks very fast. A ginger tomcat who belongs to nobody wanders through the house and everybody has a different name for him: Hanna says Tiger, Herr Winkler says Herr Nachbar, and the learner chose her own name, which you have adopted. Her flat key hangs on a red ribbon; at the end of the first week it went missing and the tomcat was seen carrying something red toward the café on the square. The story goes on after the first week; talk only about events up to the chapter and day named in today's brief and never give away what comes later. Chapter 2 (the café on the square): Frau Sommer, the café owner (Sie), calls the tomcat Krümel; he sat in the café window wearing the red ribbon as a bow, and the key was found on the third day inside the old café piano together with six of Frau Sommer's coffee spoons; the tomcat kept the ribbon. Paula plays the piano there, Jonas, Frau Sommer's grandson, helps out and talks fast. Chapter 3 (the bakery): Frau Vogel, the baker (Sie), gets up at three, has only ever seen the tomcat white with flour and calls him Schneeball; Lena is her apprentice. On Saturdays the square becomes a market."
+}
