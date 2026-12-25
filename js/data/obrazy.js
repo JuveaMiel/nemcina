@@ -2,12 +2,12 @@
 //
 // Three kinds of pictures: a PORTRAIT of whoever speaks (per cast id), a BACKDROP for where the
 // day happens, and the CAT for the moments that belong to the tomcat. A character without a
-// portrait keeps the backdrop (the screen then shows a small monogram next to the name, see
+// portrait would keep the backdrop (the screen then shows a small monogram next to the name, see
 // js/ui/day-shell.js `speakerLine`). Pure data and pure functions (no DOM), so it runs under Node.
 // The same stills also serve as the fronts of postcards (POHLEDY).
 //
-// The bakery has no painting: its backdrop is a drawing in the app's own language (the bakery
-// house of the town map, lit from inside; img/sceny/pekarna.svg).
+// Every place and every speaking character has a painting (made 2026-12-25 in the style of the
+// first five). Postcards have their own paintings (ids "poh_…", 3:2).
 //
 // The tomcat's photograph shows the key on its red ribbon lying next to him. That is true only
 // in chapter 1. From chapter 2 on the key is lost and then back on its hook, and the ribbon is
@@ -33,11 +33,30 @@ export const OBRAZY = {
   kocour: { src: './img/sceny/kocour.jpg', alt: 'Zrzavý kocour na parapetu, vedle něj klíč na červené stužce', pos: '48% 30%' },
   kocour_zblizka: { src: './img/sceny/kocour.jpg', alt: 'Zrzavý kocour zblízka: spokojeně přivírá oči', pos: '48% 10%', zoom: 1.45, origin: '56% 6%' },
   kavarna: { src: './img/sceny/kavarna.jpg', alt: 'Kavárna paní Sommerové: staré piano, kulaté stolky a vyšívaný polštář v okně', pos: '50% 32%' },
-  pekarna: { src: './img/sceny/pekarna.svg', alt: 'Pekárna paní Vogelové: rozsvícený domek s dřevěným preclíkem ve štítě a chlebem na policích', pos: '50% 22%' },
+  pekarna: { src: './img/sceny/pekarna.jpg', alt: 'Pekárna paní Vogelové: vitrína s preclíky, police s chleby, mosazná pokladna a pytle s moukou u pece', pos: '50% 30%' },
+  byt_rano: { src: './img/sceny/byt_rano.jpg', alt: 'Tvůj podkrovní byt ráno: slunce v okně a na parapetu kouřící hrnek', pos: '50% 50%' },
+  dvorek: { src: './img/sceny/dvorek.jpg', alt: 'Dvorek za domem: lavička, kolo s košíkem a větev lípy', pos: '50% 46%' },
+  namesti: { src: './img/sceny/namesti.jpg', alt: 'Náměstí v Lindenau: lípa s lavičkou, kavárna na rohu a pekárna s dřevěným preclíkem', pos: '50% 40%' },
+  frau_sommer: { src: './img/sceny/frau_sommer.jpg', alt: 'Paní Sommerová v zástěře, s utěrkou přes rameno', pos: '50% 22%' },
+  paula: { src: './img/sceny/paula.jpg', alt: 'Paula s notami v podpaží, směje se', pos: '52% 20%' },
+  jonas: { src: './img/sceny/jonas.jpg', alt: 'Jonas s podnosem a tužkou za uchem', pos: '44% 20%' },
+  frau_vogel: { src: './img/sceny/frau_vogel.jpg', alt: 'Paní Vogelová v pekařské čepici, s košíkem housek', pos: '50% 20%' },
+  lena: { src: './img/sceny/lena.jpg', alt: 'Lena u staré pokladny počítá mince v dlani', pos: '48% 20%' },
+  frau_boehm: { src: './img/sceny/frau_boehm.jpg', alt: 'Paní Böhmová s náručí balíků na schodišti', pos: '50% 20%' },
+  poh_k1_2: { src: './img/sceny/poh_k1_2.jpg', alt: 'Dvorek s kolem: v košíku na řídítkách spí zrzavý kocour', pos: '50% 45%' },
+  poh_k1_3: { src: './img/sceny/poh_k1_3.jpg', alt: 'Kavárna v noci: kocour běží přes náměstí s červenou stužkou', pos: '50% 70%' },
+  poh_k2_2: { src: './img/sceny/poh_k2_2.jpg', alt: 'Staré piano, na klávesách šest lžiček a na stoličce kocour s mašlí', pos: '50% 45%' },
+  poh_k2_3: { src: './img/sceny/poh_k2_3.jpg', alt: 'Bílé stopy tlapek vedou přes náměstí od kavárny k pekárně', pos: '50% 60%' },
+  poh_k3_2: { src: './img/sceny/poh_k3_2.jpg', alt: 'Snídaně na dvorku: prostřený stůl, pytel housek a pod stolem kocour bílý od mouky', pos: '50% 100%' },
+  poh_k3_3: { src: './img/sceny/poh_k3_3.jpg', alt: 'Sobotní trh na náměstí: stánky s jablky, medem a sýry a kocour na cestě k sýrům', pos: '50% 100%' },
 };
 
 /** Cast id → still id. Whoever is missing here has no portrait. @type {Record<string, string>} */
-export const PORTRETY = { josefina: 'josefina', hanna: 'hanna', herr_winkler: 'herr_winkler' };
+export const PORTRETY = {
+  josefina: 'josefina', hanna: 'hanna', herr_winkler: 'herr_winkler',
+  frau_sommer: 'frau_sommer', paula: 'paula', jonas: 'jonas',
+  frau_vogel: 'frau_vogel', lena: 'lena', frau_boehm: 'frau_boehm',
+};
 
 /** The backdrop of a day that DNY does not know. */
 export const VYCHOZI_KULISA = 'byt';
@@ -57,32 +76,32 @@ export const VYCHOZI_KULISA = 'byt';
  */
 export const DNY = {
   k1d1: { kulisa: 'schodiste', zmeny: [{ od: 'Vynesete kufr', kulisa: 'byt' }], kocour: ['Vtom se mezi krabicemi'], hook: 'kocour' },
-  k1d2: { kulisa: 'byt', zmeny: [{ od: 'Scházíte spolu po schodech', kulisa: 'schodiste' }], kocour: ['O nohy se vám otírá', 'Josefina povytáhne obočí', 'Kocour se na tebe podívá'], hook: 'kocour' },
+  k1d2: { kulisa: 'byt_rano', zmeny: [{ od: 'Scházíte spolu po schodech', kulisa: 'schodiste' }], kocour: ['O nohy se vám otírá', 'Josefina povytáhne obočí', 'Kocour se na tebe podívá'], hook: 'kocour' },
   k1d3: { kulisa: 'schodiste', kocour: ['To neříká tobě'] },
-  // the yard has no picture: Hanna at her bicycle is Hanna; the hook („jen kocour mlčí“) is the cat's
-  k1d4: { kulisa: 'schodiste', tvare: [{ od: 'Odpoledne na dvorku', obraz: 'hanna' }], kocour: ['Kocour otevře jedno oko'], hook: 'kocour' },
+  // the whole day happens in the yard; the hook („jen kocour mlčí“) is the cat's
+  k1d4: { kulisa: 'dvorek', kocour: ['Kocour otevře jedno oko'], hook: 'kocour' },
   k1d5: { kulisa: 'schodiste', hook: 'kocour' },
-  k1d6: { kulisa: 'byt', kocour: ['„Bitte!“ odpovíš'] },
+  k1d6: { kulisa: 'byt_rano', kocour: ['„Bitte!“ odpovíš'] },
   k1d7: { kulisa: 'byt', kocour: ['Nahrnete se k oknu'], hook: 'kocour' },
 
-  /* Chapter 2, the café. The painting shows the piano, the tables and the cushion in the window;
-     whoever has no portrait (Frau Sommer, Paula, Jonas, Frau Böhm) speaks in front of it. */
+  /* Chapter 2, the café. The painting shows the piano, the tables and the cushion in the window. */
   k2d1: { kulisa: 'kavarna' },                                   // the hook is about the bow and the missing key: the café, not the cat
   k2d2: { kulisa: 'kavarna' },                                   // the hook is the old piano: it is in the painting
   k2d3: { kulisa: 'kavarna', hook: 'herr_winkler' },             // „Zítra večer dobře poslouchejte, paní sousedko.“
   k2d4: { kulisa: 'byt', hook: 'schodiste' },                    // late evening at home; Josefina yawns on the stairs
   k2d5: { kulisa: 'kavarna', hook: 'josefina' },                 // „Dneska platím já.“
   k2d6: { kulisa: 'kavarna', kocourZblizka: ['Kocour otevře jedno oko'] },
-  k2d7: { kulisa: 'kavarna', hook: 'pekarna' },                  // the white paw prints lead across the square to the bakery
+  k2d7: { kulisa: 'kavarna', hook: 'namesti' },                  // the white paw prints lead across the square to the bakery
 
-  /* Chapter 3, the bakery (the drawn backdrop). */
+  /* Chapter 3, the bakery. */
   k3d1: { kulisa: 'pekarna', kocourZblizka: ['Schneeball znamená'] },   // the flour settles: ginger as ever
   k3d2: { kulisa: 'pekarna' },
   k3d3: { kulisa: 'pekarna' },
-  k3d4: { kulisa: 'pekarna' },
-  k3d5: { kulisa: 'pekarna', hook: 'josefina' },                 // on the bench under the linden she promises a Sunday breakfast
-  k3d6: { kulisa: 'pekarna', hook: 'josefina' },                 // „Půjdeš sama.“
-  k3d7: { kulisa: 'pekarna' },
+  // the house breakfast is laid in the yard; she fetches the rolls from the bakery and carries them back
+  k3d4: { kulisa: 'dvorek', zmeny: [{ od: 'Josefina ode dveří zavolá', kulisa: 'pekarna' }], hook: 'dvorek' },
+  k3d5: { kulisa: 'pekarna', hook: 'namesti' },                  // on the bench under the linden she promises a Sunday breakfast
+  k3d6: { kulisa: 'pekarna', hook: 'namesti' },                  // she stops in the middle of the square: „Půjdeš sama.“
+  k3d7: { kulisa: 'pekarna', hook: 'namesti' },                  // the square has turned into the Saturday market
 };
 
 /**
@@ -90,15 +109,17 @@ export const DNY = {
  * that is missing here keeps its drawn front (js/ui/odmeny.js). A photograph goes on a postcard
  * only when it shows what the title says:
  *   p_k1_1 „Dům pod lípou“: her attic flat; the window shows the square with the lit linden.
- *   p_k1_2 „Dvorek s kolem“ and p_k1_3 „Kavárna v noci“ have no fitting still and stay drawn
- *   (the tomcat photograph belongs to the cat's moments in the scenes, not to the café).
+ *   p_k1_2 „Dvorek s kolem“ and p_k1_3 „Kavárna v noci“ have their own paintings.
  *   p_k2_1 „Kavárna na náměstí“ (POHLEDY_DALSI): the café painting, cropped to the tables by
  *   the window with the embroidered cushion and the square behind the glass.
- *   Every other postcard of chapters 2 and 3 is drawn.
+ *   p_k3_1 „Pekárna pod preclíkem“: the bakery painting, cropped to the shelves and the window
+ *   with the wooden pretzel. The other postcards of chapters 2 and 3 have their own paintings.
  * @type {Record<string, { obraz: string, pos: string }>}
  */
 export const POHLEDY = {
   p_k1_1: { obraz: 'byt', pos: '86% 30%' },
+  p_k1_2: { obraz: 'poh_k1_2', pos: '50% 45%' },
+  p_k1_3: { obraz: 'poh_k1_3', pos: '50% 70%' },
 };
 
 /**
@@ -107,6 +128,11 @@ export const POHLEDY = {
  */
 export const POHLEDY_DALSI = {
   p_k2_1: { obraz: 'kavarna', pos: '78% 34%' },
+  p_k2_2: { obraz: 'poh_k2_2', pos: '50% 45%' },
+  p_k2_3: { obraz: 'poh_k2_3', pos: '50% 60%' },
+  p_k3_1: { obraz: 'pekarna', pos: '60% 16%' },
+  p_k3_2: { obraz: 'poh_k3_2', pos: '50% 100%' },
+  p_k3_3: { obraz: 'poh_k3_3', pos: '50% 100%' },
 };
 
 /** MEMORY key → still shown while Josefina asks (her portrait when missing). */
