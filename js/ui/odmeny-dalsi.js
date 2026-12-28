@@ -1,11 +1,12 @@
-// The drawn rewards of chapters 2 (the café) and 3 (the bakery): five postcards and eight
-// things for the flat, each thing in two variants. Drawn in the same manner as chapter 1's
+// The drawn rewards of chapters 2 (the café), 3 (the bakery) and 4 (the market): five postcards
+// and twelve things for the flat, each thing in two variants. Drawn in the same manner as chapter 1's
 // (js/ui/odmeny.js, which owns the shared pieces and hands them in): small SVG pictures in the
 // design's colours, night blue and warm amber.
 //
 //   postcardsDalsi(tools) → { p_k2_2, p_k2_3, p_k3_1, p_k3_2, p_k3_3 }   (300 × 200 each)
 //   itemsDalsi(tools)     → { i_polstar, i_vesacek, i_talirek, i_zidle,
-//                             i_kosik, i_pokladnicka, i_stul, i_kalendar }  (120 × 120, variants a / b)
+//                             i_kosik, i_pokladnicka, i_stul, i_kalendar,
+//                             i_misa, i_svicka, i_vaha, i_panev }           (120 × 120, variants a / b)
 //
 // „Kavárna na náměstí“ (p_k2_1) is not here: its front is the café painting (js/data/obrazy.js).
 // Every function takes a prefix `u` for its gradient ids, which must be unique on the page.
@@ -34,6 +35,30 @@ const bag = (x, y, w, hgt, fill = '#f3e6cf', fold = '#d9c6a4') => {
   for (let i = 0; i < teeth; i++) top += ` l${n1(t)},${n1(-t * 0.9)} l${n1(t)},${n1(t * 0.9)}`;
   return `<path d="${top} V${y} Z" fill="${fill}"/><path d="M${n1(x + w * 0.68)},${n1(y - hgt + 1)} V${y}" stroke="${fold}" stroke-width="${n1(Math.max(0.8, w * 0.05))}" fill="none"/>`;
 };
+
+/** A candle flame whose foot stands at (x, y); `k` scales it. */
+const flame = (x, y, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M0,-17 C6,-9 6.4,-3 0,0 C-6.4,-3 -6,-9 0,-17 Z" fill="#ffc94a"/><path d="M0,-10 C2.6,-6 2.6,-2.4 0,-1 C-2.6,-2.4 -2.6,-6 0,-10 Z" fill="#fff6d0"/></g>`;
+
+/** The fruit that looks out of the bowl: an apple, a second one and a pear. */
+const FRUIT = `<circle cx="43" cy="52" r="12.5" fill="#c9503e"/><circle cx="38.8" cy="47.4" r="3" fill="#ffffff" opacity=".26"/>
+        <path d="M43,40 C43,36.4 44.8,34.4 47,33.4" stroke="#5c3a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="64" cy="47.4" r="13" fill="#e2a23a"/><circle cx="59.6" cy="42.6" r="3" fill="#ffffff" opacity=".26"/>
+        <path d="M64,35 C64,31.4 65.8,29.4 68,28.4" stroke="#5c3a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M84,30 C88,30 89.6,35 89.4,40 C95,44 96,54 91,61 H76 C71,54 72.6,44 78.4,40 C78.2,35 80,30 84,30 Z" fill="#9db85a"/>
+        <path d="M84,30 C84,27 85,25.4 86.8,24.6" stroke="#5c3a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+const BOWL = 'M20,60 H100 C100,82 84,94 60,94 C36,94 20,82 20,60 Z';
+
+/** White dots round the rim of the enamel pan. */
+const rimDots = Array.from({ length: 16 }, (_, i) => {
+  const a = Math.PI * 2 * i / 16;
+  return `<circle cx="${n1(52 + 33 * Math.cos(a))}" cy="${n1(60.4 + 25.2 * Math.sin(a))}" r="1.5"/>`;
+}).join('');
+
+/** The ticks round the dial of the kitchen scale. */
+const dialTicks = Array.from({ length: 12 }, (_, i) => {
+  const a = Math.PI * 2 * i / 12;
+  return `M${n1(60 + 12 * Math.cos(a))},${n1(74 + 12 * Math.sin(a))} L${n1(60 + 14.4 * Math.cos(a))},${n1(74 + 14.4 * Math.sin(a))}`;
+}).join(' ');
 
 /**
  * @param {{ cat: (fill: string, extra?: string) => string, stars: (pts: number[][]) => string,
@@ -480,6 +505,113 @@ export function itemsDalsi({ halo, cat, LEAF }) {
         <g fill="#e6dfd0">${Array.from({ length: 4 }, (_, r) => Array.from({ length: 7 }, (_, c) => `<rect x="${n1(31.4 + c * 8.4)}" y="${n1(67 + r * 9.4)}" width="6.2" height="6.2" rx="1"/>`).join('')).join('')}</g>
         <g fill="#c9a08e">${Array.from({ length: 4 }, (_, r) => `<rect x="${n1(31.4 + 6 * 8.4)}" y="${n1(67 + r * 9.4)}" width="6.2" height="6.2" rx="1"/>`).join('')}</g>
         <circle cx="76.5" cy="88.9" r="5.6" fill="none" stroke="#c9503e" stroke-width="1.6"/>`,
+    },
+
+    /* ——— chapter 4, the market ——— */
+
+    i_misa: {
+      /* cream ceramic with a blue rim */
+      a: (u) => `${halo(u)}
+        ${shadow(60, 98, 36, 5)}
+        <defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#dccfb6"/></linearGradient></defs>
+        ${FRUIT}
+        <path d="${BOWL}" fill="url(#${u}m)"/>
+        <path d="M20,60 H100" stroke="#4a6fc8" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M24,68 C27,76 32,82 39,86" stroke="#4a6fc8" stroke-width="1.4" fill="none" opacity=".5" stroke-linecap="round"/>
+        <path d="M31,70 C35,81 44,87 55,88.6" stroke="#ffffff" stroke-width="2.2" fill="none" opacity=".7" stroke-linecap="round"/>
+        <rect x="45" y="93" width="30" height="4.4" rx="2.2" fill="#d6c9b0"/>`,
+      /* turned wood, honey brown */
+      b: (u) => `${halo(u)}
+        ${shadow(60, 98, 36, 5)}
+        <defs><linearGradient id="${u}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dba55c"/><stop offset="1" stop-color="#9c5f28"/></linearGradient><clipPath id="${u}k"><path d="${BOWL}"/></clipPath></defs>
+        ${FRUIT}
+        <path d="${BOWL}" fill="url(#${u}m)"/>
+        <g clip-path="url(#${u}k)" fill="none" stroke="#7a4722" stroke-width="1.1" opacity=".5" stroke-linecap="round">
+          <path d="M18,68 C40,74 80,74 102,68 M22,77 C42,84 78,84 98,77 M32,86 C46,91 74,91 88,86"/>
+        </g>
+        <path d="M20,60 H100" stroke="#f0c98a" stroke-width="3.4" stroke-linecap="round"/>
+        <rect x="45" y="93" width="30" height="4.4" rx="2.2" fill="#7a4722"/>`,
+    },
+
+    i_svicka: {
+      /* rolled from a sheet of beeswax: the honeycomb shows */
+      a: (u) => `${halo(u)}
+        ${shadow(60, 101, 28, 4.4)}
+        <defs><linearGradient id="${u}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e3aa3c"/><stop offset=".5" stop-color="#f7d272"/><stop offset="1" stop-color="#c98f2c"/></linearGradient>
+        <clipPath id="${u}k"><rect x="46" y="42" width="28" height="56" rx="3"/></clipPath>
+        <radialGradient id="${u}f"><stop offset="0" stop-color="#fff6c8" stop-opacity=".85"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="60" cy="28" r="24" fill="url(#${u}f)"/>
+        <ellipse cx="60" cy="98" rx="27" ry="5.2" fill="#e6ddcc"/><ellipse cx="60" cy="97" rx="20" ry="3.4" fill="#f6f0e2"/>
+        <rect x="46" y="42" width="28" height="56" rx="3" fill="url(#${u}w)"/>
+        <g clip-path="url(#${u}k)" stroke="#a8721c" stroke-width="1" opacity=".5">
+          ${Array.from({ length: 13 }, (_, i) => `<path d="M${46 + i * 7 - 56},98 L${46 + i * 7},42 M${46 + i * 7 - 56},42 L${46 + i * 7},98"/>`).join('')}
+        </g>
+        <path d="M60,42 V36" stroke="#3a2a1c" stroke-width="1.7" stroke-linecap="round"/>
+        ${flame(60, 36)}`,
+      /* poured into an empty honey jar, twine round the neck */
+      b: (u) => `${halo(u)}
+        ${shadow(60, 101, 30, 4.6)}
+        <defs><linearGradient id="${u}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0b8"/><stop offset="1" stop-color="#e7a738"/></linearGradient>
+        <radialGradient id="${u}f"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient></defs>
+        <circle cx="60" cy="54" r="34" fill="url(#${u}f)"/>
+        <path d="M38,46 Q38,40 44,40 H76 Q82,40 82,46 V92 Q82,99 75,99 H45 Q38,99 38,92 Z" fill="#dfeaf2" opacity=".3"/>
+        <path d="M40.4,70 H79.6 V92 Q79.6,96.6 75,96.6 H45 Q40.4,96.6 40.4,92 Z" fill="url(#${u}w)"/>
+        <path d="M60,70 V64" stroke="#3a2a1c" stroke-width="1.6" stroke-linecap="round"/>
+        ${flame(60, 64, 0.8)}
+        <path d="M38,46 Q38,40 44,40 H76 Q82,40 82,46 V92 Q82,99 75,99 H45 Q38,99 38,92 Z" fill="none" stroke="#eef4f8" stroke-width="2" opacity=".85"/>
+        <rect x="41" y="33" width="38" height="7.4" rx="2.6" fill="none" stroke="#eef4f8" stroke-width="2" opacity=".85"/>
+        <path d="M44.6,48 V88" stroke="#ffffff" stroke-width="2.6" opacity=".5" stroke-linecap="round"/>
+        <g fill="none" stroke="#c9a06a" stroke-linecap="round"><path d="M39,42.6 H81" stroke-width="2.2"/><path d="M60,43 c-7,-6 -12,2 -5,4 M60,43 c7,-6 12,2 5,4 M60,43 l-3.4,9 M60,43 l3.4,9" stroke-width="1.7"/></g>`,
+    },
+
+    i_vaha: {
+      /* cream enamel, a dial with a red pointer, a brass pan on top */
+      a: (u) => `${halo(u)}
+        ${shadow(60, 101, 36, 5)}
+        <defs><linearGradient id="${u}e" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d6cbb2"/></linearGradient></defs>
+        <circle cx="52" cy="26" r="8" fill="#c9503e"/><circle cx="67" cy="27" r="7.4" fill="#9db85a"/>
+        <path d="M34,98 L40,55 Q41,50 46,50 H74 Q79,50 80,55 L86,98 Z" fill="url(#${u}e)"/>
+        <rect x="30" y="95" width="60" height="5.4" rx="2.7" fill="#8f3f3a"/>
+        <rect x="56" y="42" width="8" height="9" fill="#b9ae96"/>
+        <path d="M26,32 H94 C92,40 82,43.4 60,43.4 C38,43.4 28,40 26,32 Z" fill="#e2b356"/>
+        <path d="M26,32 H94" stroke="#f6dc9a" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="60" cy="74" r="16.6" fill="#fffdf8" stroke="#8f3f3a" stroke-width="2.4"/>
+        <path d="${dialTicks}" stroke="#1d1538" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
+        <path d="M60,74 L68.4,63.6" stroke="#c9503e" stroke-width="2.2" stroke-linecap="round"/><circle cx="60" cy="74" r="2.4" fill="#1d1538"/>`,
+      /* the old balance: two brass pans, an apple against two weights */
+      b: (u) => `${halo(u)}
+        ${shadow(60, 102, 38, 4.6)}
+        <rect x="30" y="94" width="60" height="7.4" rx="2.6" fill="#7a4c2e"/><path d="M33,94 H87" stroke="#a8703f" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M56.6,94 L58.4,36 H61.6 L63.4,94 Z" fill="#c9973f"/>
+        <path d="M24,42 L96,36" stroke="#e2b356" stroke-width="3.6" stroke-linecap="round"/>
+        <circle cx="60" cy="39" r="4.6" fill="#f0c766"/>
+        <path d="M24,42 L12,68 M24,42 L36,68 M96,36 L84,60 M96,36 L108,60" stroke="#c9973f" stroke-width="1.2" fill="none"/>
+        <circle cx="24" cy="61.4" r="7.4" fill="#c9503e"/><path d="M24,54 C24,51.6 25.2,50.4 26.6,49.8" stroke="#5c3a22" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M9,68 H39 C37,76.4 31,79.6 24,79.6 C17,79.6 11,76.4 9,68 Z" fill="#e2b356"/><path d="M9,68 H39" stroke="#f6dc9a" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="89.6" y="51" width="6.4" height="9" rx="1.2" fill="#6b5a4a"/><rect x="91.4" y="48.6" width="2.8" height="3" rx=".8" fill="#6b5a4a"/><rect x="97.6" y="54.4" width="5" height="5.6" rx="1" fill="#6b5a4a"/>
+        <path d="M81,60 H111 C109,68.4 103,71.6 96,71.6 C89,71.6 83,68.4 81,60 Z" fill="#e2b356"/><path d="M81,60 H111" stroke="#f6dc9a" stroke-width="1.8" stroke-linecap="round"/>`,
+    },
+
+    i_panev: {
+      /* cast iron with a wooden handle; the first potato pancake is in */
+      a: (u) => `${halo(u)}
+        ${shadow(56, 93, 42, 6, 0.4)}
+        <path d="M80,74 L106,97" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/><circle cx="103.4" cy="94.6" r="1.7" fill="#5c3a22"/>
+        <path d="M74,69 L85,78.4" stroke="#2b2733" stroke-width="9.4" stroke-linecap="round"/>
+        <ellipse cx="52" cy="60" rx="36" ry="28" fill="#2b2733"/>
+        <ellipse cx="52" cy="61.4" rx="29.6" ry="22" fill="#3c3746"/>
+        <ellipse cx="52" cy="62.4" rx="17" ry="12" fill="#d9942f"/><ellipse cx="50.4" cy="60.6" rx="12" ry="7.6" fill="#f1c25e" opacity=".85"/>
+        <path d="M43,58 l3,2 M52,64 l3.4,1 M56,57 l2.4,2.2" stroke="#b57420" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M22,48 C26,39 36,34.6 47,33.6" stroke="#77718a" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>`,
+      /* red enamel with white dots; a fried egg from Greta's hens */
+      b: (u) => `${halo(u)}
+        ${shadow(56, 93, 42, 6, 0.4)}
+        <path d="M76,71 L106,97" stroke="#c9503e" stroke-width="9" stroke-linecap="round"/><circle cx="103" cy="94.4" r="2.2" fill="#fffaf0"/>
+        <ellipse cx="52" cy="60" rx="36" ry="28" fill="#c9503e"/>
+        <g fill="#fffaf0">${rimDots}</g>
+        <ellipse cx="52" cy="61.4" rx="29.6" ry="22" fill="#fffaf0"/><ellipse cx="52" cy="62.6" rx="27" ry="19.6" fill="#f3ecdc"/>
+        <path d="M38,60 C36,52 46,48 53,51 C60,47 70,53 67,61 C71,68 62,74 54,71 C46,75 36,69 38,60 Z" fill="#ffffff"/>
+        <circle cx="53" cy="61" r="6.6" fill="#f2b632"/><circle cx="50.8" cy="58.8" r="1.8" fill="#ffffff" opacity=".6"/>`,
     },
   };
 }

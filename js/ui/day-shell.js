@@ -131,7 +131,7 @@ export function audioRow(app, text, { first = 'Přehrát', who } = {}) {
  * name („Ich heiße …“) never starts a line by itself: it stays with the word before it. Quotes
  * inside the sentence („Und was ist „das da“?“) become single ones, as German sets them.
  */
-export const quoted = (text) => `„${String(text ?? '').trim().replace(/ (?=…)/g, '\u00a0').replace(/„([^„“]*)“/g, '‚$1‘')}“`;
+export const quoted = (text) => `„${String(text ?? '').trim().replace(/ (?=…)/g, '\u00a0').replace(/(\p{L})-(?=\p{Lu})/gu, '$1-\u2060').replace(/„([^„“]*)“/g, '‚$1‘')}“`;
 
 /** A word or two said on their own („mit Milch“) as an exclamation: the first letter grows. */
 export const exclaimed = (text) => { const s = String(text ?? '').trim(); return s.charAt(0).toUpperCase() + s.slice(1) + '!'; };

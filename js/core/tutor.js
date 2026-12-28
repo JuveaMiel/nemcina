@@ -113,6 +113,7 @@ const PLACE_EN = {
   byt: 'the old house under the linden: her new flat and her neighbours',
   kavarna: 'Frau Sommer\'s café on the square',
   pekarna: 'Frau Vogel\'s bakery on the square',
+  trh: 'the weekly market on the square: Greta\'s honey, Frau Keller\'s cheese, Herr Hartmann\'s vegetables',
 };
 
 /**
@@ -126,6 +127,8 @@ const STORY_FACT_CS = {
   kolac: 'Ke kávě má nejraději',
   pecivo: 'V pekárně si poprvé vybrala',
   den: 'Její nejmilejší den v týdnu je',
+  tip: 'Než se ukázalo, že budou bramboráky, hádala, že se bude vařit',
+  puffer: 'Bramboráky má nejraději',
 };
 
 /** One remembered thing as a line for the prompt; "" when there is nothing to say. */

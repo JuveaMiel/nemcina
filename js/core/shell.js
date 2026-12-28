@@ -172,6 +172,8 @@ export const MEMORY_CS = {
   kolac: 'Ke kávě máš nejraději',
   pecivo: 'V pekárně sis vybrala',
   den: 'Tvůj nejmilejší den je',
+  tip: 'Hádala jsi, že se bude vařit',
+  puffer: 'Bramboráky máš nejraději',
 };
 
 /**

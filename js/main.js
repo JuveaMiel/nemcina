@@ -11,7 +11,7 @@ import { applyAmbience } from './ui/vzhled.js';
 import { h, icon } from './ui/dom.js';
 
 /** The written chapters, in order. A new chapter is one more file here. */
-const CHAPTER_FILES = ['kapitola-1.json', 'kapitola-2.json', 'kapitola-3.json'];
+const CHAPTER_FILES = ['kapitola-1.json', 'kapitola-2.json', 'kapitola-3.json', 'kapitola-4.json'];
 
 /* 1. Keys handed over by QR code: before anything else reads the address or the store. */
 const keysImported = importKeysFromLocation(store, window.location, window.history);

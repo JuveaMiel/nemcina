@@ -6,8 +6,10 @@
 // js/ui/day-shell.js `speakerLine`). Pure data and pure functions (no DOM), so it runs under Node.
 // The same stills also serve as the fronts of postcards (POHLEDY).
 //
-// Every place and every speaking character has a painting (made 2026-12-25 in the style of the
-// first five). Postcards have their own paintings (ids "poh_…", 3:2).
+// Every place and every speaking character of chapters 1–3 has a painting (made 2026-12-25 in
+// the style of the first five). Postcards have their own paintings (ids "poh_…", 3:2).
+// Chapter 4 (the market) has no paintings of its own yet: its days play in front of the stills
+// that fit best, its three new characters show a monogram, and two of its postcards are drawn.
 //
 // The tomcat's photograph shows the key on its red ribbon lying next to him. That is true only
 // in chapter 1. From chapter 2 on the key is lost and then back on its hook, and the ribbon is
@@ -49,6 +51,14 @@ export const OBRAZY = {
   poh_k2_3: { src: './img/sceny/poh_k2_3.jpg', alt: 'Bílé stopy tlapek vedou přes náměstí od kavárny k pekárně', pos: '50% 60%' },
   poh_k3_2: { src: './img/sceny/poh_k3_2.jpg', alt: 'Snídaně na dvorku: prostřený stůl, pytel housek a pod stolem kocour bílý od mouky', pos: '50% 100%' },
   poh_k3_3: { src: './img/sceny/poh_k3_3.jpg', alt: 'Sobotní trh na náměstí: stánky s jablky, medem a sýry a kocour na cestě k sýrům', pos: '50% 100%' },
+  /* chapter 4, the market */
+  trh: { src: './img/sceny/trh.jpg', alt: 'Trh na náměstí: stánek se sýry, bedny jablek a brambor, sklenice medu a před sýry kocour bílý od mouky', pos: '42% 40%' },
+  kuchyne: { src: './img/sceny/kuchyne.jpg', alt: 'Josefinina kuchyně večer: na stole košík jablek a hrušek, med, vajíčka a starý sešit s recepty', pos: '50% 45%' },
+  zahrada: { src: './img/sceny/zahrada.jpg', alt: 'Gretina zahrada: tři barevné úly, kurník, slepice v trávě a u branky stolek s medem a vajíčky', pos: '50% 40%' },
+  poh_k4_3: { src: './img/sceny/poh_k4_3.jpg', alt: 'Večer na dvorku: dlouhý stůl s pánví bramboráků, světýlka nad hlavou a pod stolem kocour s preclíkem', pos: '50% 60%' },
+  greta: { src: './img/sceny/greta.jpg', alt: 'Greta ve včelařském klobouku, v rukou sklenici medu', pos: '50% 20%' },
+  frau_keller: { src: './img/sceny/frau_keller.jpg', alt: 'Paní Kellerová v modrém šátku podává na noži plátek sýra', pos: '50% 20%' },
+  herr_hartmann: { src: './img/sceny/herr_hartmann.jpg', alt: 'Pan Hartmann v placaté čepici podává červené jablko', pos: '50% 20%' },
 };
 
 /** Cast id → still id. Whoever is missing here has no portrait. @type {Record<string, string>} */
@@ -56,7 +66,13 @@ export const PORTRETY = {
   josefina: 'josefina', hanna: 'hanna', herr_winkler: 'herr_winkler',
   frau_sommer: 'frau_sommer', paula: 'paula', jonas: 'jonas',
   frau_vogel: 'frau_vogel', lena: 'lena', frau_boehm: 'frau_boehm',
+  greta: 'greta', frau_keller: 'frau_keller', herr_hartmann: 'herr_hartmann',
 };
+
+/* Chapter 4's rooms: the painting when there is one, else the nearest still. */
+const OBRAZ_KUCHYNE = OBRAZY.kuchyne ? 'kuchyne' : 'byt';
+const OBRAZ_ZAHRADA = OBRAZY.zahrada ? 'zahrada' : 'dvorek';
+const OBRAZ_DVOREK_VECER = OBRAZY.poh_k4_3 ? 'poh_k4_3' : 'dvorek';
 
 /** The backdrop of a day that DNY does not know. */
 export const VYCHOZI_KULISA = 'byt';
@@ -102,6 +118,16 @@ export const DNY = {
   k3d5: { kulisa: 'pekarna', hook: 'namesti' },                  // on the bench under the linden she promises a Sunday breakfast
   k3d6: { kulisa: 'pekarna', hook: 'namesti' },                  // she stops in the middle of the square: „Půjdeš sama.“
   k3d7: { kulisa: 'pekarna', hook: 'namesti' },                  // the square has turned into the Saturday market
+
+  /* Chapter 4, the market. "kuchyne" (Josefina's kitchen), "zahrada" (Greta's garden) and
+     "poh_k4_3" (the yard on Friday evening) were painted on 2026-12-28. */
+  k4d1: { kulisa: 'trh' },                                       // Saturday: honey, cheese and vegetable stalls
+  k4d2: { kulisa: OBRAZ_KUCHYNE },                               // Sunday at Josefina's kitchen table
+  k4d3: { kulisa: OBRAZ_ZAHRADA },                               // Greta's garden at the edge of town
+  k4d4: { kulisa: OBRAZ_KUCHYNE },                               // the blind tasting
+  k4d5: { kulisa: 'trh' },                                       // the small Wednesday market
+  k4d6: { kulisa: OBRAZ_KUCHYNE, zmeny: [{ od: 'Bez oleje se bramborák neusmaží', kulisa: 'schodiste' }] },   // down the stairs for oil
+  k4d7: { kulisa: OBRAZ_DVOREK_VECER },                          // the feast in the yard
 };
 
 /**
@@ -133,6 +159,9 @@ export const POHLEDY_DALSI = {
   p_k3_1: { obraz: 'pekarna', pos: '60% 16%' },
   p_k3_2: { obraz: 'poh_k3_2', pos: '50% 100%' },
   p_k3_3: { obraz: 'poh_k3_3', pos: '50% 100%' },
+  p_k4_1: { obraz: 'trh', pos: '42% 40%' },
+  p_k4_2: { obraz: 'zahrada', pos: '50% 40%' },
+  p_k4_3: { obraz: 'poh_k4_3', pos: '50% 60%' },
 };
 
 /** MEMORY key → still shown while Josefina asks (her portrait when missing). */

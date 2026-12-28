@@ -107,6 +107,7 @@ export function vazby(text) {
     .replace(/„… (?=\S)/g, '„…\u00a0')
     .replace(/…(?=\p{L})/gu, '…\u2060')
     .replace(/\p{L}+(?:-\p{L}+){2,}/gu, (word) => word.replace(/-/g, '-\u2060'))
+    .replace(/(\p{L})-(?=\p{Lu})/gu, '$1-\u2060')   // a German compound name („Käse-Keller“) stays whole
     .replace(/(\d)([–-])(?=\d)/g, '$1$2\u2060');
 }
 

@@ -1,0 +1,2814 @@
+{
+  "id": "k4",
+  "n": 4,
+  "placeId": "trh",
+  "titleCs": "Trh",
+  "titleDe": "Der Markt",
+  "titlePron": "dér markt",
+  "introCs": "V sobotu vyrostou na náměstí stánky s pruhovanými plachtami: sýry, med, bedny jablek a zelený traktor plný zeleniny. Josefina bere do ruky veliký prázdný košík a slibuje, že se bude vařit. Co, to neprozradí: máš na to přijít sama, až ochutnáš půlku trhu.",
+  "canDoCs": [
+    "Pojmenuješ běžné ovoce a zeleninu, i se členem a v množném čísle.",
+    "Řekneš si o kilo, půl kila, sto gramů nebo o pár kusů.",
+    "Zeptáš se, jestli něco mají, co je čerstvé a kolik to stojí.",
+    "Řekneš, co potřebuješ, co chybí a co nechceš.",
+    "Požádáš o ochutnávku, pochválíš ji a sama ji nabídneš."
+  ],
+  "placeArtPrompt": "The weekly market on the cobbled square of a small German town on a Saturday morning: stalls under striped awnings, a cheese stall with wheels and wedges of cheese, a vegetable stall with crates of apples, pears, tomatoes, onions and potatoes beside an old green tractor, a small honey-and-eggs stall with jars and egg trays, an old market scale, a big empty wicker basket on the cobbles, a linden tree and the bakery with its wooden pretzel sign in the background, a cat dusted white with flour waiting in front of the cheese stall, bright morning light. Cosy hand-painted watercolour feel. No people.",
+  "cast": [
+    "josefina",
+    "greta",
+    "frau_keller",
+    "herr_hartmann",
+    "hanna",
+    "herr_winkler",
+    "paula",
+    "frau_vogel"
+  ],
+  "days": [
+    {
+      "id": "k4d1",
+      "n": 1,
+      "titleCs": "Půlka trhu na ochutnání",
+      "recapCs": "Je sobota ráno. Před chvílí jsi sama nakoupila v pekárně a náměstí se mezitím proměnilo v trh. Josefina vzala do ruky veliký prázdný košík a oznámila: „Heute kochen wir!“ Co se bude vařit, to ti neprozradila.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Majitelka stánku s medem se právě vrátila s kávou. Je to Greta, Josefinina kamarádka, a té zástěře o tři čísla větší se směje ještě teď. Josefina ji nacpala na dno košíku, aby nepřekážela. Greta ti podává ruku, která voní medem."
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Hallo! Ich bin Greta. Wir sagen du, okay?",
+            "cs": "Ahoj! Já jsem Greta. Budeme si tykat, jo?",
+            "pron": "halo ich bin gréta vír zágn dú oké"
+          },
+          {
+            "t": "say",
+            "sid": "k1d2s3",
+            "promptCs": "Tykání ti nabídla hned první větou: mezi kamarádkami kamarádek to tak chodí. Odpověz jí: Freut mich!"
+          },
+          {
+            "t": "n",
+            "cs": "U stánku se sýry postává hlouček lidí a úplně vpředu sedí {mem:kocour}, bílý od mouky až po uši, a nespouští oči z pultu. Sýrařka má na zástěře vyšito „Käse-Keller“: jmenuje se totiž Kellerová."
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Na trhu se nejdřív ochutnává! Skoro u každého stánku ti dají kousek zkusit, stačí se zeptat: „Darf ich probieren?“ Smím ochutnat? A ještě něco: lístky s pořadovými čísly tu nejsou. Když se paní Kellerová zeptá „Wer ist dran?“, kdo je na řadě, ozveš se sama: „Ich bin dran.“"
+          },
+          {
+            "t": "l",
+            "who": "frau_keller",
+            "de": "Wer ist dran? Ah, Brezel! Heute ohne?",
+            "cs": "Kdo je na řadě? Á, Brezel! Dneska bez?",
+            "pron": "vér ist dran á brécl hojte óne"
+          },
+          {
+            "t": "say",
+            "sid": "k4d1s3",
+            "promptCs": "Kocour dostane kostičku sýra. „Brezel“ je preclík. Proč mu tak říká a bez čeho dnes přišel? To neví ani Josefina. Paní Kellerová se rozhlíží po dalším zákazníkovi a ti před tebou si jen povídají. Ozvi se: Ich bin dran."
+          },
+          {
+            "t": "say",
+            "sid": "k4d1s1",
+            "promptCs": "Paní Kellerová ukáže nožem na veliký zlatý bochník: „Bergkäse!“ Horský sýr. Než kývneš, zeptej se: Darf ich probieren?"
+          },
+          {
+            "t": "say",
+            "sid": "k4d1s2",
+            "promptCs": "„Natürlich!“ Na špičce nože ti podá tenký plátek. „Und? Schmeckt es Ihnen?“ Tak co, chutná vám? Sýr voní po ořeších a rozplývá se na jazyku. „Lecker“ už umíš, tohle je ještě o stupínek výš: Köstlich!"
+          },
+          {
+            "t": "say",
+            "sid": "k4d1s4",
+            "promptCs": "Josefina kývá, ať kousek vezmeš do košíku. Sýr se kupuje na gramy. Řekni si o sto: Hundert Gramm Käse, bitte."
+          },
+          {
+            "t": "c",
+            "id": "k4d1c1",
+            "promptCs": "Paní Kellerová ukrojí klínek, položí ho na váhu a zvedne obočí: „Darf es etwas mehr sein?“ Smí toho být trochu víc? Tuhle otázku uslyšíš na trhu u každé váhy. Ručička ukazuje 130 gramů. Co odpovíš?",
+            "options": [
+              {
+                "id": "a",
+                "de": "Ja, gern.",
+                "cs": "Ano, ráda.",
+                "pron": "já gern",
+                "sets": "k4_vic_syra",
+                "then": [
+                  {
+                    "t": "l",
+                    "who": "frau_keller",
+                    "de": "Wunderbar! Drei Euro zehn, bitte.",
+                    "cs": "Báječné! Tři eura deset, prosím.",
+                    "pron": "vundrbár draj ojro cén bite"
+                  },
+                  {
+                    "t": "n",
+                    "cs": "Celý klínek putuje do košíku. Paní Kellerová na tebe mrkne: zákaznici, která se nebojí říct „ano“, si bude pamatovat."
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "de": "Nein, danke.",
+                "cs": "Ne, děkuju.",
+                "pron": "najn danke",
+                "sets": null,
+                "then": [
+                  {
+                    "t": "n",
+                    "cs": "Paní Kellerová odkrojí z klínku tenký proužek a ručička se zastaví přesně na stovce. Proužek zmizí pod pultem, kde už čeká {mem:kocour}."
+                  },
+                  {
+                    "t": "l",
+                    "who": "frau_keller",
+                    "de": "Genau hundert Gramm. Zwei Euro vierzig, bitte.",
+                    "cs": "Přesně sto gramů. Dvě eura čtyřicet, prosím.",
+                    "pron": "genau hundrt gram cvaj ojro fircich bite"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "t": "say",
+            "sid": "k4d1s5",
+            "promptCs": "U vedlejšího stánku voní jablka. Zelinář, pan Hartmann, ti beze slova podává půlku jablka. „Süß“ je sladký, „sauer“ kyselý. Než se zakousneš, zeptej se: Ist der Apfel süß oder sauer?"
+          },
+          {
+            "t": "l",
+            "who": "herr_hartmann",
+            "de": "Süß! Mein bester Apfel. Probieren Sie!",
+            "cs": "Sladké! Moje nejlepší jablko. Ochutnejte!",
+            "pron": "züs majn bestr apfl probírn zí"
+          },
+          {
+            "t": "say",
+            "sid": "k2d5s5",
+            "promptCs": "Jablko křupne a je opravdu sladké. Pochval ho, jak to umíš z kavárny: Das ist sehr lecker!"
+          }
+        ],
+        "hookCs": "Josefina si nechá do košíku navážit kilo jablek a přidá dvě hrušky. Pak se nakloní k panu Hartmannovi a něco mu pošeptá. Ten zavrtí hlavou: „Leider aus! Am Mittwoch wieder.“ Bohužel došly, zase ve středu. Co došlo, to jsi neslyšela. A Gretě před chvílí došla vejce: „Kommt am Montag in meinen Garten!“ Přijďte v pondělí ke mně na zahradu. Josefina se podívá do poloprázdného košíku a pokrčí rameny: „Heute kochen wir … nicht. Am Freitag!“ Vařit se bude až v pátek. Ale co? A proč říká paní Kellerová kocourovi Preclík?"
+      },
+      "sentences": [
+        {
+          "id": "k4d1s1",
+          "de": "Darf ich probieren?",
+          "cs": "Můžu ochutnat?",
+          "pron": "darf ich probírn",
+          "cueCs": "Na pultě leží sýr, který neznáš, a nechceš kupovat naslepo. Zeptej se, jestli smíš ochutnat.",
+          "chunks": [
+            "Darf",
+            "ich",
+            "probieren?"
+          ],
+          "noteCs": "„Darf ich …?“ je zdvořilé „smím …?“. Na trhu se ochutnává běžně a trhovci dávají rádi.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d1s2",
+          "de": "Köstlich!",
+          "cs": "Výborné!",
+          "pron": "köstlich",
+          "cueCs": "Ochutnala jsi na trhu kousek sýra a je lepší, než jsi čekala. Pochval ho jedním slovem.",
+          "chunks": [
+            "Köstlich!"
+          ],
+          "noteCs": "O stupínek silnější než „lecker“. Hlásku ö znáš z „Brötchen“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d1s3",
+          "de": "Ich bin dran.",
+          "cs": "Jsem na řadě.",
+          "pron": "ich bin dran",
+          "cueCs": "U stánku nestojí fronta, jen hlouček lidí. Prodavačka se ptá: „Wer ist dran?“ Na řadě jsi ty.",
+          "chunks": [
+            "Ich",
+            "bin",
+            "dran."
+          ],
+          "noteCs": "Na trhu se nestojí v zástupu a lístky s čísly tu nejsou. Kdo je na řadě, ozve se sám.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d1s4",
+          "de": "Hundert Gramm Käse, bitte.",
+          "cs": "Sto gramů sýra, prosím.",
+          "pron": "hundrt gram kéze bite",
+          "cueCs": "Sýr ti chutná, ale celý bochník nepotřebuješ. Řekni si o sto gramů.",
+          "chunks": [
+            "Hundert",
+            "Gramm",
+            "Käse,",
+            "bitte."
+          ],
+          "noteCs": "„Gramm“ se po čísle nemění, stejně jako „Euro“: hundert Gramm, zwei Euro.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k4d1s5",
+          "de": "Ist der Apfel süß oder sauer?",
+          "cs": "Je to jablko sladké, nebo kyselé?",
+          "pron": "ist dér apfl züs ódr zaur",
+          "cueCs": "Zelinář ti podává jablko, které neznáš. Než ho koupíš, zeptej se, jestli je sladké, nebo kyselé.",
+          "chunks": [
+            "Ist",
+            "der",
+            "Apfel",
+            "süß",
+            "oder",
+            "sauer?"
+          ],
+          "noteCs": "„süß“ je sladký, „sauer“ kyselý. A jablko je v němčině rodu mužského: der Apfel.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d1s1",
+          "distractors": [
+            "Kann ich mit Karte zahlen?",
+            "Was empfehlen Sie?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d1s5",
+          "extra": [
+            "Käse",
+            "sehr"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d1s2",
+          "distractorsCs": [
+            "Škoda!",
+            "Nápodobně!"
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Wer ist dran?",
+          "cs": "Kdo je na řadě?",
+          "pron": "vér ist dran",
+          "who": "frau_keller",
+          "options": [
+            {
+              "de": "Ich bin dran.",
+              "cs": "Jsem na řadě.",
+              "pron": "ich bin dran",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Ich bin neu hier.",
+              "cs": "Jsem tady nová.",
+              "pron": "ich bin noj hír",
+              "ok": false,
+              "whyCs": "To je pravda, jenže paní Kellerová se ptá, kdo je na řadě. Ozvi se: „Ich bin dran.“"
+            },
+            {
+              "de": "Ich bin müde.",
+              "cs": "Jsem unavená.",
+              "pron": "ich bin müde",
+              "ok": false,
+              "whyCs": "Po ránu na trhu? Paní Kellerová chce vědět, kdo je na řadě: „Ich bin dran.“"
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d1s4",
+          "extra": [
+            "Euro",
+            "ein"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d1s3"
+        }
+      ],
+      "talk": {
+        "goalCs": "Trh skončil, ale Josefina si na kuchyňském stole otevřela vlastní stánek. Ozvi se, že jsi na řadě, ochutnej, pochval, kup sto gramů sýra a zjisti, jaké je jablko.",
+        "setupCs": "Odpoledne u Josefiny v kuchyni. Na dně košíku se našla Gretina zástěra: Josefina ji zapomněla vrátit. Uváže si ji, na stůl položí kousek horského sýra a dvě jablka a postaví se za něj jako za pult. Pod stolem už sedí první zákazník, {mem:kocour}.",
+        "openDe": "Willkommen bei Käse-Josefina! Wer ist dran?",
+        "openCs": "Vítejte u Sýrové Josefiny! Kdo je na řadě?",
+        "openPron": "vilkomn baj kéze-jozefína vér ist dran",
+        "use": [
+          "k4d1s1",
+          "k4d1s2",
+          "k4d1s3",
+          "k4d1s4",
+          "k4d1s5"
+        ],
+        "winCs": "„Süß!“ odpoví Josefina, rozkrojí jablko napůl a podá ti větší půlku. Zástěru přehodí přes židli: v pondělí ji musí Gretě vrátit. A kousek sýra, který ležel na kraji stolu, mezitím zmizel. První zákazník u Sýrové Josefiny totiž neplatí. U paní Kellerové prý ano. Ale čím?",
+        "briefEn": "You are Josefina. This Saturday morning you and the learner walked through the weekly market on the square for the first time together. Your friend Greta, who sells honey and eggs, offered her the du. At Frau Keller's cheese stall the ginger tomcat, white with flour, sat at the front of the queue; Frau Keller calls him Brezel and asked him \"Heute ohne?\", and neither of you knows yet what that means. The learner tasted mountain cheese (Bergkäse) and bought a hundred grams, and she tasted an apple at Herr Hartmann's vegetable stall. You wanted to cook today, but the most important ingredient was sold out (you whispered it to Herr Hartmann; she did not hear it) and Greta had no eggs left, so you will cook on Friday. Now it is afternoon in your kitchen. You found Greta's apron, three sizes too big, at the bottom of your basket, you have tied it on and opened your own stall at the kitchen table with the piece of cheese and two apples: you play a market woman, so in this game you and she say Sie. Call Wer ist dran? so that she answers Ich bin dran. Hold out the cheese so that she asks Darf ich probieren?, ask whether she likes it so that she praises it with Köstlich!, and let her order Hundert Gramm Käse, bitte. Then offer your apples, so that she asks Ist der Apfel süß oder sauer? (your answer: süß). If she forgets to speak up when it is her turn, remind her kindly that a market has no queue numbers: that is the one thing to correct. Prices only with numbers she knows (for example zwei Euro vierzig). German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. Do NOT say what you are going to cook or which ingredient was sold out, and do not explain the name Brezel: she will see why on Wednesday.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Willkommen bei Käse-Josefina! Wer ist dran?",
+            "cs": "Vítejte u Sýrové Josefiny! Kdo je na řadě?",
+            "pron": "vilkomn baj kéze-jozefína vér ist dran"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich bin dran. Darf ich probieren?",
+                "cs": "Jsem na řadě. Můžu ochutnat?",
+                "pron": "ich bin dran darf ich probírn",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich bin neu hier. Darf ich probieren?",
+                "cs": "Jsem tady nová. Můžu ochutnat?",
+                "pron": "ich bin noj hír darf ich probírn",
+                "ok": false,
+                "whyCs": "Nová už tu dávno nejsi! Paní za pultem se ptá, kdo je na řadě: „Ich bin dran.“"
+              },
+              {
+                "de": "Ich bin dran. Die Rechnung, bitte.",
+                "cs": "Jsem na řadě. Účet, prosím.",
+                "pron": "ich bin dran dí rechnung bite",
+                "ok": false,
+                "whyCs": "Platit budeš až nakonec. Na trhu se nejdřív ochutnává: „Darf ich probieren?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Natürlich! Hier, bitte. Und? Schmeckt es Ihnen?",
+            "cs": "Samozřejmě! Tady, prosím. Tak co? Chutná vám?",
+            "pron": "natürlich hír bite unt šmekt es ínen"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Köstlich! Hundert Gramm Käse, bitte.",
+                "cs": "Výborné! Sto gramů sýra, prosím.",
+                "pron": "köstlich hundrt gram kéze bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Schade! Hundert Gramm Käse, bitte.",
+                "cs": "Škoda! Sto gramů sýra, prosím.",
+                "pron": "šáde hundrt gram kéze bite",
+                "ok": false,
+                "whyCs": "„Schade!“ říkáš, když něco nevyjde. Tenhle sýr se povedl, tak ho pochval: „Köstlich!“"
+              },
+              {
+                "de": "Köstlich! Hundert Kilo Käse, bitte.",
+                "cs": "Výborné! Sto kilo sýra, prosím.",
+                "pron": "köstlich hundrt kílo kéze bite",
+                "ok": false,
+                "whyCs": "Sto kilo sýra by neunesl ani Josefinin košík. Stačí sto gramů: „hundert Gramm“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Sehr gern! Und Obst? Ich habe Äpfel!",
+            "cs": "Moc ráda! A ovoce? Mám jablka!",
+            "pron": "zér gern unt ópst ich hábe epfl"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ist der Apfel süß oder sauer?",
+                "cs": "Je to jablko sladké, nebo kyselé?",
+                "pron": "ist dér apfl züs ódr zaur",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Was ist das?",
+                "cs": "Co je to?",
+                "pron": "vas ist das",
+                "ok": false,
+                "whyCs": "Co to je, vidíš: jablko. Chceš vědět, jak chutná, sladce, nebo kysele: „Ist der Apfel süß oder sauer?“"
+              },
+              {
+                "de": "Ist der Käse süß oder sauer?",
+                "cs": "Je ten sýr sladký, nebo kyselý?",
+                "pron": "ist dér kéze züs ódr zaur",
+                "ok": false,
+                "whyCs": "Sýr už máš koupený. Teď se ptáš na jablko: „der Apfel“."
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš se ozvat, že jsi na řadě, a požádat o ochutnávku: Ich bin dran. Darf ich probieren?",
+          "Umíš pochválit a říct si o sto gramů: Köstlich! Hundert Gramm Käse, bitte.",
+          "Umíš se zeptat, jak co chutná: Ist der Apfel süß oder sauer?"
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k4_1",
+          "titleCs": "Trh v Lindenau",
+          "artPrompt": "Watercolour postcard of the weekly market on the cobbled square of a small German town on a bright Saturday morning: a cheese stall under a blue-and-white striped awning with wheels and wedges of cheese, a vegetable stall with crates of apples, tomatoes, onions and pears beside an old green tractor, a small stall with jars of honey, an old market scale, a big empty wicker basket on the cobbles, a linden tree and old town houses behind, and a cat dusted white with flour sitting in front of the cheese stall as if waiting in the queue. No people.",
+          "backDe": "Der Käse ist frisch, der Kater ist frech. Bis Mittwoch! Frau Keller",
+          "backCs": "Sýr je čerstvý, kocour je drzý. Tak ve středu! Paní Kellerová",
+          "backPron": "dér kéze ist friš dér kátr ist frech bis mitvoch frau kelr",
+          "fromWho": "frau_keller"
+        },
+        "teaserCs": "Zítra je neděle a všechno má zavřeno. Vy dvě ale máte košík, tužku a hádanku: co se z toho bude vařit?"
+      }
+    },
+    {
+      "id": "k4d2",
+      "n": 2,
+      "titleCs": "Nedělní hádanka",
+      "recapCs": "Včera jsi ochutnala půlku trhu, jenže panu Hartmannovi došlo to nejdůležitější a Gretě vejce. Vařit se bude až v pátek. A co vlastně? To ti Josefina pořád neprozradila.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Je neděle a Lindenau odpočívá: obchody mají zavřeno a po trhu nezbylo na náměstí ani jablko. U Josefiny v kuchyni stojí na stole sobotní košík a Josefina píše nákupní lístek. Zakrývá si ho dlaní jako školačka."
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Hádej, co budeme vařit! Ale nejdřív si ty věci pojmenujeme. Každé slovo se uč rovnou se členem: der Apfel, die Tomate, das Ei. A když je jich víc, máš to jednoduché: v množném čísle je všechno „die“. Die Äpfel, die Tomaten, die Eier."
+          },
+          {
+            "t": "say",
+            "sid": "k4d2s1",
+            "promptCs": "Josefina nakreslí na okraj lístku jablko, rajče a vejce. Pojmenuj je i se členem: Der Apfel, die Tomate, das Ei."
+          },
+          {
+            "t": "say",
+            "sid": "k4d2s2",
+            "promptCs": "Teď ke každému přikreslí ještě dvě další. Řekni to v množném čísle: Die Äpfel, die Tomaten, die Eier."
+          },
+          {
+            "t": "say",
+            "sid": "k4d2s3",
+            "promptCs": "Čas hádat. „Brauchen“ znamená potřebovat. Jablka v košíku jsou, to víš. Zkus rajčata: Brauchen wir Tomaten?"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Tomaten? Nein!",
+            "cs": "Rajčata? Ne!",
+            "pron": "tomátn najn"
+          },
+          {
+            "t": "l",
+            "who": "hanna",
+            "de": "Hallo! Habt ihr Tomaten? Alles hat zu!",
+            "cs": "Ahoj! Nemáte rajčata? Všude je zavřeno!",
+            "pron": "halo hápt ír tomátn ales hat cú"
+          },
+          {
+            "t": "say",
+            "sid": "k4d2s4",
+            "promptCs": "Dveře se rozletěly: Hanna, s helmou v ruce jako vždycky. Vaří nedělní oběd a došla jí rajčata. Podívej se do košíku a odpověz jí: Nein, keine Tomaten."
+          },
+          {
+            "t": "say",
+            "sid": "k1d2s5",
+            "promptCs": "„Schade! Ich frage Herrn Winkler!“ Škoda, zeptám se pana Winklera! Hanna už dupe po schodech dolů. Zavolej za ní: Tschüss!"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "„Kein“ a „keine“ znamená žádný, žádná: tak němčina říká, že něco není. Keine Tomaten, žádná rajčata. A teď ti přece jen něco prozradím: bez cibule to nepůjde. Zwiebeln! To slovo skoro znáš, česká cibule přišla z němčiny."
+          },
+          {
+            "t": "say",
+            "sid": "k4d2s5",
+            "promptCs": "Josefina připisuje cibuli na lístek. Řekni to s ní nahlas: Wir brauchen noch Zwiebeln."
+          },
+          {
+            "t": "say",
+            "sid": "k1d6s1",
+            "promptCs": "Pod cibuli napíše ještě jedno slovo a lístek rychle přehne. Ukaž na ten přehyb a zeptej se: Was ist das?"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Das Wichtigste! Das sage ich nicht.",
+            "cs": "To nejdůležitější! To neřeknu.",
+            "pron": "das vichtichste das záge ich nicht"
+          },
+          {
+            "t": "say",
+            "sid": "k3d7s1",
+            "promptCs": "A neřekne, ani kdybys ji lechtala. Zalituj jedním slovem, jak to umíš z pekárny: Schade!"
+          }
+        ],
+        "hookCs": "Na lístku teď stojí: Zwiebeln, Eier a jedno přehnuté slovo. V košíku jsou jablka. Jablka, cibule, vejce… co se z toho dá uvařit? Josefina se jen usmívá. „Vejce jsou první na řadě. Zítra jdeme ke Gretě na zahradu. A vezmi si pevné boty: Greta nechová jenom slepice.“"
+      },
+      "sentences": [
+        {
+          "id": "k4d2s1",
+          "de": "Der Apfel, die Tomate, das Ei.",
+          "cs": "Jablko, rajče, vejce.",
+          "pron": "dér apfl dí tomáte das aj",
+          "cueCs": "Josefina nakreslila jedno jablko, jedno rajče a jedno vejce. Pojmenuj je německy, každé se správným členem.",
+          "chunks": [
+            "Der",
+            "Apfel,",
+            "die",
+            "Tomate,",
+            "das",
+            "Ei."
+          ],
+          "noteCs": "Tři rody, tři členy: der (mužský), die (ženský), das (střední). Rod bývá jiný než v češtině, proto se slovo uč rovnou se členem.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d2s2",
+          "de": "Die Äpfel, die Tomaten, die Eier.",
+          "cs": "Jablka, rajčata, vejce.",
+          "pron": "dí epfl dí tomátn dí ajr",
+          "cueCs": "Na stole leží tři jablka, tři rajčata a tři vejce. Pojmenuj je v množném čísle, i se členem.",
+          "chunks": [
+            "Die",
+            "Äpfel,",
+            "die",
+            "Tomaten,",
+            "die",
+            "Eier."
+          ],
+          "noteCs": "V množném čísle mají všechna slova člen „die“. Samo slovo se mění pokaždé jinak: Apfel → Äpfel, Tomate → Tomaten, Ei → Eier.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d2s3",
+          "de": "Brauchen wir Tomaten?",
+          "cs": "Potřebujeme rajčata?",
+          "pron": "brauchn vír tomátn",
+          "cueCs": "Píšete s Josefinou nákupní lístek a ty nevíš, jestli na něj patří rajčata. Zeptej se.",
+          "chunks": [
+            "Brauchen",
+            "wir",
+            "Tomaten?"
+          ],
+          "noteCs": "„brauchen“ je potřebovat: ich brauche, wir brauchen. V otázce jde sloveso na začátek.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d2s4",
+          "de": "Nein, keine Tomaten.",
+          "cs": "Ne, žádná rajčata.",
+          "pron": "najn kajne tomátn",
+          "cueCs": "Sousedka se ptá, jestli máte doma rajčata. Podíváš se do košíku: nejsou tam.",
+          "chunks": [
+            "Nein,",
+            "keine",
+            "Tomaten."
+          ],
+          "noteCs": "„keine“ znamená žádná. Němčina nepopírá sloveso, ale věc: místo „nemáme rajčata“ řekne „máme žádná rajčata“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d2s5",
+          "de": "Wir brauchen noch Zwiebeln.",
+          "cs": "Potřebujeme ještě cibuli.",
+          "pron": "vír brauchn noch cvíbln",
+          "cueCs": "V košíku jsou jablka, ale cibule chybí. Řekni Josefině, co je ještě potřeba koupit.",
+          "chunks": [
+            "Wir",
+            "brauchen",
+            "noch",
+            "Zwiebeln."
+          ],
+          "noteCs": "„Zwiebeln“ je množné číslo: němčina cibule počítá na kusy. A česká „cibule“ přišla z německého „Zwiebel“: to už znáš!",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d2s3",
+          "distractors": [
+            "Brauchen wir Zwiebeln?",
+            "Haben wir Tomaten?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d2s1",
+          "extra": [
+            "Eier.",
+            "Zwiebeln,"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d2s2",
+          "distractorsCs": [
+            "Jablko, rajče, vejce.",
+            "Jablka, cibule, vejce."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Hallo! Habt ihr Tomaten?",
+          "cs": "Ahoj! Nemáte rajčata?",
+          "pron": "halo hápt ír tomátn",
+          "who": "hanna",
+          "options": [
+            {
+              "de": "Nein, keine Tomaten.",
+              "cs": "Ne, žádná rajčata.",
+              "pron": "najn kajne tomátn",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Nein, danke.",
+              "cs": "Ne, děkuju.",
+              "pron": "najn danke",
+              "ok": false,
+              "whyCs": "„Nein, danke.“ říkáš, když ti někdo něco nabízí. Hanna se ale ptá, jestli rajčata máte: „Nein, keine Tomaten.“"
+            },
+            {
+              "de": "Ja, gern.",
+              "cs": "Ano, ráda.",
+              "pron": "já gern",
+              "ok": false,
+              "whyCs": "Hanna nic nenabízí, naopak o něco prosí. A rajčata v košíku nejsou: „Nein, keine Tomaten.“"
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d2s5",
+          "extra": [
+            "keine",
+            "Tomaten."
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d2s4"
+        }
+      ],
+      "talk": {
+        "goalCs": "Josefina kreslí nákupní lístek znovu a schválně do něj schovala chybu. Pojmenuj obrázky, vyškrtni, co nepotřebujete, a doplň, co chybí.",
+        "setupCs": "Odpoledne se ukáže, že na nákupním lístku přistál mastný otisk tlapky: voní po horském sýru. Josefina si vezme čistý papír a místo psaní kreslí. Koutky úst jí cukají: zase tě zkouší.",
+        "openDe": "Ich male, du sagst es. Mit der, die, das!",
+        "openCs": "Já kreslím, ty říkáš. S der, die, das!",
+        "openPron": "ich mále dú zákst es mit dér dí das",
+        "use": [
+          "k4d2s1",
+          "k4d2s2",
+          "k4d2s3",
+          "k4d2s4",
+          "k4d2s5"
+        ],
+        "winCs": "„Erwischt!“ zasměje se Josefina: nachytala jsi ji. Škrtne rajčata, připíše cibuli a pod ni znovu to tajné slovo. Tentokrát lístek přehne dvakrát a zastrčí ho do sešitu s babiččinými recepty. Proč zrovna tam?",
+        "briefEn": "You are Josefina. It is Sunday, all the shops in Lindenau are closed, and you and the learner are sitting in your kitchen over Saturday's market basket (apples, two pears, a piece of cheese). You are writing the shopping list for the small Wednesday market, and you still refuse to say what you two will cook on Friday; she is trying to guess from the ingredients. This morning she learnt der Apfel, die Tomate, das Ei and their plurals, asked Brauchen wir Tomaten? (no), told Hanna, who came to borrow tomatoes for her Sunday lunch, Nein, keine Tomaten., and learnt that onions are still needed. The first list now has a cheesy paw print on it, so you make a new one and draw instead of writing. Draw one apple, one tomato and one egg and let her name them with their articles: Der Apfel, die Tomate, das Ei. Then draw three of each, so that she says Die Äpfel, die Tomaten, die Eier. (in the plural everything is die; if she mixes up an article, that is the one thing to correct, kindly). Then declare the list finished and read it out with a deliberate mistake, Äpfel, Tomaten, Eier, so that she objects: Brauchen wir Tomaten? Nein, keine Tomaten. and adds what is missing: Wir brauchen noch Zwiebeln. Admit with a laugh that you were testing her. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. Never name the dish and never name the folded-away last word on the list: that is Wednesday's story. The eggs come tomorrow, Monday, from Greta's garden.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Ich male, du sagst es. Mit der, die, das!",
+            "cs": "Já kreslím, ty říkáš. S der, die, das!",
+            "pron": "ich mále dú zákst es mit dér dí das"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Der Apfel, die Tomate, das Ei.",
+                "cs": "Jablko, rajče, vejce.",
+                "pron": "dér apfl dí tomáte das aj",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Der Apfel, die Tomate, das Brot.",
+                "cs": "Jablko, rajče, chleba.",
+                "pron": "dér apfl dí tomáte das brót",
+                "ok": false,
+                "whyCs": "Třetí obrázek není chleba, ale vejce: „das Ei“."
+              },
+              {
+                "de": "Die Äpfel, die Tomaten, die Eier.",
+                "cs": "Jablka, rajčata, vejce.",
+                "pron": "dí epfl dí tomátn dí ajr",
+                "ok": false,
+                "whyCs": "To je množné číslo, a na obrázku je zatím od každého jen jedno: der Apfel, die Tomate, das Ei."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Super! Und jetzt drei Äpfel, drei Tomaten, drei Eier!",
+            "cs": "Super! A teď tři jablka, tři rajčata, tři vejce!",
+            "pron": "zúpr unt ject draj epfl draj tomátn draj ajr"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Die Äpfel, die Tomaten, die Eier.",
+                "cs": "Jablka, rajčata, vejce.",
+                "pron": "dí epfl dí tomátn dí ajr",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Der Apfel, die Tomate, das Ei.",
+                "cs": "Jablko, rajče, vejce.",
+                "pron": "dér apfl dí tomáte das aj",
+                "ok": false,
+                "whyCs": "To je jedno jablko, jedno rajče a jedno vejce. Teď jsou od každého tři, a v množném čísle je všechno „die“."
+              },
+              {
+                "de": "Die Äpfel, die Tomaten, die Zwiebeln.",
+                "cs": "Jablka, rajčata, cibule.",
+                "pron": "dí epfl dí tomátn dí cvíbln",
+                "ok": false,
+                "whyCs": "Cibuli Josefina nenakreslila. Třetí jsou vejce: „die Eier“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Der Zettel ist fertig: Äpfel, Tomaten, Eier. Oder?",
+            "cs": "Lístek je hotový: jablka, rajčata, vejce. Nebo ne?",
+            "pron": "dér cetl ist fertich epfl tomátn ajr ódr"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Brauchen wir Tomaten? Nein, keine Tomaten. Wir brauchen noch Zwiebeln.",
+                "cs": "Potřebujeme rajčata? Ne, žádná rajčata. Potřebujeme ještě cibuli.",
+                "pron": "brauchn vír tomátn najn kajne tomátn vír brauchn noch cvíbln",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ja, gern. Das ist alles, danke.",
+                "cs": "Ano, ráda. To je všechno, děkuju.",
+                "pron": "já gern das ist ales danke",
+                "ok": false,
+                "whyCs": "Pozor, Josefina tě zkouší! Na lístek připsala rajčata, která nepotřebujete, a zapomněla na cibuli."
+              },
+              {
+                "de": "Brauchen wir Zwiebeln? Nein, keine Zwiebeln. Wir brauchen noch Tomaten.",
+                "cs": "Potřebujeme cibuli? Ne, žádnou cibuli. Potřebujeme ještě rajčata.",
+                "pron": "brauchn vír cvíbln najn kajne cvíbln vír brauchn noch tomátn",
+                "ok": false,
+                "whyCs": "Prohodilo se ti to. Rajčata nepotřebujete („keine Tomaten“), zato cibule chybí: „Wir brauchen noch Zwiebeln.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [
+        {
+          "key": "tip",
+          "askDe": "Äpfel, Zwiebeln, Eier … Was kochen wir? Rate mal!",
+          "askCs": "Jablka, cibule, vejce… Co budeme vařit? Hádej!",
+          "askPron": "epfl cvíbln ajr vas kochn vír ráte mál",
+          "options": [
+            {
+              "id": "apfelkuchen",
+              "de": "Apfelkuchen",
+              "cs": "jablečný koláč",
+              "pron": "apflkúchn"
+            },
+            {
+              "id": "zwiebelkuchen",
+              "de": "Zwiebelkuchen",
+              "cs": "cibulový koláč",
+              "pron": "cvíblkúchn"
+            },
+            {
+              "id": "omelett",
+              "de": "Omelett",
+              "cs": "omeleta",
+              "pron": "omlet"
+            }
+          ],
+          "default": "apfelkuchen",
+          "laterCs": "Josefina si tvůj tip připíchne magnetem na lednici, hned vedle babiččiny fotky, a nic neprozradí. Až vyjde pravda najevo, připomene ti, co jsi hádala."
+        }
+      ],
+      "closing": {
+        "canSayCs": [
+          "Umíš pojmenovat věci i se členem, jednu i víc: der Apfel, die Äpfel, das Ei, die Eier.",
+          "Umíš se zeptat, co je potřeba, a říct, co chybí: Brauchen wir Tomaten? Wir brauchen noch Zwiebeln.",
+          "Umíš říct, že něco nemáte: Nein, keine Tomaten."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_misa",
+          "titleCs": "Mísa na ovoce",
+          "de": "die Obstschale",
+          "pron": "dí ópstšále",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Keramická s modrým okrajem",
+              "artPrompt": "A wide hand-painted ceramic fruit bowl, creamy white with a cobalt-blue rim and small blue dots, holding three red apples and two pears, on a wooden table by an attic window, soft daylight. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Dřevěná, medově hnědá",
+              "artPrompt": "A shallow turned wooden fruit bowl with a warm honey-brown grain, holding three red apples and two pears, on a wooden table by an attic window, soft daylight. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra jdete pro vejce ke Gretě na zahradu. Potkáš tam někoho v bílém od hlavy k patě. A osm dam: sedm jejich jmen už dávno umíš."
+      }
+    },
+    {
+      "id": "k4d3",
+      "n": 3,
+      "titleCs": "Osm slepic a jedna včelařka",
+      "recapCs": "Včera, v neděli, jste s Josefinou psaly nákupní lístek: cibule, vejce a jedno přehnuté tajné slovo. Dnes je pondělí a pro vejce se jde ke Gretě na zahradu.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Pondělí odpoledne. Gretina zahrada leží za městem, tam, kde končí dláždění a začínají louky. Josefina nese přes rameno zapomenutou zástěru. U branky stojí stolek s medem a mezi stromy se u dřevěných beden sklání postava celá v bílém, se závojem přes obličej."
+          },
+          {
+            "t": "say",
+            "sid": "k1d5s1",
+            "promptCs": "Strašidlo? Josefina se směje a postrkuje tě dopředu. Oslov tu postavu zdvořile: Entschuldigung."
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Ich bin's, Greta! Keine Angst, die Bienen sind lieb.",
+            "cs": "To jsem já, Greta! Neboj, včely jsou hodné.",
+            "pron": "ich bins gréta kajne angst dí bínen zint líp"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Greta je včelařka a tohle je její pracovní oblek. „Keine Angst“ je doslova „žádný strach“: tvoje včerejší „keine“. A pozor, s Gretou si tykáš. Žádné „Haben Sie …?“ jako v pekárně: kamarádky se zeptáš „Hast du …?“"
+          },
+          {
+            "t": "say",
+            "sid": "k4d3s1",
+            "promptCs": "Greta si sundává rukavice. Zeptej se jí na to, pro co jste přišly: Hast du Eier?"
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Klar! Acht Hühner, viele Eier. Komm mit!",
+            "cs": "Jasně! Osm slepic, spousta vajec. Pojď se mnou!",
+            "pron": "klár acht hünr fíle ajr kom mit"
+          },
+          {
+            "t": "say",
+            "sid": "k3d6s1",
+            "promptCs": "Na kurníku visí osm cedulek se jmény. Greta pojmenovala slepice po dnech v týdnu: prý aby měla přehled, která kdy snáší. Přečti první tři: Montag, Dienstag, Mittwoch."
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Nummer acht heißt Feiertag. Sie legt fast nie.",
+            "cs": "Osmá se jmenuje Feiertag, Svátek. Nesnáší skoro nikdy.",
+            "pron": "numr acht hajst fajrták zí lékt fast ní"
+          },
+          {
+            "t": "say",
+            "sid": "k4d3s2",
+            "promptCs": "Sedm dní v týdnu a jeden svátek. Greta zvedne víko hnízda a v seně se bělají vejce. Zeptej se, jak se na vejce patří: Sind die Eier frisch?"
+          },
+          {
+            "t": "say",
+            "sid": "k4d3s3",
+            "promptCs": "„Von heute Morgen! Noch warm.“ Z dnešního rána, ještě teplá. Josefina ti za Gretinými zády ukazuje deset prstů. Řekni si o ně: Ich brauche zehn Eier."
+          },
+          {
+            "t": "say",
+            "sid": "k4d3s5",
+            "promptCs": "Greta skládá vejce do papírového plata, jedno po druhém. Zeptej se na cenu. Vajec je víc, proto „kosten“: Was kosten die Eier?"
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Zehn Eier: drei Euro fünfzig. Und Honig?",
+            "cs": "Deset vajec: tři eura padesát. A med?",
+            "pron": "cén ajr draj ojro fünfcich unt hónich"
+          },
+          {
+            "t": "say",
+            "sid": "k4d3s4",
+            "promptCs": "V sobotu lipový med došel, ale tady ho má Greta plnou polici. Med se prodává ve sklenicích, „im Glas“. Řekni si o jednu: Ein Glas Honig, bitte."
+          },
+          {
+            "t": "c",
+            "id": "k4d3c1",
+            "promptCs": "Greta ti podává druhý klobouk se závojem a kývne směrem k úlům: „Willst du die Bienen sehen?“ Chceš vidět včely? Nikdo tě nenutí, slepice jsou taky zajímavé. Co odpovíš?",
+            "options": [
+              {
+                "id": "a",
+                "de": "Ja, gern!",
+                "cs": "Ano, ráda!",
+                "pron": "já gern",
+                "sets": "k4_vcely",
+                "then": [
+                  {
+                    "t": "n",
+                    "cs": "V klobouku se závojem vypadáš jako Gretina sestra. Greta nadzvedne víko úlu: tisíce včel, a ani jedna si tě nevšímá. Voní to voskem a lipovým květem."
+                  },
+                  {
+                    "t": "l",
+                    "who": "greta",
+                    "de": "Siehst du? Ganz lieb. Du bist mutig!",
+                    "cs": "Vidíš? Úplně hodné. Jsi odvážná!",
+                    "pron": "zíst dú ganc líp dú bist mútich"
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k3d2s5",
+                    "promptCs": "Na cestu ti Greta zabalí kousek plástve s medem. Poděkuj jí: Danke schön!"
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "de": "Nein, danke.",
+                "cs": "Ne, děkuju.",
+                "pron": "najn danke",
+                "sets": null,
+                "then": [
+                  {
+                    "t": "l",
+                    "who": "greta",
+                    "de": "Kein Problem! Dann füttern wir die Hühner.",
+                    "cs": "Žádný problém! Tak nakrmíme slepice.",
+                    "pron": "kajn problém dan fütrn vír dí hünr"
+                  },
+                  {
+                    "t": "n",
+                    "cs": "Sypeš zrní a sedm slepic se ti plete pod nohy. Jen Feiertag sedí stranou a tváří se, že má volno."
+                  },
+                  {
+                    "t": "say",
+                    "sid": "k3d2s5",
+                    "promptCs": "Na cestu ti Greta přidá jedno vejce navíc, od slepice Montag. Poděkuj jí: Danke schön!"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "hookCs": "V košíku přibylo k jablkům deset vajec a sklenice lipového medu. Zástěra o tři čísla větší je konečně zpátky doma. „Jablka, vejce a ve středu cibule,“ počítá Josefina cestou zpátky. „A k čemu je ten med?“ zeptáš se. „Ten je na zítřek. Zítra budeš ochutnávat se zavřenýma očima.“"
+      },
+      "sentences": [
+        {
+          "id": "k4d3s1",
+          "de": "Hast du Eier?",
+          "cs": "Máš vejce?",
+          "pron": "hast dú ajr",
+          "cueCs": "Kamarádka chová slepice a ty potřebuješ vejce. Zeptej se jí, jestli nějaká má.",
+          "chunks": [
+            "Hast",
+            "du",
+            "Eier?"
+          ],
+          "noteCs": "Kamarádky se ptáš „Hast du …?“, u cizího stánku „Haben Sie …?“. Jedna otázka, dvě podoby.",
+          "reg": "du",
+          "from": null
+        },
+        {
+          "id": "k4d3s2",
+          "de": "Sind die Eier frisch?",
+          "cs": "Jsou ta vejce čerstvá?",
+          "pron": "zint dí ajr friš",
+          "cueCs": "Kupuješ vejce přímo ze dvora a chceš vědět, jestli jsou čerstvá. Zeptej se.",
+          "chunks": [
+            "Sind",
+            "die",
+            "Eier",
+            "frisch?"
+          ],
+          "noteCs": "Jedno vejce „ist“ čerstvé, víc vajec „sind“: Das Ei ist frisch. Die Eier sind frisch.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d3s3",
+          "de": "Ich brauche zehn Eier.",
+          "cs": "Potřebuju deset vajec.",
+          "pron": "ich brauche cén ajr",
+          "cueCs": "Chystáš se vařit pro hodně lidí. Řekni, že potřebuješ deset vajec.",
+          "chunks": [
+            "Ich",
+            "brauche",
+            "zehn",
+            "Eier."
+          ],
+          "noteCs": "V Německu se vejce prodávají po šesti nebo po deseti. A po čísle zůstává prostý tvar: zehn Eier.",
+          "reg": "n",
+          "from": "cisla"
+        },
+        {
+          "id": "k4d3s4",
+          "de": "Ein Glas Honig, bitte.",
+          "cs": "Sklenici medu, prosím.",
+          "pron": "ajn glás hónich bite",
+          "cueCs": "U stolku s medem si chceš koupit jednu sklenici. Řekni si o ni.",
+          "chunks": [
+            "Ein",
+            "Glas",
+            "Honig,",
+            "bitte."
+          ],
+          "noteCs": "„ein Glas“ je sklenice i sklenička. Slovo za ním se nemění: ein Glas Honig, ein Glas Marmelade, ein Glas Wasser.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d3s5",
+          "de": "Was kosten die Eier?",
+          "cs": "Kolik stojí ta vejce?",
+          "pron": "vas kostn dí ajr",
+          "cueCs": "Vejce máš vybraná, jen neznáš cenu. Zeptej se, kolik stojí.",
+          "chunks": [
+            "Was",
+            "kosten",
+            "die",
+            "Eier?"
+          ],
+          "noteCs": "Jedna věc „kostet“, víc věcí „kosten“: Was kostet das Ei? Was kosten die Eier?",
+          "reg": "n",
+          "from": "nakupy"
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d3s5",
+          "distractors": [
+            "Was kostet das?",
+            "Was kosten die Äpfel?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d3s2",
+          "extra": [
+            "ist",
+            "süß?"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d3s3",
+          "distractorsCs": [
+            "Mám deset vajec.",
+            "Potřebuju dvě vejce."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Willst du auch Honig? Lindenhonig, ganz frisch!",
+          "cs": "Chceš i med? Lipový, úplně čerstvý!",
+          "pron": "vilst dú auch hónich lindnhónich ganc friš",
+          "who": "greta",
+          "options": [
+            {
+              "de": "Ein Glas Honig, bitte.",
+              "cs": "Sklenici medu, prosím.",
+              "pron": "ajn glás hónich bite",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Noch ein Wasser, bitte.",
+              "cs": "Ještě jednu vodu, prosím.",
+              "pron": "noch ajn vasr bite",
+              "ok": false,
+              "whyCs": "Vodu Greta nenabízí. Ptá se, jestli chceš med: „Ein Glas Honig, bitte.“"
+            },
+            {
+              "de": "Ich bin dran.",
+              "cs": "Jsem na řadě.",
+              "pron": "ich bin dran",
+              "ok": false,
+              "whyCs": "To říkáš v hloučku u stánku na trhu. Tady na zahradě jsi jediná zákaznice: stačí si o med říct."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d3s1",
+          "extra": [
+            "Sie",
+            "Haben"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d3s4"
+        }
+      ],
+      "talk": {
+        "goalCs": "Greta musela ke včelám a stolek u branky hlídá Josefina. Nakup u ní jako u Grety: zeptej se na vejce, na čerstvost a na cenu, řekni si o deset a přidej sklenici medu.",
+        "setupCs": "U branky stojí stolek s medem, plata vajec a plechová kasička. U jednoho úlu se něco děje a Greta tam odběhla; cestou nasadila Josefině svůj včelařský klobouk. Josefina si stáhne závoj přes obličej a prohlásí, že Greta je teď ona. Tykat jí tedy můžeš dál.",
+        "openDe": "Hallo! Ich bin jetzt Greta. Was brauchst du?",
+        "openCs": "Ahoj! Teď jsem Greta já. Co potřebuješ?",
+        "openPron": "halo ich bin ject gréta vas brauchst dú",
+        "use": [
+          "k4d3s1",
+          "k4d3s2",
+          "k4d3s3",
+          "k4d3s4",
+          "k4d3s5"
+        ],
+        "winCs": "„Zehn Euro, bitte!“ Deset eur: tři padesát za vejce, šest padesát za med. Mince zacinkají v plechové kasičce a Josefina zpod závoje dodá Gretiným hlasem, že Montag a Dienstag děkují. Vtom se od úlů vrací pravá Greta. Dvě postavy v klobouku se závojem, a obě se smějí úplně stejně.",
+        "briefEn": "You are Josefina. It is Monday afternoon and you and the learner have walked out to the garden of your friend Greta, the beekeeper from the market, to return her apron and to buy eggs for Friday's cooking (you still do not say what you will cook). Greta keeps eight hens: seven are named after the days of the week, Montag to Sonntag, and the eighth is called Feiertag and hardly ever lays; the learner read the names from the henhouse. Greta and the learner say du. Now Greta has run back to a hive and has put her beekeeper's hat with the veil on your head: you announce that you are Greta now and you mind her little table at the garden gate (honey, trays of eggs, a tin cash box), so the learner keeps saying du to you. Ask Was brauchst du? and draw out Hast du Eier? (with du, not Haben Sie: that is the one thing to correct, kindly) and Sind die Eier frisch? (your answer: laid today). Ask how many, so that she says Ich brauche zehn Eier. and asks the price with Was kosten die Eier? (kosten, because there are several; ten eggs cost drei Euro fünfzig). Offer honey, the linden honey is back, so that she says Ein Glas Honig, bitte. (sechs Euro fünfzig; together zehn Euro). German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End when the real Greta comes back from the hives. Do not reveal Friday's dish. Tomorrow, Tuesday, you plan a tasting game with closed eyes at home; you may say that much and no more.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Hallo! Ich bin jetzt Greta. Was brauchst du?",
+            "cs": "Ahoj! Teď jsem Greta já. Co potřebuješ?",
+            "pron": "halo ich bin ject gréta vas brauchst dú"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Hast du Eier? Sind die Eier frisch?",
+                "cs": "Máš vejce? Jsou ta vejce čerstvá?",
+                "pron": "hast dú ajr zint dí ajr friš",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Haben Sie Eier? Sind die Eier frisch?",
+                "cs": "Máte vejce? Jsou ta vejce čerstvá?",
+                "pron": "hábn zí ajr zint dí ajr friš",
+                "ok": false,
+                "whyCs": "„Haben Sie“ je vykání. Josefina hraje Gretu a s tou si tykáš: „Hast du Eier?“"
+              },
+              {
+                "de": "Hast du Eier? Sind die Eier süß?",
+                "cs": "Máš vejce? Jsou ta vejce sladká?",
+                "pron": "hast dú ajr zint dí ajr züs",
+                "ok": false,
+                "whyCs": "Sladká vejce by byla zvláštní! Chceš vědět, jestli jsou čerstvá: „frisch“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Von heute! Montag und Dienstag sind fleißig. Wie viele?",
+            "cs": "Dnešní! Montag a Dienstag se činí. Kolik jich chceš?",
+            "pron": "fon hojte mónták unt dínsták zint flajsich ví fíle"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich brauche zehn Eier. Was kosten die Eier?",
+                "cs": "Potřebuju deset vajec. Kolik stojí ta vejce?",
+                "pron": "ich brauche cén ajr vas kostn dí ajr",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich brauche zwei Eier. Was kosten die Eier?",
+                "cs": "Potřebuju dvě vejce. Kolik stojí ta vejce?",
+                "pron": "ich brauche cvaj ajr vas kostn dí ajr",
+                "ok": false,
+                "whyCs": "Dvě vejce by na páteční vaření nestačila. Josefina ti ukazovala deset prstů: „zehn Eier“."
+              },
+              {
+                "de": "Ich brauche zehn Eier. Wie spät ist es?",
+                "cs": "Potřebuju deset vajec. Kolik je hodin?",
+                "pron": "ich brauche cén ajr ví špét ist es",
+                "ok": false,
+                "whyCs": "Kolik je hodin, teď vědět nepotřebuješ. Zeptej se na cenu vajec: „Was kosten die Eier?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Zehn Eier: drei Euro fünfzig. Noch etwas?",
+            "cs": "Deset vajec: tři eura padesát. Ještě něco?",
+            "pron": "cén ajr draj ojro fünfcich noch etvas"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ein Glas Honig, bitte.",
+                "cs": "Sklenici medu, prosím.",
+                "pron": "ajn glás hónich bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Noch ein Wasser, bitte.",
+                "cs": "Ještě jednu vodu, prosím.",
+                "pron": "noch ajn vasr bite",
+                "ok": false,
+                "whyCs": "Voda na stolku není. Stojí tam sklenice s medem: „Ein Glas Honig, bitte.“"
+              },
+              {
+                "de": "Das ist alles, danke.",
+                "cs": "To je všechno, děkuju.",
+                "pron": "das ist ales danke",
+                "ok": false,
+                "whyCs": "Ještě ne! Na zítřek potřebujete med. Řekni si o sklenici: „Ein Glas Honig, bitte.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš se zeptat kamarádky, jestli něco má a jestli je to čerstvé: Hast du Eier? Sind die Eier frisch?",
+          "Umíš říct, kolik čeho potřebuješ, a zeptat se na cenu: Ich brauche zehn Eier. Was kosten die Eier?",
+          "Umíš si říct o sklenici medu: Ein Glas Honig, bitte."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_svicka",
+          "titleCs": "Svíčka",
+          "de": "die Kerze",
+          "pron": "dí kerce",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Stáčená z včelího vosku",
+              "artPrompt": "A hand-rolled beeswax candle with a honeycomb pattern, warm golden yellow, standing on a small saucer with a tiny painted bee, on a wooden shelf in an attic room, soft evening light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Ve sklenici od medu",
+              "artPrompt": "A candle poured into a small empty honey jar, pale cream wax, a strip of linen tied round the jar, on a wooden shelf in an attic room, soft evening light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra se ochutnává se zavřenýma očima: sladké, kyselé, slané… a jedno překvapení, které štípe na jazyku."
+      }
+    },
+    {
+      "id": "k4d4",
+      "n": 4,
+      "titleCs": "Zavři oči, otevři pusu",
+      "recapCs": "Včera jste si od Grety přinesly deset vajec a sklenici lipového medu. Josefina slíbila, že dnes budeš ochutnávat se zavřenýma očima.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Úterý večer u Josefiny v kuchyni. Na stole stojí čtyři talířky přikryté utěrkou a Josefina ti zavazuje oči šátkem. Pod stolem přede {mem:kocour}: tuhle hru zřejmě zná."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Augen zu, Mund auf! Wie schmeckt das?",
+            "cs": "Zavři oči, otevři pusu! Jak to chutná?",
+            "pron": "augn cú munt auf ví šmekt das"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Čtyři chutě: süß je sladké, sauer kyselé, salzig slané a scharf ostré, pálivé. A když si nejsi jistá, začni větu slovy „Ich glaube …“, myslím, že…"
+          },
+          {
+            "t": "say",
+            "sid": "k4d4s1",
+            "promptCs": "Než dostaneš první lžičku, zopakuj si všechny čtyři: Süß, sauer, salzig, scharf."
+          },
+          {
+            "t": "say",
+            "sid": "k2d2s5",
+            "promptCs": "První lžička: husté, sladké, voní to lipovým květem. Gretin med! Pochval ho, jak to umíš z kavárny: Das schmeckt sehr gut."
+          },
+          {
+            "t": "say",
+            "sid": "k4d4s2",
+            "promptCs": "Druhé sousto je šťavnaté a měkké. Jablko? Ne, tohle je něco jiného. Hádej: Ich glaube, das ist eine Birne."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Richtig! Eine Birne. Und jetzt?",
+            "cs": "Správně! Hruška. A teď?",
+            "pron": "richtich ajne birne unt ject"
+          },
+          {
+            "t": "say",
+            "sid": "k4d4s4",
+            "promptCs": "Třetí sousto křupne… a začne štípat na jazyku. Ředkvička! Řekni, co cítíš: Das ist aber scharf!"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Entschuldigung! Hier: Käse. Der ist nur salzig.",
+            "cs": "Promiň! Tady máš sýr. Ten je jenom slaný.",
+            "pron": "entšuldigung hír kéze dér ist núr zalcich"
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s5",
+            "promptCs": "Slaný horský sýr od paní Kellerové štípání zažene. Poděkuj za záchranu: Danke schön!"
+          },
+          {
+            "t": "say",
+            "sid": "k4d4s5",
+            "promptCs": "Sundáš si šátek. Na plotně bublá hrnec: Josefina rozvařila sobotní jablka na pyré, „Apfelmus“, a podává ti lžíci. Je pořádně kyselé. Popros: Noch ein bisschen Zucker, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k4d4s3",
+            "promptCs": "Josefina přisype cukr, zamíchá a ochutná sama. Zamyšleně mlčí. Zeptej se jí: Schmeckt es dir?"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Und wie! Süß und ein bisschen sauer. Perfekt!",
+            "cs": "A jak! Sladké a trošku kyselé. Perfektní!",
+            "pron": "unt ví züs unt ajn bis-chen zaur perfekt"
+          },
+          {
+            "t": "say",
+            "sid": "k2d2s4",
+            "promptCs": "Josefina si nabírá ještě jednu lžíci, „jen na zkoušku“. A ty? Řekni: Ich auch."
+          }
+        ],
+        "hookCs": "Josefina přiklopí hrnec pokličkou: „Das Apfelmus ist für Freitag!“ To pyré je na pátek. Jablečné pyré? Takže se bude vařit něco sladkého? Josefina místo odpovědi zamává šátkem: „Ještě jedno kolo?“ A hrnec nechá stát uprostřed stolu, což se jí nejspíš nevyplatí."
+      },
+      "sentences": [
+        {
+          "id": "k4d4s1",
+          "de": "Süß, sauer, salzig, scharf.",
+          "cs": "Sladké, kyselé, slané, ostré.",
+          "pron": "züs zaur zalcich šarf",
+          "cueCs": "Josefina se ptá, které čtyři chutě umíš německy. Vyjmenuj je.",
+          "chunks": [
+            "Süß,",
+            "sauer,",
+            "salzig,",
+            "scharf."
+          ],
+          "noteCs": "„scharf“ je ostrý, pálivý. A koncovka -ig se čte „ich“, jako u „zwanzig“: zalcich.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d4s2",
+          "de": "Ich glaube, das ist eine Birne.",
+          "cs": "Myslím, že je to hruška.",
+          "pron": "ich glaube das ist ajne birne",
+          "cueCs": "Ochutnáváš se zavřenýma očima něco šťavnatého a měkkého. Jistá si nejsi, ale tipuješ hrušku.",
+          "chunks": [
+            "Ich",
+            "glaube,",
+            "das",
+            "ist",
+            "eine",
+            "Birne."
+          ],
+          "noteCs": "„Ich glaube, …“ je „myslím, že…“. Za čárkou může následovat docela obyčejná věta.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d4s3",
+          "de": "Schmeckt es dir?",
+          "cs": "Chutná ti to?",
+          "pron": "šmekt es dír",
+          "cueCs": "Kamarádka ochutnává, co jste spolu uvařily. Zeptej se jí, jestli jí to chutná.",
+          "chunks": [
+            "Schmeckt",
+            "es",
+            "dir?"
+          ],
+          "noteCs": "Kamarádce „dir“, paní na trhu „Ihnen“: Schmeckt es Ihnen? Stejná dvojice jako „Und dir?“ a „Und Ihnen?“",
+          "reg": "du",
+          "from": null
+        },
+        {
+          "id": "k4d4s4",
+          "de": "Das ist aber scharf!",
+          "cs": "To je ale ostré!",
+          "pron": "das ist ábr šarf",
+          "cueCs": "Kousla jsi do ředkvičky a pálí víc, než jsi čekala. Řekni to nahlas.",
+          "chunks": [
+            "Das",
+            "ist",
+            "aber",
+            "scharf!"
+          ],
+          "noteCs": "„aber“ znamená „ale“. Uprostřed věty přidává údiv, přesně jako v češtině: To je ale ostré!",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d4s5",
+          "de": "Noch ein bisschen Zucker, bitte.",
+          "cs": "Ještě trochu cukru, prosím.",
+          "pron": "noch ajn bis-chen cukr bite",
+          "cueCs": "Jablečné pyré je na tebe moc kyselé. Popros o trochu cukru navíc.",
+          "chunks": [
+            "Noch",
+            "ein",
+            "bisschen",
+            "Zucker,",
+            "bitte."
+          ],
+          "noteCs": "„ein bisschen“ znáš z věty „Ich spreche nur ein bisschen Deutsch.“ Hodí se i do kuchyně.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d4s3",
+          "distractors": [
+            "Schmeckt es Ihnen?",
+            "Wie schmeckt das?"
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d4s1",
+          "distractorsCs": [
+            "Sladké, slané, kyselé, čerstvé.",
+            "Šest, sedm, slané, ostré."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d4s2",
+          "extra": [
+            "ein",
+            "Apfel."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Hier: Apfelmus. Sehr sauer, oder?",
+          "cs": "Tady: jablečné pyré. Hodně kyselé, viď?",
+          "pron": "hír apflmús zér zaur ódr",
+          "who": "josefina",
+          "options": [
+            {
+              "de": "Noch ein bisschen Zucker, bitte.",
+              "cs": "Ještě trochu cukru, prosím.",
+              "pron": "noch ajn bis-chen cukr bite",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Mit Milch, ohne Zucker.",
+              "cs": "S mlékem, bez cukru.",
+              "pron": "mit milch óne cukr",
+              "ok": false,
+              "whyCs": "Tak si objednáváš kávu: bez cukru. Kyselému pyré naopak trocha cukru pomůže."
+            },
+            {
+              "de": "Das ist aber scharf!",
+              "cs": "To je ale ostré!",
+              "pron": "das ist ábr šarf",
+              "ok": false,
+              "whyCs": "Ostrá byla ředkvička. Pyré je kyselé, „sauer“, a na to pomůže cukr."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d4s5",
+          "extra": [
+            "Wasser,",
+            "einmal,"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d4s4"
+        }
+      ],
+      "talk": {
+        "goalCs": "Druhé kolo ochutnávání. Vyjmenuj čtyři chutě, hádej se zavřenýma očima a pomoz Josefině dochutit jablečné pyré na pátek.",
+        "setupCs": "Josefina chystá druhé kolo: nové talířky, tentýž šátek a uprostřed stolu hrnec jablečného pyré, které má vydržet do pátku. Obě máte v ruce lžíci. {mem:kocour} pod stolem hlídá, co spadne.",
+        "openDe": "Zweite Runde! Erst die vier Wörter. Weißt du sie noch?",
+        "openCs": "Druhé kolo! Nejdřív ta čtyři slova. Pamatuješ si je ještě?",
+        "openPron": "cvajte runde érst dí fír vörtr vajst dú zí noch",
+        "use": [
+          "k4d4s1",
+          "k4d4s2",
+          "k4d4s3",
+          "k4d4s4",
+          "k4d4s5"
+        ],
+        "winCs": "Josefina přisype cukr a ochutná. Ty taky. A pak ještě jednou, pro jistotu. Když se konečně podíváte do hrnce, je prázdný. „Das Apfelmus ist für Freitag!“ vzpomene si Josefina. Tedy bylo. Zítra budete na trhu potřebovat ještě pár jablek.",
+        "briefEn": "You are Josefina. It is Tuesday evening in your kitchen. Today you blindfolded the learner and let her taste what you two have collected since Saturday: Greta's linden honey (süß), a pear, a radish (scharf), Frau Keller's mountain cheese (salzig) and finally your apple sauce (Apfelmus), which you cooked from Saturday's apples for Friday. She still does not know what Friday's dish is, and you do not tell her. Now you play a second round, with the pot of Apfelmus in the middle of the table. First ask whether she still knows the four taste words, so that she says Süß, sauer, salzig, scharf. Then tell her to close her eyes and give her two spoonfuls, first a piece of pear and then a little mustard (apologise in advance), so that she guesses Ich glaube, das ist eine Birne. and reacts Das ist aber scharf! Then give her the Apfelmus, which is still sour, so that she asks for Noch ein bisschen Zucker, bitte.; add sugar, taste it yourself and let her ask you Schmeckt es dir? (with dir, not Ihnen: that is the one thing to correct, kindly). Do not teach zu sauer or zu süß: that construction belongs to a later chapter. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End by noticing, laughing, that the two of you have emptied the pot that was meant for Friday, so tomorrow at the small Wednesday market you will need a few more apples. Do not reveal the dish or the most important ingredient.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Zweite Runde! Erst die vier Wörter. Weißt du sie noch?",
+            "cs": "Druhé kolo! Nejdřív ta čtyři slova. Pamatuješ si je ještě?",
+            "pron": "cvajte runde érst dí fír vörtr vajst dú zí noch"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Süß, sauer, salzig, scharf.",
+                "cs": "Sladké, kyselé, slané, ostré.",
+                "pron": "züs zaur zalcich šarf",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Süß, sauer, salzig, schön.",
+                "cs": "Sladké, kyselé, slané, hezké.",
+                "pron": "züs zaur zalcich šön",
+                "ok": false,
+                "whyCs": "„schön“ je hezký, a to není chuť. Čtvrté slovo je „scharf“, ostrý."
+              },
+              {
+                "de": "Sechs, sieben, salzig, scharf.",
+                "cs": "Šest, sedm, slané, ostré.",
+                "pron": "zeks zíbn zalcich šarf",
+                "ok": false,
+                "whyCs": "Šest a sedm jsou čísla! První dvě chutě jsou „süß“ a „sauer“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Bravo! Augen zu! Zwei Löffel. Der zweite: Entschuldigung!",
+            "cs": "Bravo! Zavři oči! Dvě lžičky. Za tu druhou: promiň!",
+            "pron": "brávo augn cú cvaj löfl dér cvajte entšuldigung"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich glaube, das ist eine Birne. Das ist aber scharf!",
+                "cs": "Myslím, že je to hruška. To je ale ostré!",
+                "pron": "ich glaube das ist ajne birne das ist ábr šarf",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich weiß nicht. Das ist aber scharf!",
+                "cs": "Nevím. To je ale ostré!",
+                "pron": "ich vajs nicht das ist ábr šarf",
+                "ok": false,
+                "whyCs": "Nevadí, že to nevíš jistě! Právě na to je „Ich glaube …“: klidně si tipni."
+              },
+              {
+                "de": "Ich glaube, das ist eine Birne. Das ist sehr lecker!",
+                "cs": "Myslím, že je to hruška. To je moc dobré!",
+                "pron": "ich glaube das ist ajne birne das ist zér lekr",
+                "ok": false,
+                "whyCs": "Hruška dobrá byla, jenže ta druhá lžička byla hořčice. A hořčice je „scharf“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Senf! Entschuldigung. Hier, mein Apfelmus. Noch sauer?",
+            "cs": "Hořčice! Promiň. Tady, moje pyré. Ještě kyselé?",
+            "pron": "zenf entšuldigung hír majn apflmús noch zaur"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Noch ein bisschen Zucker, bitte. Schmeckt es dir?",
+                "cs": "Ještě trochu cukru, prosím. Chutná ti to?",
+                "pron": "noch ajn bis-chen cukr bite šmekt es dír",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Noch ein bisschen Zucker, bitte. Schmeckt es Ihnen?",
+                "cs": "Ještě trochu cukru, prosím. Chutná vám to?",
+                "pron": "noch ajn bis-chen cukr bite šmekt es ínen",
+                "ok": false,
+                "whyCs": "„Ihnen“ je vykání a patří paní na trhu. Josefině tykáš: „Schmeckt es dir?“"
+              },
+              {
+                "de": "Mit Milch, ohne Zucker. Schmeckt es dir?",
+                "cs": "S mlékem, bez cukru. Chutná ti to?",
+                "pron": "mit milch óne cukr šmekt es dír",
+                "ok": false,
+                "whyCs": "To je objednávka kávy! Kyselé pyré potřebuje naopak trochu cukru: „Noch ein bisschen Zucker, bitte.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš pojmenovat čtyři chutě: süß, sauer, salzig, scharf.",
+          "Umíš hádat a říct, co si myslíš: Ich glaube, das ist eine Birne.",
+          "Umíš se zeptat kamarádky, jestli jí chutná, a poprosit o trochu cukru: Schmeckt es dir? Noch ein bisschen Zucker, bitte."
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k4_2",
+          "titleCs": "Gretina zahrada",
+          "artPrompt": "Watercolour postcard of a garden at the edge of a small German town on a sunny afternoon: three painted wooden beehives under old fruit trees, a small henhouse with eight little name signs and eight hens pecking in the grass, a table at the garden gate with honey jars, trays of eggs and a tin cash box, a beekeeper's hat with a veil hanging on the gatepost, meadows behind. No people.",
+          "backDe": "Hallo! Montag hat zwei Eier für dich. Komm bald wieder! Greta",
+          "backCs": "Ahoj! Montag má pro tebe dvě vejce. Přijď zase brzy! Greta",
+          "backPron": "halo mónták hat cvaj ajr für dich kom balt vídr gréta",
+          "fromWho": "greta"
+        },
+        "teaserCs": "Zítra je středa a na náměstí bude malý trh. Josefina konečně rozbalí poslední řádek lístku. A ty uvidíš, čím platí kocour."
+      }
+    },
+    {
+      "id": "k4d5",
+      "n": 5,
+      "titleCs": "Čím platí kocour",
+      "recapCs": "Včera jste ochutnávaly tak důkladně, že z jablečného pyré na pátek nezbyla ani lžíce. Dnes je středa: na náměstí bude malý trh a pan Hartmann má konečně přivézt to nejdůležitější.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Středa, tři hodiny odpoledne. Na náměstí stojí jen pár stánků: malý trh. Na sloupku u lípy visí cedulka „Mittwoch: von 15 bis 18 Uhr“ a ty jí rozumíš celé. Josefina konečně rozbalí lístek. Poslední řádek zní: Kartoffeln, 2 kg. Brambory! Vtom přes dlažbu kluše {mem:kocour}, dnes pro změnu zrzavý, a v tlamě nese preclík. Vyskočí na bednu u sýrového stánku a položí ho na pult."
+          },
+          {
+            "t": "l",
+            "who": "frau_keller",
+            "de": "Danke, Brezel! Er zahlt immer. Hier, dein Käse.",
+            "cs": "Díky, Brezel! Ten platí vždycky. Tady máš svůj sýr.",
+            "pron": "danke brécl ér cált imr hír dajn kéze"
+          },
+          {
+            "t": "say",
+            "sid": "k1d7s1",
+            "promptCs": "Tak proto Brezel: platí preclíkem! A sobotní „Heute ohne?“ znamenalo „Dneska bez preclíku?“ Jen kde je pořád bere… Od stolku s medem na vás mává Greta. Zavolej na ni, jak se zdraví kamarádky: Wie geht's?"
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Gut! Die Bienen grüßen dich, Imkerin!",
+            "cs": "Dobře! Včely tě pozdravují, včelařko!",
+            "pron": "gút dí bínen grüsn dich imkerin",
+            "if": "k4_vcely"
+          },
+          {
+            "t": "l",
+            "who": "greta",
+            "de": "Gut! Montag grüßt dich. Feiertag nicht.",
+            "cs": "Dobře! Montag tě pozdravuje. Feiertag ne.",
+            "pron": "gút mónták grüst dich fajrták nicht",
+            "ifNot": "k4_vcely"
+          },
+          {
+            "t": "say",
+            "sid": "k1d3s2",
+            "promptCs": "Pod lípou stojí zelený traktor a pan Hartmann z něj skládá bedny. Je to zelinář a cizí pán: jemu vykáš. Pozdrav ho: Guten Tag!"
+          },
+          {
+            "t": "say",
+            "sid": "k4d5s1",
+            "promptCs": "Na trhu se nezačíná nákupním lístkem, ale otázkou. Zeptej se, co je dnes nejlepší: Was ist heute frisch?"
+          },
+          {
+            "t": "l",
+            "who": "herr_hartmann",
+            "de": "Alles! Aber die Kartoffeln sind von heute Morgen.",
+            "cs": "Všechno! Ale brambory jsou z dnešního rána.",
+            "pron": "ales ábr dí kartofln zint fon hojte morgn"
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s4",
+            "promptCs": "Brambory z dnešního rána, ještě od hlíny. Ukaž na bednu a zeptej se na cenu: Was kostet das?"
+          },
+          {
+            "t": "say",
+            "sid": "k4d5s3",
+            "promptCs": "„Ein Euro fünfzig das Kilo.“ Euro padesát za kilo. Na váhu se říká „ein Kilo“, „zwei Kilo“, a půl kila je „ein halbes Kilo“: „halbes“ znáš z pekárny. Začni tím lehčím, cibulí: Ein halbes Kilo Zwiebeln, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k4d5s4",
+            "promptCs": "Teď jablka na nové pyré. Vážit je nemusíš, stačí pár kusů. „Ein paar“ skoro znáš: české „pár“ přišlo z němčiny. Řekni si: Ein paar Äpfel, bitte."
+          },
+          {
+            "t": "say",
+            "sid": "k4d5s5",
+            "promptCs": "Pan Hartmann vybere čtyři nejhezčí a sáhne po papírovém sáčku: „Brauchen Sie eine Tüte?“ Josefina zvedne veliký košík. Odpověz: Ich brauche keine Tüte."
+          },
+          {
+            "t": "say",
+            "sid": "k4d5s2",
+            "promptCs": "A teď to nejdůležitější, na co se čeká od soboty: Ich nehme zwei Kilo Kartoffeln."
+          },
+          {
+            "t": "l",
+            "who": "herr_hartmann",
+            "de": "Zwei Kilo, jawohl! Moment … Au! Mein Rücken!",
+            "cs": "Dvě kila, rozkaz! Moment… Au! Moje záda!",
+            "pron": "cvaj kílo javól moment au majn rükn"
+          }
+        ],
+        "hookCs": "Pan Hartmann se chytí za kříž a pomalu dosedne na bednu od jablek. Pytel brambor zůstal na traktoru, váha je prázdná a u stánku už čekají další tři lidé. Josefina se rozhlédne, sundá z traktoru zelenou zástěru a uváže si ji. Je jí velká. Jak jinak. „Ich helfe!“ oznámí. Pomůžu! Jenže váhu vidí zblízka poprvé v životě."
+      },
+      "sentences": [
+        {
+          "id": "k4d5s1",
+          "de": "Was ist heute frisch?",
+          "cs": "Co je dnes čerstvé?",
+          "pron": "vas ist hojte friš",
+          "cueCs": "Stojíš u stánku se zeleninou a chceš to nejlepší z dnešního dne. Zeptej se, co je dnes čerstvé.",
+          "chunks": [
+            "Was",
+            "ist",
+            "heute",
+            "frisch?"
+          ],
+          "noteCs": "Na trhu dobrý začátek rozhovoru. Trhovec rád poradí a často dá i ochutnat.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d5s2",
+          "de": "Ich nehme zwei Kilo Kartoffeln.",
+          "cs": "Vezmu si dvě kila brambor.",
+          "pron": "ich néme cvaj kílo kartofln",
+          "cueCs": "Vaříš pro víc lidí a brambor bude potřeba hodně. Řekni si u stánku o dvě kila.",
+          "chunks": [
+            "Ich",
+            "nehme",
+            "zwei",
+            "Kilo",
+            "Kartoffeln."
+          ],
+          "noteCs": "„Kilo“ se po čísle nemění: ein Kilo, zwei Kilo. A „Ich nehme …“ znáš z kavárny; u váhy funguje stejně dobře.",
+          "reg": "n",
+          "from": "nakupy"
+        },
+        {
+          "id": "k4d5s3",
+          "de": "Ein halbes Kilo Zwiebeln, bitte.",
+          "cs": "Půl kila cibule, prosím.",
+          "pron": "ajn halbes kílo cvíbln bite",
+          "cueCs": "Cibule potřebuješ jen trochu. Řekni si u stánku o půl kila.",
+          "chunks": [
+            "Ein",
+            "halbes",
+            "Kilo",
+            "Zwiebeln,",
+            "bitte."
+          ],
+          "noteCs": "„ein halbes“ znáš z pekárny: ein halbes Brot. Půl kila se na trhu řekne taky „ein Pfund“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d5s4",
+          "de": "Ein paar Äpfel, bitte.",
+          "cs": "Pár jablek, prosím.",
+          "pron": "ajn pár epfl bite",
+          "cueCs": "Jablka nechceš vážit, stačí ti jich jen několik. Řekni si o pár kusů.",
+          "chunks": [
+            "Ein",
+            "paar",
+            "Äpfel,",
+            "bitte."
+          ],
+          "noteCs": "„ein paar“ znamená několik. České „pár“ přišlo z němčiny: to už znáš!",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d5s5",
+          "de": "Ich brauche keine Tüte.",
+          "cs": "Tašku nepotřebuju.",
+          "pron": "ich brauche kajne tüte",
+          "cueCs": "Prodavač sahá po sáčku, ale ty máš vlastní košík. Řekni, že tašku nepotřebuješ.",
+          "chunks": [
+            "Ich",
+            "brauche",
+            "keine",
+            "Tüte."
+          ],
+          "noteCs": "Zase „keine“: doslova „potřebuju žádnou tašku“. V Německu se s vlastní taškou nebo košíkem počítá.",
+          "reg": "n",
+          "from": "nakupy"
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d5s2",
+          "distractors": [
+            "Ich nehme zwölf Kilo Kartoffeln.",
+            "Ich nehme zwei Kilo Zwiebeln."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d5s3",
+          "distractorsCs": [
+            "Kilo cibule, prosím.",
+            "Půl kila rajčat, prosím."
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d5s4",
+          "extra": [
+            "Kilo",
+            "halbes"
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Vier Äpfel. Brauchen Sie eine Tüte?",
+          "cs": "Čtyři jablka. Potřebujete tašku?",
+          "pron": "fír epfl brauchn zí ajne tüte",
+          "who": "herr_hartmann",
+          "options": [
+            {
+              "de": "Ich brauche keine Tüte.",
+              "cs": "Tašku nepotřebuju.",
+              "pron": "ich brauche kajne tüte",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Nein, keine Tomaten.",
+              "cs": "Ne, žádná rajčata.",
+              "pron": "najn kajne tomátn",
+              "ok": false,
+              "whyCs": "Skoro! „keine“ je správně, jenže pan Hartmann se neptá na rajčata, ale na tašku: „Ich brauche keine Tüte.“"
+            },
+            {
+              "de": "Ich bin dran.",
+              "cs": "Jsem na řadě.",
+              "pron": "ich bin dran",
+              "ok": false,
+              "whyCs": "Na řadě už jsi, pan Hartmann tě právě obsluhuje. Ptá se, jestli chceš tašku."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d5s1",
+          "extra": [
+            "morgen",
+            "süß?"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d5s5"
+        }
+      ],
+      "talk": {
+        "goalCs": "Pan Hartmann si musel sednout a za jeho pult se postavila Josefina. Váhu vidí poprvé v životě. Zopakuj jí celý nákup, pomalu a zřetelně, ať to spolu zvládnete.",
+        "setupCs": "Pan Hartmann sedí na bedně a drží se za kříž. Josefina stojí za pultem v jeho zelené zástěře a nejistě si prohlíží váhu, „die Waage“. To slovo znáš: česká váha přišla z němčiny. Tvůj nákup začíná od začátku. A tentokrát jsi to ty, kdo ví, jak na to.",
+        "openDe": "Entschuldigung, ich bin neu hier! Was möchtest du?",
+        "openCs": "Promiň, jsem tady nová! Co si dáš?",
+        "openPron": "entšuldigung ich bin noj hír vas möchtest dú",
+        "use": [
+          "k4d5s1",
+          "k4d5s2",
+          "k4d5s3",
+          "k4d5s4",
+          "k4d5s5"
+        ],
+        "winCs": "Brambory se kutálejí po pultě, váha se houpe, ale nakonec ukáže přesně dvě kila. Pan Hartmann z bedny uznale pokývá: „Nicht schlecht für zwei Neue.“ Na dvě nové to není špatné. Košík je plný: brambory, cibule, jablka, a doma čeká deset vajec. A tobě to začíná docházet…",
+        "briefEn": "You are Josefina. It is Wednesday afternoon at the small midweek market on the square (Wednesdays from 15 to 18 o'clock; the big market is on Saturday morning). Today you finally unfolded the last line of your shopping list: Kartoffeln, 2 kg. On the way you both saw why Frau Keller calls the ginger tomcat Brezel: he lays a pretzel on her counter and gets his cheese (where he gets the pretzels nobody knows yet). The learner ordered at Herr Hartmann's vegetable stall, but when he bent down for the potato sack his back gave way. Now he sits on an apple crate, and you have tied on his green apron, far too big, and stand behind his stall for the first time in your life, puzzled by the scales (die Waage). So her order starts again from the beginning, and this time SHE is the one who knows how it goes: you are the flustered beginner and you borrow her own early phrases (Ich bin neu hier. Langsam, bitte! Noch einmal, bitte.). You and she say du as always. Ask what she would like and draw out Was ist heute frisch? (the potatoes, dug this morning) and Ich nehme zwei Kilo Kartoffeln. (if she says zwölf instead of zwei, that is the one thing to correct, kindly). Then let her go on: Ein halbes Kilo Zwiebeln, bitte. and Ein paar Äpfel, bitte. Name the total, fünf Euro neunzig, and reach for a paper bag, so that she says Ich brauche keine Tüte. (your big basket stands at her feet). Prices only with numbers she knows. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End with Herr Hartmann nodding from his crate: Nicht schlecht für zwei Neue. Potatoes, onions, eggs, apples: she may begin to suspect what you will cook; smile, but do not confirm it. That is tomorrow's story.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Entschuldigung, ich bin neu hier! Was möchtest du?",
+            "cs": "Promiň, jsem tady nová! Co si dáš?",
+            "pron": "entšuldigung ich bin noj hír vas möchtest dú"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Was ist heute frisch? Ich nehme zwei Kilo Kartoffeln.",
+                "cs": "Co je dnes čerstvé? Vezmu si dvě kila brambor.",
+                "pron": "vas ist hojte friš ich néme cvaj kílo kartofln",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Was ist heute frisch? Ich nehme zwölf Kilo Kartoffeln.",
+                "cs": "Co je dnes čerstvé? Vezmu si dvanáct kil brambor.",
+                "pron": "vas ist hojte friš ich néme cvölf kílo kartofln",
+                "ok": false,
+                "whyCs": "Dvanáct kil byste v košíku neunesly! Dvě je „zwei“; „zwölf“ je dvanáct."
+              },
+              {
+                "de": "Wie spät ist es? Ich nehme zwei Kilo Kartoffeln.",
+                "cs": "Kolik je hodin? Vezmu si dvě kila brambor.",
+                "pron": "ví špét ist es ich néme cvaj kílo kartofln",
+                "ok": false,
+                "whyCs": "Kolik je hodin, ukazují hodiny na věži. U stánku se ptáš, co je dnes čerstvé: „Was ist heute frisch?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Die Kartoffeln! Zwei Kilo … Langsam, bitte! Und dann?",
+            "cs": "Brambory! Dvě kila… Pomalu, prosím! A potom?",
+            "pron": "dí kartofln cvaj kílo langzám bite unt dan"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ein halbes Kilo Zwiebeln, bitte. Ein paar Äpfel, bitte.",
+                "cs": "Půl kila cibule, prosím. Pár jablek, prosím.",
+                "pron": "ajn halbes kílo cvíbln bite ajn pár epfl bite",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ein halbes Brot, bitte. Ein paar Äpfel, bitte.",
+                "cs": "Půlku chleba, prosím. Pár jablek, prosím.",
+                "pron": "ajn halbes brót bite ajn pár epfl bite",
+                "ok": false,
+                "whyCs": "Chleba pan Hartmann neprodává, pro ten se chodí k paní Vogelové. Tady chceš půl kila cibule: „ein halbes Kilo Zwiebeln“."
+              },
+              {
+                "de": "Ein halbes Kilo Zwiebeln, bitte. Ein paar Eier, bitte.",
+                "cs": "Půl kila cibule, prosím. Pár vajec, prosím.",
+                "pron": "ajn halbes kílo cvíbln bite ajn pár ajr bite",
+                "ok": false,
+                "whyCs": "Vejce už máte od Grety, a pan Hartmann je ani neprodává. Na pyré potřebujete jablka: „ein paar Äpfel“."
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Geschafft! Fünf Euro neunzig. Und eine Tüte?",
+            "cs": "Zvládnuto! Pět eur devadesát. A tašku?",
+            "pron": "gešaft fünf ojro nojncich unt ajne tüte"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich brauche keine Tüte.",
+                "cs": "Tašku nepotřebuju.",
+                "pron": "ich brauche kajne tüte",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Eine Tüte, bitte.",
+                "cs": "Tašku, prosím.",
+                "pron": "ajne tüte bite",
+                "ok": false,
+                "whyCs": "Tašku nepotřebuješ: u nohou ti stojí Josefinin veliký košík. Řekni to: „Ich brauche keine Tüte.“"
+              },
+              {
+                "de": "Nein, keine Tomaten.",
+                "cs": "Ne, žádná rajčata.",
+                "pron": "najn kajne tomátn",
+                "ok": false,
+                "whyCs": "Rajčata nikdo nenabízí! Josefina se ptá na tašku: „Ich brauche keine Tüte.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš se zeptat, co je čerstvé: Was ist heute frisch?",
+          "Umíš si říct o kila, o půl kila i o pár kusů: Ich nehme zwei Kilo Kartoffeln. Ein halbes Kilo Zwiebeln, bitte. Ein paar Äpfel, bitte.",
+          "Umíš odmítnout tašku: Ich brauche keine Tüte."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_vaha",
+          "titleCs": "Kuchyňská váha",
+          "de": "die Küchenwaage",
+          "pron": "dí küchnváge",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Smaltovaná s ručičkou",
+              "artPrompt": "A vintage cream-coloured enamel kitchen scale with a round dial and a metal bowl on top, three potatoes in the bowl, standing on a wooden kitchen shelf, warm light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Vahadlová s mosaznými miskami",
+              "artPrompt": "A small old-fashioned balance scale with two brass pans and a row of little brass weights, two apples in one pan, standing on a wooden kitchen shelf, warm light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra položí Josefina na stůl babiččin sešit. A ty v něm přečteš jedno slovo dřív než ona."
+      }
+    },
+    {
+      "id": "k4d6",
+      "n": 6,
+      "titleCs": "Babiččin sešit",
+      "recapCs": "Včera píchlo pana Hartmanna v zádech a Josefina poprvé v životě vážila brambory. V košíku máte brambory, cibuli, jablka a doma deset vajec. A ty už máš tušení, co z toho bude.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Čtvrtek večer. Josefina položí na kuchyňský stůl starý sešit s mastnými rohy: babiččiny recepty. Otevře ho na stránce psané drobným písmem, česky. Nadpis přečteš dřív než ona: „Bramboráky“."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Ja! Kartoffelpuffer. Dein Tipp: {mem:tip}. Fast!",
+            "cs": "Ano! Bramboráky. Tvůj tip: {mem:tip}. Skoro!",
+            "pron": "já kartoflpufr dajn tip {mem:tip} fast"
+          },
+          {
+            "t": "w",
+            "who": "josefina",
+            "cs": "Tak tohle bylo to tajemství. Chtěla jsem ti uvařit něco z domova. A hlavně: babiččiny bramboráky musí schválit Češka! Teď si projdeme, co všechno je potřeba. „Was fehlt noch?“ znamená „Co ještě chybí?“"
+          },
+          {
+            "t": "say",
+            "sid": "k4d6s1",
+            "promptCs": "Josefina čte recept a odškrtává: brambory, cibule, vejce, mouka, sůl, česnek, majoránka. U posledního řádku se zarazí. Zeptej se: Was fehlt noch?"
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Öl! Die Flasche ist leer.",
+            "cs": "Olej! Láhev je prázdná.",
+            "pron": "öl dí flaše ist lér"
+          },
+          {
+            "t": "say",
+            "sid": "k4d6s2",
+            "promptCs": "Bez oleje se bramborák neusmaží a obchody mají dávno zavřeno. Zbývají sousedé. Seběhni do prvního patra, zazvoň u Hanny a řekni jí, co se stalo: Wir haben kein Öl."
+          },
+          {
+            "t": "l",
+            "who": "hanna",
+            "de": "Ich auch nicht! Frag Herrn Winkler!",
+            "cs": "Já taky ne! Zeptej se pana Winklera!",
+            "pron": "ich auch nicht frák hern vinklr"
+          },
+          {
+            "t": "say",
+            "sid": "k1d3s3",
+            "promptCs": "Přízemí. Pan Winkler otevírá v domácím kabátku, ale s kloboukem na hlavě. Pozdrav ho, jak se večer sluší: Guten Abend!"
+          },
+          {
+            "t": "say",
+            "sid": "k4d6s3",
+            "promptCs": "Pana Winklera se ptáš zdvořile a s vykáním. Slůvko „vielleicht“, možná, udělá z otázky prosbu: Haben Sie vielleicht Öl?"
+          },
+          {
+            "t": "l",
+            "who": "herr_winkler",
+            "de": "Aber natürlich, Frau Nachbarin! Sagen Sie Stopp!",
+            "cs": "Ale samozřejmě, paní sousedko! Řekněte stop!",
+            "pron": "ábr natürlich frau nachbárin zágn zí štop"
+          },
+          {
+            "t": "say",
+            "sid": "k4d6s4",
+            "promptCs": "Vrátí se s lahví a leje ti olej do hrnku: pomalu, obřadně, až po okraj. Zastav ho včas: Das reicht, danke."
+          },
+          {
+            "t": "say",
+            "sid": "k4d6s5",
+            "promptCs": "„Und wofür brauchen Sie das Öl?“ A na co ten olej potřebujete? „Es gibt“ znamená, že něco je nebo bude, třeba k jídlu. Prozraď mu to: Morgen gibt es Kartoffelpuffer."
+          },
+          {
+            "t": "say",
+            "sid": "k3d2s5",
+            "promptCs": "Pan Winkler si nadzvedne klobouk: „Kartoffelpuffer! Dann komme ich.“ Tak to přijdu. Poděkuj mu za olej: Danke schön!"
+          },
+          {
+            "t": "say",
+            "sid": "k1d3s5",
+            "promptCs": "S plným hrnkem v obou rukou couváš ke schodům. Rozluč se, jak se s panem Winklerem patří: Auf Wiedersehen!"
+          }
+        ],
+        "hookCs": "Než vyjdeš zpátky nahoru, ví o bramborácích celý dům. Hanna volá ze schodů, že přijde taky a přivede Paulu. Josefina počítá na prstech: pan Winkler, Hanna, Paula, Greta, paní Kellerová… U desátého jména zvedne oči od sešitu ke košíku. Dvě kila brambor! A ještě jedna věc jí nedá spát: v Německu se bramboráky jedí s jablečným pyré. Nasladko. Co ty na to?"
+      },
+      "sentences": [
+        {
+          "id": "k4d6s1",
+          "de": "Was fehlt noch?",
+          "cs": "Co ještě chybí?",
+          "pron": "vas félt noch",
+          "cueCs": "Procházíte s Josefinou recept a odškrtáváte, co máte doma. Zeptej se, co ještě chybí.",
+          "chunks": [
+            "Was",
+            "fehlt",
+            "noch?"
+          ],
+          "noteCs": "„fehlen“ je chybět. Jako odpověď stačí jediné slovo: „Öl!“",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d6s2",
+          "de": "Wir haben kein Öl.",
+          "cs": "Nemáme olej.",
+          "pron": "vír hábn kajn öl",
+          "cueCs": "Chcete smažit, ale láhev je prázdná. Řekni sousedce, co se stalo.",
+          "chunks": [
+            "Wir",
+            "haben",
+            "kein",
+            "Öl."
+          ],
+          "noteCs": "„kein“, nebo „keine“? Řídí se členem: das Öl → kein Öl, die Tüte → keine Tüte, die Tomaten → keine Tomaten.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d6s3",
+          "de": "Haben Sie vielleicht Öl?",
+          "cs": "Nemáte náhodou olej?",
+          "pron": "hábn zí filajcht öl",
+          "cueCs": "Zvoníš u staršího souseda, kterému vykáš, a potřebuješ si půjčit olej. Zeptej se zdvořile.",
+          "chunks": [
+            "Haben",
+            "Sie",
+            "vielleicht",
+            "Öl?"
+          ],
+          "noteCs": "„vielleicht“ znamená možná. V otázce z něj je zdvořilá prosba, jako české „nemáte náhodou…?“",
+          "reg": "Sie",
+          "from": null
+        },
+        {
+          "id": "k4d6s4",
+          "de": "Das reicht, danke.",
+          "cs": "To stačí, děkuju.",
+          "pron": "das rajcht danke",
+          "cueCs": "Soused ti nalévá olej a hrnek je skoro plný. Zastav ho zdvořile.",
+          "chunks": [
+            "Das",
+            "reicht,",
+            "danke."
+          ],
+          "noteCs": "Hodí se, kdykoli ti někdo nalévá, krájí nebo přidává na váhu a ty už víc nechceš.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d6s5",
+          "de": "Morgen gibt es Kartoffelpuffer.",
+          "cs": "Zítra budou bramboráky.",
+          "pron": "morgn gípt es kartoflpufr",
+          "cueCs": "Soused se ptá, co se u vás zítra vaří. Prozraď mu, že budou bramboráky.",
+          "chunks": [
+            "Morgen",
+            "gibt",
+            "es",
+            "Kartoffelpuffer."
+          ],
+          "noteCs": "„es gibt“ je doslova „ono dává“ a znamená „je“, „bude“, „máme“. Když věta začne slovem „Morgen“, sloveso zůstane druhé.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d6s3",
+          "distractors": [
+            "Hast du vielleicht Öl?",
+            "Haben Sie vielleicht Eier?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d6s2",
+          "extra": [
+            "keine",
+            "Tüte."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d6s5",
+          "distractorsCs": [
+            "Dnes jsou bramboráky.",
+            "Zítra budou brambory."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Hier, bitte: Öl! Noch mehr, Frau Nachbarin?",
+          "cs": "Tady, prosím: olej! Ještě víc, paní sousedko?",
+          "pron": "hír bite öl noch mér frau nachbárin",
+          "who": "herr_winkler",
+          "options": [
+            {
+              "de": "Das reicht, danke.",
+              "cs": "To stačí, děkuju.",
+              "pron": "das rajcht danke",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Stimmt so.",
+              "cs": "To je dobré. (drobné si nechte)",
+              "pron": "štimt zó",
+              "ok": false,
+              "whyCs": "Tohle říkáš, když platíš a nechceš drobné zpátky. Když ti někdo nalévá a už je dost, řekneš: „Das reicht, danke.“"
+            },
+            {
+              "de": "Noch einmal, bitte.",
+              "cs": "Ještě jednou, prosím.",
+              "pron": "noch ajnmál bite",
+              "ok": false,
+              "whyCs": "Tím bys ho poprosila, aby zopakoval, co řekl. A hrnek už skoro přetéká!"
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d6s1",
+          "extra": [
+            "Wie",
+            "bitte?"
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d6s4"
+        }
+      ],
+      "talk": {
+        "goalCs": "Josefina chce babiččin recept nejdřív vyzkoušet na jednom bramboráku. Zjisti, co jí chybí, řekni to nahlas, popros toho, kdo právě klepe, zastav ho včas a prozraď mu, co bude zítra.",
+        "setupCs": "Jeden bramborák nanečisto, „Probepuffer“: těsto je umíchané a pánev stojí na plotně. Jenže ta pánev vypila celý hrnek oleje od pana Winklera na jeden zátah. A na chodbě vržou schody: někoho sem přilákala vůně.",
+        "openDe": "Der Probepuffer! Aber Moment … Die Pfanne ist trocken.",
+        "openCs": "Zkušební bramborák! Ale moment… Pánev je suchá.",
+        "openPron": "dér próbepufr ábr moment dí pfane ist trokn",
+        "use": [
+          "k4d6s1",
+          "k4d6s2",
+          "k4d6s3",
+          "k4d6s4",
+          "k4d6s5"
+        ],
+        "winCs": "Pan Winkler se ukloní, láhev nechá na stole a slíbí, že zítra přijde v nejlepším klobouku. Zkušební bramborák zasyčí, zezlátne a Josefina ti ho podá na vidličce. Tužku má připravenou nad babiččiným sešitem: schválí ho Češka?",
+        "briefEn": "You are Josefina. It is Thursday evening in your kitchen. Today you finally showed the learner your Czech grandmother's handwritten recipe notebook, and she read the title before you did: bramboráky, in German Kartoffelpuffer. That was your secret since Saturday: you wanted to cook something from her home, and your grandmother's bramboráky have to be approved by a Czech. Going through the recipe you found the oil bottle empty; Hanna had none either, and Herr Winkler on the ground floor (formal, Sie, calls her Frau Nachbarin) poured her a cupful and promptly announced that he will come tomorrow. About ten guests are coming on Friday by now. Now you want to fry one trial pancake, a Probepuffer, to test the recipe, but the pan has soaked up the whole cup of oil. Complain that the pan is dry, so that she asks Was fehlt noch? Answer: Öl, the cup is empty; let her state the problem, Wir haben kein Öl. (kein, because it is das Öl). Just then Herr Winkler knocks, drawn upstairs by the smell, with the whole bottle in his hand: tell her to ask him properly, so that she says Haben Sie vielleicht Öl? (with Sie, not du: that is the one thing to correct, kindly). Report that he pours and pours, so that she stops him with Das reicht, danke., and that he asks when everybody will eat, so that she tells him Morgen gibt es Kartoffelpuffer. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End with the trial pancake sizzling and you handing it to her on a fork for her verdict. In Germany Kartoffelpuffer are eaten with Apfelmus, sweet, which she may find strange; how she wants hers is asked right after this conversation, so do not settle it here.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Der Probepuffer! Aber Moment … Die Pfanne ist trocken.",
+            "cs": "Zkušební bramborák! Ale moment… Pánev je suchá.",
+            "pron": "dér próbepufr ábr moment dí pfane ist trokn"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Was fehlt noch?",
+                "cs": "Co ještě chybí?",
+                "pron": "vas félt noch",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Was macht das?",
+                "cs": "Kolik to dělá?",
+                "pron": "vas macht das",
+                "ok": false,
+                "whyCs": "Tak se ptáš na cenu celého nákupu. Josefině něco chybí: zeptej se, co."
+              },
+              {
+                "de": "Was ist das?",
+                "cs": "Co je to?",
+                "pron": "vas ist das",
+                "ok": false,
+                "whyCs": "Co to je, vidíš: suchá pánev. Zeptej se, co do ní chybí: „Was fehlt noch?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Öl! Die Tasse ist leer. Oh, es klopft: Herr Winkler!",
+            "cs": "Olej! Hrnek je prázdný. Jé, někdo klepe: pan Winkler!",
+            "pron": "öl dí tase ist lér ó es klopft her vinklr"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Wir haben kein Öl. Haben Sie vielleicht Öl?",
+                "cs": "Nemáme olej. Nemáte náhodou olej?",
+                "pron": "vír hábn kajn öl hábn zí filajcht öl",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Wir haben kein Öl. Hast du vielleicht Öl?",
+                "cs": "Nemáme olej. Nemáš náhodou olej?",
+                "pron": "vír hábn kajn öl hast dú filajcht öl",
+                "ok": false,
+                "whyCs": "Panu Winklerovi se netyká! „Hast du“ patří Hanně. Jemu řekni: „Haben Sie vielleicht Öl?“"
+              },
+              {
+                "de": "Nein, keine Tomaten. Haben Sie vielleicht Öl?",
+                "cs": "Ne, žádná rajčata. Nemáte náhodou olej?",
+                "pron": "najn kajne tomátn hábn zí filajcht öl",
+                "ok": false,
+                "whyCs": "Rajčata do bramboráků nepatří, to víš od neděle. Chybí olej: „Wir haben kein Öl.“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Er gießt und gießt! Und er fragt: Wann essen wir?",
+            "cs": "Leje a leje! A ptá se: Kdy se bude jíst?",
+            "pron": "ér gíst unt gíst unt ér frákt van esn vír"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Das reicht, danke. Morgen gibt es Kartoffelpuffer.",
+                "cs": "To stačí, děkuju. Zítra budou bramboráky.",
+                "pron": "das rajcht danke morgn gípt es kartoflpufr",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Noch einmal, bitte. Morgen gibt es Kartoffelpuffer.",
+                "cs": "Ještě jednou, prosím. Zítra budou bramboráky.",
+                "pron": "noch ajnmál bite morgn gípt es kartoflpufr",
+                "ok": false,
+                "whyCs": "Ještě jednou? To by pánev přetekla! Zastav ho: „Das reicht, danke.“"
+              },
+              {
+                "de": "Das reicht, danke. Morgen gibt es Kuchen.",
+                "cs": "To stačí, děkuju. Zítra bude koláč.",
+                "pron": "das rajcht danke morgn gípt es kúchn",
+                "ok": false,
+                "whyCs": "Koláč pekla Josefina minule. Zítra budou bramboráky: „Kartoffelpuffer“."
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [
+        {
+          "key": "puffer",
+          "askDe": "Und du? Kartoffelpuffer mit Apfelmus oder mit Knoblauch?",
+          "askCs": "A ty? Bramboráky s jablečným pyré, nebo s česnekem?",
+          "askPron": "unt dú kartoflpufr mit apflmús ódr mit knóplauch",
+          "options": [
+            {
+              "id": "apfelmus",
+              "de": "mit Apfelmus",
+              "cs": "s jablečným pyré",
+              "pron": "mit apflmús"
+            },
+            {
+              "id": "knoblauch",
+              "de": "mit Knoblauch",
+              "cs": "s česnekem",
+              "pron": "mit knóplauch"
+            },
+            {
+              "id": "beides",
+              "de": "mit Apfelmus und Knoblauch",
+              "cs": "s jablečným pyré i s česnekem",
+              "pron": "mit apflmús unt knóplauch"
+            }
+          ],
+          "default": "knoblauch",
+          "laterCs": "Josefina si to připíše tužkou na okraj babiččina receptu. Zítra dostaneš svůj první bramborák přesně takový."
+        }
+      ],
+      "closing": {
+        "canSayCs": [
+          "Umíš se zeptat, co chybí, a říct, co doma nemáte: Was fehlt noch? Wir haben kein Öl.",
+          "Umíš zdvořile požádat souseda a včas ho zastavit: Haben Sie vielleicht Öl? Das reicht, danke.",
+          "Umíš oznámit, co bude k jídlu: Morgen gibt es Kartoffelpuffer."
+        ],
+        "reward": {
+          "type": "item",
+          "id": "i_panev",
+          "titleCs": "Pánev",
+          "de": "die Pfanne",
+          "pron": "dí pfane",
+          "variants": [
+            {
+              "id": "a",
+              "nameCs": "Litinová s dřevěnou rukojetí",
+              "artPrompt": "A heavy black cast-iron frying pan with a wooden handle hanging on a hook on a pale kitchen wall, a wooden spatula beside it, warm light. No people."
+            },
+            {
+              "id": "b",
+              "nameCs": "Červená smaltovaná s puntíky",
+              "artPrompt": "A red enamel frying pan with small white dots hanging on a hook on a pale kitchen wall, a wooden spatula beside it, warm light. No people."
+            }
+          ]
+        },
+        "teaserCs": "Zítra je pátek. Dvě kila brambor, deset hostů a jeden kocour, který nikdy nepřijde s prázdnou."
+      }
+    },
+    {
+      "id": "k4d7",
+      "n": 7,
+      "titleCs": "Schváleno Češkou",
+      "recapCs": "Včera jsi v babiččině sešitu přečetla „Bramboráky“ dřív než Josefina a pan Winkler ti nalil olej až po okraj hrnku. Dnes je pátek: vaří se a přijde půl domu a půl trhu.",
+      "scene": {
+        "beats": [
+          {
+            "t": "n",
+            "cs": "Pátek večer na dvorku. Ty čteš nahlas z babiččina sešitu, Josefina strouhá brambory a pánev syčí. Dvě kila by pro deset lidí nestačila, ale ve vratech se objeví pan Hartmann, už zase rovný jako svíčka, s pytlem přes rameno: „Kartoffeln für die Köchinnen!“ Brambory pro kuchařky."
+          },
+          {
+            "t": "l",
+            "who": "josefina",
+            "de": "Der erste ist für dich: {mem:puffer}!",
+            "cs": "První je pro tebe: {mem:puffer}!",
+            "pron": "dér érste ist für dich {mem:puffer}"
+          },
+          {
+            "t": "say",
+            "sid": "k2d2s5",
+            "promptCs": "Zlatý, křupavý, voní majoránkou. Josefina čeká s tužkou nad babiččiným sešitem. Vynes rozsudek: Das schmeckt sehr gut."
+          },
+          {
+            "t": "say",
+            "sid": "k4d7s1",
+            "promptCs": "Josefina zapíše do sešitu „Schváleno Češkou“ a dvorek se plní: pan Winkler v nejlepším klobouku, Hanna s Paulou, Greta se sklenicí medu, paní Kellerová s prkénkem sýra. Všichni sedí a dívají se na tebe. V Německu se nezačne jíst, dokud nezazní: Guten Appetit!"
+          },
+          {
+            "t": "say",
+            "sid": "k2d7s5",
+            "promptCs": "Pan Winkler povstane a smekne: „Guten Appetit, Frau Nachbarin!“ Odpověz mu, jak to umíš z kavárny: Danke, gleichfalls!"
+          },
+          {
+            "t": "l",
+            "who": "frau_keller",
+            "de": "Käse für Sie: etwas mehr. Wie immer!",
+            "cs": "Sýr pro vás: trochu víc. Jako vždycky!",
+            "pron": "kéze für zí etvas mér ví imr",
+            "if": "k4_vic_syra"
+          },
+          {
+            "t": "l",
+            "who": "frau_keller",
+            "de": "Käse für Sie: genau hundert Gramm. Wie immer!",
+            "cs": "Sýr pro vás: přesně sto gramů. Jako vždycky!",
+            "pron": "kéze für zí genau hundrt gram ví imr",
+            "ifNot": "k4_vic_syra"
+          },
+          {
+            "t": "say",
+            "sid": "k4d7s2",
+            "promptCs": "Pan Hartmann zůstal stát u zdi a na pánev se jen dívá. V sobotu nabízel on tobě, dnes je to naopak. A jemu vykáš: Möchten Sie probieren?"
+          },
+          {
+            "t": "l",
+            "who": "herr_hartmann",
+            "de": "Gern! … Köstlich. Wie bei meiner Mutter.",
+            "cs": "Rád! … Výborné. Jako u mojí maminky.",
+            "pron": "gern köstlich ví baj majnr mutr"
+          },
+          {
+            "t": "say",
+            "sid": "k4d7s3",
+            "promptCs": "Josefina cinkne vidličkou o sklenici a kývne na tebe: pověz všem, komu za dnešní večeři děkujete. Začni vejci: Die Eier sind von Greta."
+          },
+          {
+            "t": "say",
+            "sid": "k4d7s4",
+            "promptCs": "Brambory jsou od pana Hartmanna, olej od pana Winklera a recept od babičky. Josefina obchází stůl s pánví: „Noch einen?“ Ještě jeden? Neodolej: Ich nehme noch einen."
+          },
+          {
+            "t": "say",
+            "sid": "k4d7s5",
+            "promptCs": "A ještě jeden. A ještě… Když pánev přijde počtvrté, zvedni ruce: Ich bin satt."
+          },
+          {
+            "t": "say",
+            "sid": "k1d4s1",
+            "promptCs": "Přes dvorek kluše {mem:kocour} a pokládá ti k nohám preclík. Platí i tady! Jenže kde ty preclíky pořád bere? Zeptej se ho, odkud jde: Woher kommst du?"
+          },
+          {
+            "t": "l",
+            "who": "frau_keller",
+            "de": "Von Frau Vogel! Sie legt ihm immer eine ans Fenster.",
+            "cs": "Od paní Vogelové! Vždycky mu jeden položí na okno.",
+            "pron": "fon frau fógl zí lékt ím imr ajne ans fenstr"
+          }
+        ],
+        "hookCs": "Tak takhle to je: paní Vogelová pokládá kocourovi preclík na okno pekárny každý den, kdy peče. Jen minulou sobotu je trhovci skoupili všechny, a proto tenkrát přišel „ohne“. Nikdo nic nekrade: Lindenau se o svého kocoura stará. Když dvorek ztichne, přisune ti Josefina přes stůl obálku. Uvnitř je pozvánka na příští týden. Den: {mem:den}, tvůj nejmilejší. V sedm večer. Kam? To ti samozřejmě neřekne, vždyť ji znáš. Jen si tě prohlédne od mouky ve vlasech po skvrnu od jablečného pyré: „Zieh dich schick an!“ Hezky se obleč! A tobě se vybaví výloha butiku na rohu náměstí."
+      },
+      "sentences": [
+        {
+          "id": "k4d7s1",
+          "de": "Guten Appetit!",
+          "cs": "Dobrou chuť!",
+          "pron": "gútn apetít",
+          "cueCs": "Jídlo je na stole a všichni sedí. Popřej jim dobrou chuť.",
+          "chunks": [
+            "Guten",
+            "Appetit!"
+          ],
+          "noteCs": "Odpovídá se „Danke, gleichfalls!“, a to už umíš. Bez „Guten Appetit“ se v Německu jíst nezačíná.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d7s2",
+          "de": "Möchten Sie probieren?",
+          "cs": "Chcete ochutnat?",
+          "pron": "möchtn zí probírn",
+          "cueCs": "Vaříš a kolem jde soused, kterému vykáš. Nabídni mu ochutnávku.",
+          "chunks": [
+            "Möchten",
+            "Sie",
+            "probieren?"
+          ],
+          "noteCs": "V sobotu ses ptala „Darf ich probieren?“. Teď nabízíš ty. Kamarádce bys řekla „Möchtest du probieren?“",
+          "reg": "Sie",
+          "from": null
+        },
+        {
+          "id": "k4d7s3",
+          "de": "Die Eier sind von Greta.",
+          "cs": "Vejce jsou od Grety.",
+          "pron": "dí ajr zint fon gréta",
+          "cueCs": "Hosté chválí jídlo a ptají se, odkud máš tak dobrá vejce. Jsou od kamarádky Grety.",
+          "chunks": [
+            "Die",
+            "Eier",
+            "sind",
+            "von",
+            "Greta."
+          ],
+          "noteCs": "„von“ znamená „od“: von Greta, von Oma, von Frau Vogel. Jméno se přitom nemění.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d7s4",
+          "de": "Ich nehme noch einen.",
+          "cs": "Vezmu si ještě jeden.",
+          "pron": "ich néme noch ajnen",
+          "cueCs": "Bramboráky ti chutnají a hostitelka nabízí další. Řekni, že si ještě jeden vezmeš.",
+          "chunks": [
+            "Ich",
+            "nehme",
+            "noch",
+            "einen."
+          ],
+          "noteCs": "„noch einen“ je „ještě jeden“: Kartoffelpuffer je rodu mužského. U vody bys řekla „noch ein Wasser“.",
+          "reg": "n",
+          "from": null
+        },
+        {
+          "id": "k4d7s5",
+          "de": "Ich bin satt.",
+          "cs": "Jsem najedená.",
+          "pron": "ich bin zat",
+          "cueCs": "Hostitelka ti počtvrté nabízí přídavek, ale ty už nemůžeš. Řekni to.",
+          "chunks": [
+            "Ich",
+            "bin",
+            "satt."
+          ],
+          "noteCs": "Stejná stavba jako „Ich bin müde.“ Po dobrém jídle je to pro kuchařku ta nejhezčí pochvala.",
+          "reg": "n",
+          "from": null
+        }
+      ],
+      "games": [
+        {
+          "g": "listen",
+          "sid": "k4d7s2",
+          "distractors": [
+            "Darf ich probieren?",
+            "Möchtest du probieren?"
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d7s3",
+          "extra": [
+            "ist",
+            "frisch."
+          ]
+        },
+        {
+          "g": "meaning",
+          "sid": "k4d7s5",
+          "distractorsCs": [
+            "Jsem unavená.",
+            "Jsem na řadě."
+          ]
+        },
+        {
+          "g": "reply",
+          "de": "Noch einen Kartoffelpuffer? Frisch aus der Pfanne!",
+          "cs": "Ještě jeden bramborák? Čerstvý z pánve!",
+          "pron": "noch ajnen kartoflpufr friš aus dér pfane",
+          "who": "josefina",
+          "options": [
+            {
+              "de": "Ich nehme noch einen.",
+              "cs": "Vezmu si ještě jeden.",
+              "pron": "ich néme noch ajnen",
+              "ok": true,
+              "whyCs": null
+            },
+            {
+              "de": "Noch ein Wasser, bitte.",
+              "cs": "Ještě jednu vodu, prosím.",
+              "pron": "noch ajn vasr bite",
+              "ok": false,
+              "whyCs": "Vodu Josefina nenabízí. Drží před tebou pánev s bramboráky: „Ich nehme noch einen.“"
+            },
+            {
+              "de": "Ich brauche keine Tüte.",
+              "cs": "Tašku nepotřebuju.",
+              "pron": "ich brauche kajne tüte",
+              "ok": false,
+              "whyCs": "Tašku ti nikdo nenabízí! Josefina se ptá, jestli chceš ještě jeden bramborák."
+            }
+          ]
+        },
+        {
+          "g": "build",
+          "sid": "k4d7s4",
+          "extra": [
+            "ein",
+            "Wasser."
+          ]
+        },
+        {
+          "g": "say",
+          "sid": "k4d7s1"
+        }
+      ],
+      "talk": {
+        "goalCs": "Dnes jsi hostitelka ty. Přivítej u stolu posledního hosta: nabídni ochutnávku, popřej dobrou chuť, pověz, od koho jsou vejce, a nakonec ustoj Josefinino věčné přidávání.",
+        "setupCs": "Už se stmívá, když do vrat vejde paní Vogelová: pekárnu zavírá v šest a pak ještě chystala těsto na sobotu. Nese bochník chleba a zůstane stát u vrat. Josefina zrovna obrací poslední várku a kývne na tebe vařečkou.",
+        "openDe": "Frau Vogel ist da! Alles ist fertig. Was sagst du?",
+        "openCs": "Paní Vogelová je tady! Všechno je hotové. Co řekneš?",
+        "openPron": "frau fógl ist dá ales ist fertich vas zákst dú",
+        "use": [
+          "k4d7s1",
+          "k4d7s2",
+          "k4d7s3",
+          "k4d7s4",
+          "k4d7s5"
+        ],
+        "winCs": "Josefina odloží vařečku, obejme tě kolem ramen a zvedne sklenici: „Auf die Köchin!“ Na kuchařku! Dvorek tleská a pan Winkler smeká nejlepší klobouk. Paní Vogelová slíbí, že v sobotu budou na okně pekárny preclíky dva: jeden pro kocoura a jeden pro tebe. V sobotu jsi na trhu poprvé řekla „Darf ich probieren?“ Dnes jsi pohostila půl trhu.",
+        "briefEn": "You are Josefina. It is Friday evening in the courtyard behind the house. All week you kept secret what you two would cook; yesterday she read it herself in your Czech grandmother's recipe notebook: bramboráky, Kartoffelpuffer. Today she read the recipe aloud while you grated and fried, and half the house and half the market have come: Herr Winkler in his best hat, Hanna and Paula, Greta with honey, Frau Keller with cheese and Herr Hartmann, whose back is fine again, with a sack of potatoes. The tomcat laid a pretzel at the learner's feet, and Frau Keller explained where he gets them: Frau Vogel puts one on the bakery window sill for him every day she bakes. Tonight the learner is the hostess. Now, at dusk, Frau Vogel herself arrives late with a loaf of bread, because she had to close the bakery first, and stays standing at the gate while you turn the last batch. Ask the learner what she says, so that she offers Frau Vogel a taste with Möchten Sie probieren? (with Sie; Möchtest du is for Hanna: that is the one thing to correct, kindly) and wishes Guten Appetit! Pass on Frau Vogel's question where the eggs come from, so that she answers Die Eier sind von Greta., and offer her another pancake, so that she says Ich nehme noch einen. Then keep offering one more and one more, until she laughs and says Ich bin satt. German sentences of at most eight words, Czech help whenever she needs it, praise first, finish within six short turns. End with a toast, Auf die Köchin!, and tell her warmly in Czech how far she has come: last Saturday she asked for the first time whether she might taste, tonight she has fed half the market. No grades, no points. After the meal you hand her an envelope with an invitation to an evening in Lindenau next week; you do not say where it will be, only that she should dress up (Zieh dich schick an!). Say no more about it: that belongs to the next chapter, at the boutique on the corner.",
+        "offline": [
+          {
+            "who": "josefina",
+            "de": "Frau Vogel ist da! Alles ist fertig. Was sagst du?",
+            "cs": "Paní Vogelová je tady! Všechno je hotové. Co řekneš?",
+            "pron": "frau fógl ist dá ales ist fertich vas zákst dú"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Möchten Sie probieren? Guten Appetit!",
+                "cs": "Chcete ochutnat? Dobrou chuť!",
+                "pron": "möchtn zí probírn gútn apetít",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Möchtest du probieren? Guten Appetit!",
+                "cs": "Chceš ochutnat? Dobrou chuť!",
+                "pron": "möchtest dú probírn gútn apetít",
+                "ok": false,
+                "whyCs": "Paní Vogelové vykáš, i když ji vídáš každé ráno. „Möchtest du“ řekneš Hanně; jí řekni „Möchten Sie probieren?“"
+              },
+              {
+                "de": "Darf ich probieren? Guten Appetit!",
+                "cs": "Můžu ochutnat? Dobrou chuť!",
+                "pron": "darf ich probírn gútn apetít",
+                "ok": false,
+                "whyCs": "Tak se ptáš, když chceš ochutnat ty. Dnes nabízíš: „Möchten Sie probieren?“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Sie fragt: Woher sind die Eier? Und du: noch einen?",
+            "cs": "Ptá se: Odkud jsou ta vejce? A ty: ještě jeden?",
+            "pron": "zí frákt vohér zint dí ajr unt dú noch ajnen"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Die Eier sind von Greta. Ich nehme noch einen.",
+                "cs": "Vejce jsou od Grety. Vezmu si ještě jeden.",
+                "pron": "dí ajr zint fon gréta ich néme noch ajnen",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Sind die Eier frisch? Ich nehme noch einen.",
+                "cs": "Jsou ta vejce čerstvá? Vezmu si ještě jeden.",
+                "pron": "zint dí ajr friš ich néme noch ajnen",
+                "ok": false,
+                "whyCs": "Tak ses ptala ty u Grety na zahradě. Paní Vogelová chce vědět, od koho vejce máš: „Die Eier sind von Greta.“"
+              },
+              {
+                "de": "Die Eier sind von Greta. Ich brauche keine Tüte.",
+                "cs": "Vejce jsou od Grety. Tašku nepotřebuju.",
+                "pron": "dí ajr zint fon gréta ich brauche kajne tüte",
+                "ok": false,
+                "whyCs": "Bramborák se do tašky nebalí! Josefina ti nabízí další: „Ich nehme noch einen.“"
+              }
+            ]
+          },
+          {
+            "who": "josefina",
+            "de": "Und noch einen? Und noch einen? Komm, der letzte!",
+            "cs": "A ještě jeden? A ještě jeden? No tak, poslední!",
+            "pron": "unt noch ajnen unt noch ajnen kom dér lecte"
+          },
+          {
+            "who": "ty",
+            "options": [
+              {
+                "de": "Ich bin satt.",
+                "cs": "Jsem najedená.",
+                "pron": "ich bin zat",
+                "ok": true,
+                "whyCs": null
+              },
+              {
+                "de": "Ich bin müde.",
+                "cs": "Jsem unavená.",
+                "pron": "ich bin müde",
+                "ok": false,
+                "whyCs": "Unavená možná taky jsi, ale Josefina se ptá, jestli ještě sníš bramborák. Když už nemůžeš: „Ich bin satt.“"
+              },
+              {
+                "de": "Ich bin dran.",
+                "cs": "Jsem na řadě.",
+                "pron": "ich bin dran",
+                "ok": false,
+                "whyCs": "Na řadě jsi byla už čtyřikrát! Když už nemůžeš, řekni: „Ich bin satt.“"
+              }
+            ]
+          }
+        ]
+      },
+      "memory": [],
+      "closing": {
+        "canSayCs": [
+          "Umíš nabídnout ochutnávku a popřát dobrou chuť: Möchten Sie probieren? Guten Appetit!",
+          "Umíš říct, od koho co je, a vzít si přídavek: Die Eier sind von Greta. Ich nehme noch einen.",
+          "V sobotu jsi na trhu poprvé řekla „Darf ich probieren?“. Dnes nakoupíš na kila i na kusy, pohostíš půl trhu a po čtvrtém bramboráku řekneš: Ich bin satt."
+        ],
+        "reward": {
+          "type": "postcard",
+          "id": "p_k4_3",
+          "titleCs": "Bramboráky na dvorku",
+          "artPrompt": "Watercolour postcard of a small cobbled courtyard behind an old town house on a warm evening: a long table with a checked cloth, a big cast-iron pan of golden potato pancakes, a bowl of apple sauce, a braid of garlic, a jar of honey and a board with cheese, a string of small lamps overhead, an old handwritten recipe notebook lying open, a big empty wicker basket by the wall, and under the table a ginger cat beside a pretzel. No people.",
+          "backDe": "Omas Rezept, dein Abend! Die Kartoffelpuffer sind köstlich. Danke! Josefina",
+          "backCs": "Babiččin recept, tvůj večer! Bramboráky jsou výborné. Děkuju! Josefina",
+          "backPron": "ómas recept dajn ábnt dí kartoflpufr zint köstlich danke jozefína",
+          "fromWho": "josefina"
+        },
+        "teaserCs": "Příště: butik na rohu náměstí. Josefina tě pozvala na večer v Lindenau a neřekla kam. Jen to, že se máš hezky obléct. A ve výloze mezi figurínami už někdo sedí: {mem:kocour}."
+      }
+    }
+  ]
+}

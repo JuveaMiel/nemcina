@@ -171,10 +171,29 @@ export const ART = {
       <rect class="sc-counter" x="0" y="58.4" width="60" height="6"/>
       <path class="sc-edge" d="M0,58.4 H60"/>
     </g>`,
+  /* ——— Trh. Not yet reached: the quiet stall. Lit: a striped awning, a lantern under it,
+         apples, a head of lettuce and a wedge of cheese on the counter. ——— */
   trh: `
-    <path class="q" d="M14.5,26 H45.5 L53,38 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 Z"/>
-    <path class="q" d="M10.4,39 H12.8 V63 H10.4 Z M47.2,39 H49.6 V63 H47.2 Z M8,52 H52 V55 H8 Z"/>
-    <g class="q"><circle cx="23.4" cy="48.6" r="3.5"/><circle cx="30.6" cy="48.6" r="3.5"/><circle cx="37.8" cy="48.6" r="3.5"/><circle cx="27" cy="42.6" r="3.5"/><circle cx="34.2" cy="42.6" r="3.5"/></g>`,
+    <g class="only-dim">
+      <path class="q" d="M14.5,26 H45.5 L53,38 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 q-4.6,5.6 -9.2,0 Z"/>
+      <path class="q" d="M10.4,39 H12.8 V63 H10.4 Z M47.2,39 H49.6 V63 H47.2 Z M8,52 H52 V55 H8 Z"/>
+      <g class="q"><circle cx="23.4" cy="48.6" r="3.5"/><circle cx="30.6" cy="48.6" r="3.5"/><circle cx="37.8" cy="48.6" r="3.5"/><circle cx="27" cy="42.6" r="3.5"/><circle cx="34.2" cy="42.6" r="3.5"/></g>
+    </g>
+    <g class="only-lit">
+      <rect class="sc-wall" x="0" y="38" width="60" height="27"/>
+      <circle class="sc-glow" cx="30" cy="40" r="22"/>
+      <path class="sc-dark" d="M10.4,37 H12.8 V63 H10.4 Z M47.2,37 H49.6 V63 H47.2 Z"/>
+      <path class="sc-cream" d="M14.5,24 H20.7 L16.2,36 q-4.6,5.6 -9.2,0 Z M26.9,24 H33.1 L34.6,36 q-4.6,5.6 -9.2,0 Z M39.3,24 H45.5 L53,36 q-4.6,5.6 -9.2,0 Z"/>
+      <path class="sc-bread-dark" d="M20.7,24 H26.9 L25.4,36 q-4.6,5.6 -9.2,0 Z M33.1,24 H39.3 L43.8,36 q-4.6,5.6 -9.2,0 Z"/>
+      <path class="sc-cord" d="M30,37.4 V40.6"/>
+      <ellipse class="sc-bulb" cx="30" cy="41.8" rx="2.2" ry="1.7"/>
+      <rect class="sc-counter" x="6" y="52" width="48" height="12"/>
+      <path class="sc-edge" d="M6,52 H54"/>
+      <g class="sc-bread"><circle cx="17.4" cy="48.9" r="3.1"/><circle cx="23.8" cy="48.9" r="3.1"/><circle cx="20.6" cy="44" r="3.1"/></g>
+      <path class="sc-leaf" d="M27.4,52 C26.2,47.6 28.6,44.6 31.4,45.6 C32.6,43.6 36,44 36.4,46.6 C39,47.2 39.2,50.4 37.4,52 Z"/>
+      <path class="sc-cream" d="M40.6,52 V46.6 L50.6,52 Z"/>
+      <path class="sc-creamshade" d="M40.6,52 V46.6 L43.4,48.1 V52 Z"/>
+    </g>`,
   butik: `
     <g class="q"><circle cx="30" cy="19.6" r="2.3"/><path d="M29,21 H31 V26 H29 Z"/><path d="M24.6,24.6 C26.4,27.6 33.6,27.6 35.4,24.6 L37.4,31 C35.4,34.6 34.8,37.4 35.8,40 L43,56.4 C35.6,59 24.4,59 17,56.4 L24.2,40 C25.2,37.4 24.6,34.6 22.6,31 Z"/><path d="M29.1,57 H30.9 V63 H29.1 Z"/></g>`,
   kvetinarstvi: `
@@ -446,8 +465,15 @@ function lantern(curve, t, off, k, lit) {
 const BEND = [[312, 372], [360, 362], [428, 350], [410, 334]];
 const ONWARD = [[410, 334], [396, 322], [250, 329], [164, 322]];
 
-/** @param {boolean} toBakery the story has reached the bakery: the lanterns on the way there are lit too */
-function lampsSvg(toBakery) {
+/** The stretch of road from the bakery round the bend to the market, in two curves. */
+const TO_MARKET = [[164, 322], [116, 318], [60, 300], [41, 276]];
+const TO_MARKET_2 = [[41, 276], [29, 260], [70, 254], [104, 254]];
+
+/**
+ * @param {boolean} toBakery the story has reached the bakery: the lanterns on the way there are lit too
+ * @param {boolean} [toMarket] the story has reached the market: so are the ones round the next bend
+ */
+function lampsSvg(toBakery, toMarket = false) {
   const walked = [[108, 392], [152, 404], [214, 398], [272, 376]];
   let lamps = '';
   along(walked, 7, 0.1, 0.94).forEach((t, i) => { lamps += lantern(walked, t, 6.4, 1 - i * 0.035, true); });
@@ -457,14 +483,23 @@ function lampsSvg(toBakery) {
   } else {
     along(ONWARD, 3, 0.69, 0.85).forEach((t, i) => { lamps += lantern(ONWARD, t, 6.6, 0.72 - i * 0.03, false); });
   }
+  if (toMarket) {
+    along(TO_MARKET, 3, 0.3, 0.92).forEach((t, i) => { lamps += lantern(TO_MARKET, t, 6, 0.64 - i * 0.012, true); });
+    along(TO_MARKET_2, 2, 0.36, 0.8).forEach((t, i) => { lamps += lantern(TO_MARKET_2, t, 6, 0.6 - i * 0.012, true); });
+  }
   return lamps;
 }
 
 /** The same stretch as a lit path (drawn only once the bakery is open). */
-function litRoadSvg(toBakery) {
+function litRoadSvg(toBakery, toMarket = false) {
   if (!toBakery) return '';
   const d = 'M312,372 C360,362 428,350 410,334 C396,322 250,329 164,322';
-  return `<path class="road-lit" d="${d}" stroke-width="18" opacity=".13" filter="url(#soft-s)"/><path class="road-lit" d="${d}" stroke-width="7.6" opacity=".36"/>`;
+  let out = `<path class="road-lit" d="${d}" stroke-width="18" opacity=".13" filter="url(#soft-s)"/><path class="road-lit" d="${d}" stroke-width="7.6" opacity=".36"/>`;
+  if (toMarket) {
+    const m = 'M164,322 C116,318 60,300 41,276 C29,260 70,254 104,254';
+    out += `<path class="road-lit" d="${m}" stroke-width="15" opacity=".12" filter="url(#soft-s)"/><path class="road-lit" d="${m}" stroke-width="6.2" opacity=".34"/>`;
+  }
+  return out;
 }
 
 /**
@@ -523,12 +558,13 @@ export function buildTown(placesIn) {
   }
 
   const toBakery = places.some((p) => p.id === 'pekarna' && p.state !== 'dim');
+  const toMarket = toBakery && places.some((p) => p.id === 'trh' && p.state !== 'dim');
   const pools = '<g class="pool">' + places.filter((p) => p.state !== 'dim')
     .map((p) => `<ellipse cx="${p.cx}" cy="${f(p.base + 9 * p.s)}" rx="${f(72 * p.s)}" ry="${f(17.6 * p.s)}" fill="url(#pool)"${p.state === 'done' ? ' opacity=".9"' : ''}/>`).join('') + '</g>';
 
   const land = LAND
-    .replace('<!--@lamps-->', lampsSvg(toBakery))
-    .replace('<!--@road-onward-->', litRoadSvg(toBakery))
+    .replace('<!--@lamps-->', lampsSvg(toBakery, toMarket))
+    .replace('<!--@road-onward-->', litRoadSvg(toBakery, toMarket))
     .replace('<!--@tree-->', treeSvg())
     .replace('<!--@pools-->', pools)
     .replace('<!--@places-->', places.map(slot).join(''));
